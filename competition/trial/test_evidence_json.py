@@ -8,7 +8,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from competition.evidence_json import FIELDS, build_examples, evaluate_predictions, parse_response, score_response
+from competition.trial.evidence_json import (
+    FIELDS,
+    build_examples,
+    evaluate_predictions,
+    parse_response,
+    score_response,
+)
 
 
 class EvidenceJsonTests(unittest.TestCase):
@@ -118,7 +124,7 @@ class EvidenceJsonTests(unittest.TestCase):
                     [
                         sys.executable,
                         "-m",
-                        "competition.evidence_json",
+                        "competition.trial.evidence_json",
                         "score",
                         "--dataset",
                         str(dataset),

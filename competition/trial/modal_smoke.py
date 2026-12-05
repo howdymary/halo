@@ -1,7 +1,7 @@
 """Run a bounded Halo training check on one Modal H100."""
 
+import ast
 import json
-import logging
 import math
 import os
 import subprocess
@@ -11,11 +11,8 @@ from pathlib import Path
 
 import modal
 
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.INFO)
-
 app = modal.App("halo-competition-qwen3-smoke")
-repo_root = Path(__file__).resolve().parents[1]
+repo_root = Path(__file__).resolve().parents[2]
 image = (
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0")
     .entrypoint([])
@@ -50,22 +47,22 @@ def smoke() -> dict:
     subprocess.run(["nvidia-smi"], check=True)
     if os.statvfs(root).f_bavail * os.statvfs(root).f_frsize < 25 * 1024**3:
         raise RuntimeError("The persistent volume needs at least 25 GiB free.")
+    dataset_dir = root / f"evidence-json-{time.time_ns()}"
     checks = [
         [
             "ruff",
             "check",
-            "competition/modal_smoke.py",
-            "competition/evidence_json.py",
-            "competition/test_evidence_json.py",
+            "competition/trial/modal_smoke.py",
+            "competition/trial/evidence_json.py",
+            "competition/trial/test_evidence_json.py",
         ],
-        ["python", "-m", "unittest", "competition.test_evidence_json", "-v"],
-        ["pytest", "-m", "cpu", "tests/cpu/conventions"],
+        ["python", "-m", "unittest", "competition.trial.test_evidence_json", "-v"],
         [
             "python",
-            "competition/evidence_json.py",
+            "competition/trial/evidence_json.py",
             "generate",
             "--output-dir",
-            str(root / "evidence-json"),
+            str(dataset_dir),
             "--train-count",
             "256",
             "--dev-count",
@@ -85,7 +82,7 @@ def smoke() -> dict:
                 raise RuntimeError(f"Preflight failed: {check}; see /mnt/halo/logs/preflight.log.")
     started = time.monotonic()
     losses = []
-    command = ["python", "scripts/training/sft.py", "competition/qwen3-smoke.yaml"]
+    command = ["python", "scripts/training/sft.py", "competition/trial/qwen3-smoke.yaml"]
     log_path = root / "logs/qwen3-smoke.log"
     try:
         with log_path.open("w") as log:
@@ -100,7 +97,7 @@ def smoke() -> dict:
                     raise RuntimeError("The assistant marker failed to match a training row.")
                 if "'loss':" in line:
                     value = line.split("'loss':", 1)[1].split(",", 1)[0].strip()
-                    loss = float(value)
+                    loss = float(ast.literal_eval(value))
                     if not math.isfinite(loss):
                         process.terminate()
                         raise RuntimeError("Training reported a nonfinite loss.")
@@ -118,9 +115,30 @@ def smoke() -> dict:
             "losses": losses,
             "log": str(log_path),
             "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+            "dataset_dir": str(dataset_dir),
         }
         (root / "logs/qwen3-smoke.json").write_text(json.dumps(result, indent=2) + "\n")
         return result
+    finally:
+        volume.commit()
+
+
+@app.function(image=image, cpu=4, memory=32768, timeout=1200, volumes={"/mnt/halo": volume})
+def conventions() -> None:
+    """Keep the full Halo convention suite separate from the single-GPU training check."""
+    destination = Path("/mnt/halo/logs/conventions.log")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with destination.open("w") as log:
+            result = subprocess.run(
+                ["pytest", "-m", "cpu", "tests/cpu/conventions"],
+                cwd="/workspace",
+                stdout=log,
+                stderr=subprocess.STDOUT,
+            )
+        sys.stdout.write(destination.read_text())
+        if result.returncode:
+            raise RuntimeError(f"Halo convention checks failed; see {destination}.")
     finally:
         volume.commit()
 
@@ -129,18 +147,19 @@ def smoke() -> dict:
 def baseline() -> dict:
     root = Path("/mnt/halo")
     os.chdir("/workspace")
+    smoke_result = json.loads((root / "logs/qwen3-smoke.json").read_text())
     try:
-        subprocess.run(["python", "-m", "unittest", "competition.test_evidence_json", "-v"], check=True)
+        subprocess.run(["python", "-m", "unittest", "competition.trial.test_evidence_json", "-v"], check=True)
         subprocess.run(["ruff", "check", "competition"], check=True)
         subprocess.run(
             [
                 "python",
                 "-m",
-                "competition.evaluate_model",
+                "competition.trial.evaluate_model",
                 "--model",
                 "Qwen/Qwen3-4B-Instruct-2507",
                 "--dataset",
-                str(root / "evidence-json/dev.jsonl"),
+                str(Path(smoke_result["dataset_dir"]) / "dev.jsonl"),
                 "--predictions",
                 str(root / "eval/base.jsonl"),
                 "--metrics",
@@ -157,5 +176,4 @@ def baseline() -> dict:
 
 @app.local_entrypoint()
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
     sys.stdout.write(json.dumps(smoke.remote(), indent=2) + "\n")

@@ -1,41 +1,61 @@
-# Evidence-backed bug report extraction
+# GPU rental-price forecasting with timestamped social evidence
 
 ## Track
 
 - Track: ft-hf
-- Model: Qwen/Qwen3-4B-Instruct-2507
-- Best-use track: Modal
+- Model: Qwen/Qwen3.5-4B
+- Best-use tracks: Modal and Firecrawl
 - Team lead: @howdymary (solo)
 - Branch of the public fork for the final code: work (public fork pending)
 
 ## What changed and why
 
-Use Halo LoRA SFT to extract affected version, last working version, platform,
-and error message from bug reports. Every value must include an exact supporting
-quote; absent facts must produce null. Establish the base-model evaluation before
-task training, with separate training and evaluation record/template families.
+Adapt the existing GPU rental-price forecaster to Halo. Preserve its
+source/provider/SKU/region/node identities, frozen price support, and 1/3/7-day
+horizons. The target is advertised daily rental quote medians in USD/GPU-hour.
+The converter verifies retained data, source code, protocol, and audit hashes,
+preserves chronological splits, and separates development prompts from labels.
+Previously reused retrospective dates are validated without exporting them.
+Protected November observations and the prospective panel remain outside this work.
+
+The social component checks publication and first-observed timestamps, exact
+quotes, content hashes, target identity, semantic review, and event duplication.
+It distinguishes announcements from observations and queues sourced forecast
+posts. The retained historical training corpus has no social inputs.
 
 ## Result and reproduction
 
-No task-quality result has been measured. Initial training pipeline check pending.
-Final training and evaluation commands will be recorded after validation.
-The dataset generator, scorer, and base/adapter evaluation command are implemented.
-Starter validation passed; its log is in `competition/artifacts/starter-validation.log`.
+Actual-data validation and the bounded Halo adaptation passed; the adapter is
+saved. The single development diagnostic did not improve seven-day pinball;
+no forecast-quality or optimization improvement is reported in the manifest.
+The Modal launcher is `competition/modal_gpu_forecast.py`; the Halo recipe is
+`competition/gpu-forecast-smoke.yaml`. Full public reproduction artifacts remain
+pending. The earlier synthetic bug-report trial is archived under
+`competition/trial`; its metrics are not forecasting results.
 
 ## What it builds on
 
-Halo and Qwen/Qwen3-4B-Instruct-2507. Initial pipeline check uses the shipped
-UltraChat LoRA recipe; task data will be generated from structured records.
+Halo, Qwen3.5-4B, the existing `howdymary/mochi-demo` forecasting source pinned at
+`cd03a8e71a2a693ab898f67b70b46ecd0c27b89d`, Tinker cookbook decision serialization,
+and Pacific Machines gpu-price-pack (CC BY 4.0 compilation; component rights
+retained in the source audit). This uses fresh Halo adapters: native rendering
+and assistant-span SFT (including native prefill) differ from the original
+candidate-only Tinker CE continuation.
 
 ## Platforms used
 
-Modal runs the Halo validation and the bounded single-H100 training check, with
-datasets, model cache, and logs on a persistent Volume.
+Modal runs the immutable Halo image, validation, persistent logs, and bounded
+H100 training. The original retained data volume is mounted read-only.
+Firecrawl supplies social-post discovery metadata; captured candidates remain
+unqualified until their source and target identity pass review.
 
 ## Limits
 
-No claim of quality improvement or practical generalization yet. Final public
-model, datasets, writeup, and submission remain pending.
+No new forecast-quality, social-signal, engagement, prospective, or Halo speed
+improvement is measured. Advertised rates do not establish transactions or
+guaranteed rentable capacity. Final public model/data/writeup remain pending.
+The full Halo convention run encounters Modal port-range and `/proc` restrictions;
+its failures are retained in `competition/artifacts/conventions-modal.log`.
 
 ## Acknowledgment
 

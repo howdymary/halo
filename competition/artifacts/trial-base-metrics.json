@@ -1,0 +1,29 @@
+{
+  "records": 32,
+  "missing_predictions": 0,
+  "schema_valid_rate": 0.75,
+  "complete_record_accuracy": 0.6875,
+  "field_accuracy": 0.734375,
+  "evidence_validity": 0.972972972972973,
+  "unsupported_field_rate": 0.02702702702702703,
+  "abstention_precision": 1.0,
+  "abstention_recall": 0.4888888888888889,
+  "counts": {
+    "schema_valid": 24,
+    "complete_record": 22,
+    "correct_fields": 94,
+    "supported_fields": 72,
+    "predicted_fields": 74,
+    "expected_missing": 45,
+    "predicted_missing": 22,
+    "correct_missing": 22
+  },
+  "truncated_records": 0,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "model_revision": null,
+  "seed": 42,
+  "do_sample": false,
+  "max_new_tokens": 512,
+  "dataset": "/mnt/halo/evidence-json-1796494415501350983/dev.jsonl"
+}

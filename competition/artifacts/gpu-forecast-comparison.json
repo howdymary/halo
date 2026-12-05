@@ -1,0 +1,125 @@
+{
+  "base": {
+    "n": 48,
+    "pinball": 0.010792931444484389,
+    "label_ce": 1.4988836084039054,
+    "mean_invalid_next_token_mass": 0.004122688327898294,
+    "unconditioned_greedy_invalid_count": 0,
+    "out_of_support_count": 0,
+    "coverage_80": 0.75,
+    "median_mae": 0.022364025848111976,
+    "by_horizon": {
+      "1": {
+        "n": 16,
+        "pinball": 0.00877142017070637,
+        "label_ce": 1.5085615684518794,
+        "mean_invalid_next_token_mass": 0.0036985475074073487,
+        "unconditioned_greedy_invalid_count": 0,
+        "out_of_support_count": 0,
+        "coverage_80": 0.75,
+        "median_mae": 0.018326562499999997
+      },
+      "3": {
+        "n": 16,
+        "pinball": 0.010153015433409329,
+        "label_ce": 1.5831540997656512,
+        "mean_invalid_next_token_mass": 0.004486405219487177,
+        "unconditioned_greedy_invalid_count": 0,
+        "out_of_support_count": 0,
+        "coverage_80": 0.75,
+        "median_mae": 0.02100502314716797
+      },
+      "7": {
+        "n": 16,
+        "pinball": 0.013454358729337467,
+        "label_ce": 1.4049351569941855,
+        "mean_invalid_next_token_mass": 0.0041831122568003545,
+        "unconditioned_greedy_invalid_count": 0,
+        "out_of_support_count": 0,
+        "coverage_80": 0.75,
+        "median_mae": 0.027760491897167963
+      }
+    },
+    "primary_pinball": 0.013454358729337467,
+    "model": "Qwen/Qwen3.5-4B",
+    "adapter": null,
+    "model_revision": null,
+    "manifest_sha256": "dc00b24f502cd17392b668fea2de1e980d05587ab4b31d08502ce6fe6fd2bfe2",
+    "template_sha256": "aabd04a36d371c538453bcef5f9c49d70c46c270ce1b2f30ed0509bdd3d8a7d3",
+    "predictions_sha256": "e55a5fb56b7ec858054393478111e39208a4925d8b7a47c0f6e96f7bc35d93e5",
+    "source_dataset_sha256": "2921b5ee09b24e4f18d59565a5ac7057e0673cfa31c5489de4706ce6c01dc720",
+    "development_origins": [
+      "2026-10-11",
+      "2026-10-18"
+    ],
+    "enable_thinking": false,
+    "conditioning": "Answer-letter probabilities given native empty-think prefill and forced choice#; normalized over A\u2013S",
+    "invalid_mass_scope": "Excluded next-token vocabulary mass after forced prefix; not unconstrained response validity",
+    "historical_scope": "Reused historical development cohort, not an untouched prospective test or Tinker-equivalent run",
+    "mean_forward_seconds": 0.8697149680833333,
+    "peak_allocated_gib": 8.362308979034424,
+    "peak_reserved_gib": 8.375
+  },
+  "smoke-adapter": {
+    "n": 48,
+    "pinball": 0.011160729166666664,
+    "label_ce": 5.1328125525259445,
+    "mean_invalid_next_token_mass": 0.0,
+    "unconditioned_greedy_invalid_count": 0,
+    "out_of_support_count": 0,
+    "coverage_80": 0.75,
+    "median_mae": 0.02232145833333333,
+    "by_horizon": {
+      "1": {
+        "n": 16,
+        "pinball": 0.009163281249999999,
+        "label_ce": 5.078125054381361,
+        "mean_invalid_next_token_mass": 0.0,
+        "unconditioned_greedy_invalid_count": 0,
+        "out_of_support_count": 0,
+        "coverage_80": 0.75,
+        "median_mae": 0.018326562499999997
+      },
+      "3": {
+        "n": 16,
+        "pinball": 0.010470585937499999,
+        "label_ce": 5.234375053285767,
+        "mean_invalid_next_token_mass": 0.0,
+        "unconditioned_greedy_invalid_count": 0,
+        "out_of_support_count": 0,
+        "coverage_80": 0.75,
+        "median_mae": 0.020941171874999998
+      },
+      "7": {
+        "n": 16,
+        "pinball": 0.013848320312499995,
+        "label_ce": 5.085937549910708,
+        "mean_invalid_next_token_mass": 0.0,
+        "unconditioned_greedy_invalid_count": 0,
+        "out_of_support_count": 0,
+        "coverage_80": 0.75,
+        "median_mae": 0.02769664062499999
+      }
+    },
+    "primary_pinball": 0.013848320312499995,
+    "model": "Qwen/Qwen3.5-4B",
+    "adapter": "/mnt/halo/runs/gpu-forecast-1796495602479771818/checkpoint/checkpoint-5",
+    "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "manifest_sha256": "dc00b24f502cd17392b668fea2de1e980d05587ab4b31d08502ce6fe6fd2bfe2",
+    "template_sha256": "aabd04a36d371c538453bcef5f9c49d70c46c270ce1b2f30ed0509bdd3d8a7d3",
+    "predictions_sha256": "a96401a799b365ca01af5d8b0131b690c936259764f54cbec94366ef2902829f",
+    "source_dataset_sha256": "2921b5ee09b24e4f18d59565a5ac7057e0673cfa31c5489de4706ce6c01dc720",
+    "development_origins": [
+      "2026-10-11",
+      "2026-10-18"
+    ],
+    "enable_thinking": false,
+    "conditioning": "Answer-letter probabilities given native empty-think prefill and forced choice#; normalized over A\u2013S",
+    "invalid_mass_scope": "Excluded next-token vocabulary mass after forced prefix; not unconstrained response validity",
+    "historical_scope": "Reused historical development cohort, not an untouched prospective test or Tinker-equivalent run",
+    "mean_forward_seconds": 0.13668735391666806,
+    "peak_allocated_gib": 8.335999965667725,
+    "peak_reserved_gib": 8.6484375
+  },
+  "interpretation": "Single diagnostic comparison on reused development dates after five steps; not a competition quality result or evidence of generalization"
+}

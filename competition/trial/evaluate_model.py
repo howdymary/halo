@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 from peft import PeftConfig
 
-from competition.evidence_json import evaluate_predictions
+from competition.trial.evidence_json import evaluate_predictions
 from halo.checkpoint.tools.bf16_conversion import load_model
 from halo.model_loading.tokenizer_setup import load_processing_class, resolve_tokenizer
 

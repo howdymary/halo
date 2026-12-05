@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-05T18:40:40.361620+00:00",
+  "collector": "local_firecrawl_record_normalizer",
+  "input_sha256": "3b988ca41320b4164a233720b7b9df24ad3a00a9d3f4ed744bc0a6bce15c431e",
+  "input_records": 1,
+  "candidate_records": 1,
+  "duplicate_input_indices": [],
+  "max_excerpt_words_per_source": 12,
+  "eligible_records": 0,
+  "publication_verification": "Local metadata consistency only; external platform authenticity and semantic extraction remain unverified",
+  "observation_policy": "Current capture time; input first_observed_at/retrieved_at values are ignored, never backdated",
+  "engagement_policy": "Observed cumulative counters are features, not future seven-day outcomes or forecast labels",
+  "input_file_sha256": "c49ea804d67c569dd16a7bae4678bac4eb2a94e9ba5e12f87f62657cdeef4d4e",
+  "candidates_sha256": "9a65e7b1c6b043ad92d896fbefe922dcb09e86ac75f7ef01aed93d0b03d6d8d7"
+}
+, "quarantine_reasons": ["independent_source_and_extraction_review_required", "missing_exact_provider_sku_region_contract"], "retrieved_at": "2026-12-05T18:40:40.361620+00:00", "selection_ready": false, "source_text_sha256": "d9cda54df411ce540265c423a7da7c9a7e03308e4a957663764dad42952b9e0a", "source_url": "https://x.com/nebiusai/status/1830607570488226215", "status_id_timestamp": "2024-09-02T14:03:50.505000+00:00", "target_identity": null}
