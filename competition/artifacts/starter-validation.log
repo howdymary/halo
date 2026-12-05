@@ -1,0 +1,38 @@
+✓ Initialized. View run at 
+https://modal.com/apps/howdymary/main/ap-VZUzMPPj4qlP5AEp1U6Amm
+Building image im-7u2duKewPtQr2Nj5Ej8ZbO
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/workspace
+Saving image...
+Image saved, took 4.47s
+
+Built image im-7u2duKewPtQr2Nj5Ej8ZbO in 6.63s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/maryliu/Documents/Codex/2026-12-05/lo/work/validate_starter.py
+├── ✓ Uploaded /Users/maryliu/Documents/Codex/2026-12-05/lo/work/halo-private
+└── ✓ Created Function validate.
+All checks passed!
+test_correct_value_with_fabricated_or_wrong_role_evidence_fails (competition.test_evidence_json.EvidenceJsonTests.test_correct_value_with_fabricated_or_wrong_role_evidence_fails) ... ok
+test_generation_is_reproducible_and_split_families_do_not_overlap (competition.test_evidence_json.EvidenceJsonTests.test_generation_is_reproducible_and_split_families_do_not_overlap) ... ok
+test_gold_response_scores_every_field (competition.test_evidence_json.EvidenceJsonTests.test_gold_response_scores_every_field) ... ok
+test_missing_prediction_counts_as_failure (competition.test_evidence_json.EvidenceJsonTests.test_missing_prediction_counts_as_failure) ... ok
+test_null_everywhere_cannot_win_by_abstaining (competition.test_evidence_json.EvidenceJsonTests.test_null_everywhere_cannot_win_by_abstaining) ... ok
+test_schema_rejects_duplicate_keys_extra_text_and_half_nulls (competition.test_evidence_json.EvidenceJsonTests.test_schema_rejects_duplicate_keys_extra_text_and_half_nulls) ... ok
+test_scoring_cli_counts_truncated_valid_json_as_failure (competition.test_evidence_json.EvidenceJsonTests.test_scoring_cli_counts_truncated_valid_json_as_failure) ... ok
+test_whole_report_cannot_replace_a_supporting_line (competition.test_evidence_json.EvidenceJsonTests.test_whole_report_cannot_replace_a_supporting_line) ... ok
+test_wrong_role_is_not_supported_merely_because_value_appears (competition.test_evidence_json.EvidenceJsonTests.test_wrong_role_is_not_supported_merely_because_value_appears) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.137s
+
+OK
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/howdymary/main/ap-VZUzMPPj4qlP5AEp1U6Amm

@@ -4,6 +4,7 @@
 
 - Track: ft-hf
 - Model: Qwen/Qwen3-4B-Instruct-2507
+- Best-use track: Modal
 - Team lead: @howdymary (solo)
 - Branch of the public fork for the final code: work (public fork pending)
 
@@ -18,11 +19,18 @@ task training, with separate training and evaluation record/template families.
 
 No task-quality result has been measured. Initial training pipeline check pending.
 Final training and evaluation commands will be recorded after validation.
+The dataset generator, scorer, and base/adapter evaluation command are implemented.
+Starter validation passed; its log is in `competition/artifacts/starter-validation.log`.
 
 ## What it builds on
 
 Halo and Qwen/Qwen3-4B-Instruct-2507. Initial pipeline check uses the shipped
 UltraChat LoRA recipe; task data will be generated from structured records.
+
+## Platforms used
+
+Modal runs the Halo validation and the bounded single-H100 training check, with
+datasets, model cache, and logs on a persistent Volume.
 
 ## Limits
 
