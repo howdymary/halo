@@ -1,45 +1,41 @@
-# Submission
-
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+# Evidence-backed bug report extraction
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: Qwen/Qwen3-4B-Instruct-2507
+- Team lead: @howdymary (solo)
+- Branch of the public fork for the final code: work (public fork pending)
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Use Halo LoRA SFT to extract affected version, last working version, platform,
+and error message from bug reports. Every value must include an exact supporting
+quote; absent facts must produce null. Establish the base-model evaluation before
+task training, with separate training and evaluation record/template families.
 
-## Result
+## Result and reproduction
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+No task-quality result has been measured. Initial training pipeline check pending.
+Final training and evaluation commands will be recorded after validation.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Halo and Qwen/Qwen3-4B-Instruct-2507. Initial pipeline check uses the shipped
+UltraChat LoRA recipe; task data will be generated from structured records.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+No claim of quality improvement or practical generalization yet. Final public
+model, datasets, writeup, and submission remain pending.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @howdymary, 2026-12-05.
+- Participant confirmed acceptance, Terms and competition README read, App
+  installed only on the selected private repository, and its branch-copying
+  behavior (about every 30 minutes, without a reply).
+- Participant confirmed solo participation and public final code/model/data/writeup.
+- Current organizer guides extend the cutoff to Dec 13, 2026, 11:59 PM Pacific:
+  https://whitecircle.notion.site/How-to-submit-426c3dbe979081f7af37c3387c946dd8
+  (the repository still contains the earlier Dec 10 cutoff).
