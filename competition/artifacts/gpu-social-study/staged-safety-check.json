@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "staged_files": 56,
+  "staged_bytes": 952734,
+  "prior_changed_blob_bytes": 1481753,
+  "conservative_changed_history_bytes": 2434487,
+  "violations": []
+}

@@ -1,0 +1,40 @@
+{
+  "transformation": "Trailing horizontal whitespace removed from console display copies; experiment values unchanged. Original run logs remain outside git and in retained runs.",
+  "files": [
+    {
+      "file": "budget-status-run.log",
+      "original_sha256": "b3d91cc3af7f2e0f53f0720661688949d0cb01b631844f121865a2d819fce335",
+      "display_sha256": "3a5a15f71e574995d5756820403906b57d558298451fedacaec91bf4e0af9a94"
+    },
+    {
+      "file": "deployed-status-run.log",
+      "original_sha256": "a129c8631fb1ce72c2dc61604c6a9ad03916fadd264ca325b6cd3ca109f47943",
+      "display_sha256": "cc1852b16e27507943fe582b00d2edad977e13bf16dd11ab2a7ff48f77f079b6"
+    },
+    {
+      "file": "final-manifest-validation.log",
+      "original_sha256": "c5f1007141c23440fef40a92b0848fba4a6df7a5193f339a5806d33034a8d786",
+      "display_sha256": "86081d2507f5c6e27342890d6313f74076e6af1bf4c0be4c312e0852aab32960"
+    },
+    {
+      "file": "final-validation-run.log",
+      "original_sha256": "39f56188b7aa80d0c12aec7fa0954e5d7306e03688e45e588c4459d5afafebde",
+      "display_sha256": "3ccd29868a53bc99cf9d1df61410bf33994add37d8c7075adad4d59d734b3848"
+    },
+    {
+      "file": "study-deploy.log",
+      "original_sha256": "0e08c316fcb32044e6d6e1fb405805725dbfd65db0c6bfbd4f637bac16dfbc04",
+      "display_sha256": "abe1f7069fb2dbc90895d2e27b65da1c5585f238e98ba505fa43c3339f168a8d"
+    },
+    {
+      "file": "study-final-deploy.log",
+      "original_sha256": "926fe7bfd0aeed41aab3f2a08f8445e2a9035aa53c82832ce8edbbfad7c327ca",
+      "display_sha256": "d7754fdecf9167182b0ff2e90686ded082372020ad86575b83dc9eeb0fadd4cb"
+    },
+    {
+      "file": "study-pilot-registration.log",
+      "original_sha256": "dfbad9ccf3069e07bb5da216b8c089593540eae475ae322c1597cf7c866bd52e",
+      "display_sha256": "cbd9e9ff612b78450ab475cc3d2cb77bebf595b82cfd45526c4eed3019057f3d"
+    }
+  ]
+}

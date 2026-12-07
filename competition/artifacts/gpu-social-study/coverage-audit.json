@@ -1,0 +1,160 @@
+{
+  "archive_review_records": 3,
+  "archive_reviews_human_reviewed": false,
+  "archived_index": {
+    "archive_capture_at": "2026-08-24T18:03:23+00:00",
+    "archive_url": "https://web.archive.org/web/20260824180323id_/https://gpurentalprices.com/api/latest.json",
+    "complete_exact_contracts": 0,
+    "content_sha256": "d4242b34e7cbdefeed1a16159cad8a39a3b8cb351d5e874b38d2c539ac16eb5b",
+    "historical_price_unit_verified": false,
+    "requested_archive_timestamp": "20260824180323",
+    "returned_exact_requested_timestamp": true,
+    "selected_price_candidates": 96,
+    "selected_providers": {
+      "aws": 5,
+      "azure": 10,
+      "baseten": 2,
+      "cerebrium": 3,
+      "coreweave": 2,
+      "crusoe": 3,
+      "datacrunch": 3,
+      "digitalocean": 1,
+      "fal": 1,
+      "fireworks": 1,
+      "gcp": 6,
+      "gmicloud": 1,
+      "hyperstack": 4,
+      "jarvislabs": 3,
+      "koyeb": 3,
+      "lambda": 4,
+      "latitude": 1,
+      "massedcompute": 5,
+      "modal": 3,
+      "nebius": 1,
+      "ovh": 2,
+      "primeintellect": 2,
+      "replicate": 2,
+      "runpod": 11,
+      "scaleway": 2,
+      "sfcompute": 1,
+      "spheron": 4,
+      "tensordock": 4,
+      "thundercompute": 2,
+      "together": 1,
+      "voltagepark": 1,
+      "vultr": 2
+    },
+    "source_generated_at": "2026-08-24T05:56:49.597Z",
+    "source_url": "https://gpurentalprices.com/api/latest.json",
+    "status": "archived_index_candidates_retained_not_exact_contract_truth",
+    "total_offers_in_retained_body": 295,
+    "total_providers_in_retained_body": 34,
+    "training_rights_approved": false
+  },
+  "audit_at": "2026-12-07T04:31:29.377514+00:00",
+  "calendar": {
+    "candidate_dates": 30,
+    "purge_gap_dates": 14,
+    "split_origins": 16
+  },
+  "coverage": {
+    "as_of": "2026-12-07T04:31:29.377514+00:00",
+    "audit_at": "2026-12-07T04:31:29.377514+00:00",
+    "descriptive_contracts": 2182,
+    "eligible_social_training_cases": 0,
+    "evidence_quality_reasons": {
+      "collector_record_not_document": 136,
+      "content_sha256_missing_or_invalid": 38,
+      "event_type_missing": 2263,
+      "historical_availability_unverified": 2263,
+      "semantic_review_missing": 2263,
+      "semantic_scope_missing": 2263,
+      "source_url_invalid": 37,
+      "supporting_quote_missing": 2263
+    },
+    "forecast_cases": 0,
+    "gap_reasons": {
+      "qualified_price_history_insufficient": 32800
+    },
+    "input_evidence_records": 2266,
+    "input_price_records": 489641,
+    "interpretation": "Descriptive historical observations and candidate documents do not establish verified as-of forecasting evidence",
+    "label_statuses": {},
+    "normalization_errors": {},
+    "normalized_evidence_records": 2266,
+    "normalized_price_records": 489641,
+    "origin_packets": 0,
+    "price_only_packets": 0,
+    "price_quality_reasons": {
+      "historical_availability_unverified": 489545,
+      "identity_incomplete": 3300,
+      "quote_time_date_only": 3204,
+      "semantic_review_missing": 3204,
+      "unit_not_usd_per_gpu_hour": 96
+    },
+    "qualified_evidence_records": 3,
+    "qualified_price_records": 0,
+    "quarantined_cross_split_event_families": [],
+    "retained_body_digest_cache": {
+      "currsize": 690,
+      "hits": 491179,
+      "maxsize": 2048,
+      "misses": 690
+    },
+    "retained_content_digest_cache": {
+      "currsize": 2229,
+      "hits": 95,
+      "maxsize": 8192,
+      "misses": 2229
+    },
+    "social_packets": 0
+  },
+  "document_candidates": 2266,
+  "historical_price_cutoff": "2026-11-06",
+  "interpretation": "Actual source-dated prices and retained evidence; verified joint cases require all source, semantic, time, label and rights gates. Zero eligible training cases is a valid audit result.",
+  "legacy": {
+    "descriptive_observations": 3204,
+    "excluded_post_cutoff_records": 0,
+    "historical_availability_verified": false,
+    "series": 36,
+    "source_sha256": "4490497a114c034e2935967d4e85ddd65e006ea81958918dd7a4efb73cff9319"
+  },
+  "query_interval_audit": {
+    "bounded_calls": 106,
+    "calls_with_violations": 9,
+    "completeness_claimed": false,
+    "post_record_statuses": {
+      "source_creation_outside_requested_interval": 99,
+      "within_requested_interval": 1941
+    },
+    "quarantined_source_records": 99
+  },
+  "ratecard_review_metadata": {
+    "claim_records": 37,
+    "eligible_price_observations_added": 0,
+    "interpretation": "Metadata review candidates have missing offer columns; no exact-contract or training-label promotion",
+    "source_sha256": "c2fcfc3498f0461651dd303c6aed0e4e6ed217f63cb4e002e70f86e76aff9737",
+    "source_urls": [
+      "https://nebius.com/prices",
+      "https://www.runpod.io/pricing"
+    ],
+    "status": "price_claim_review_candidates_not_training_labels"
+  },
+  "status": "initial_coverage_audit_complete",
+  "study_id": "halo-social-forecast-v1",
+  "upstream": {
+    "duplicate_probe_policy": "Historical probe Parquets are retained for provenance but not extracted again; upstream receipt body hashes are unique",
+    "historical_availability_verified": false,
+    "input_receipts_sha256": "5b4574ff0cb2af2c4c2d35ca3933b1bf71d748b81f03feb1fa2a78d54152a379",
+    "providers": {
+      "aws": 36093,
+      "azure": 138708,
+      "gcp": 212678,
+      "lambda": 83527,
+      "nebius": 1744,
+      "runpod": 13591
+    },
+    "selected_price_records": 486341,
+    "snapshots": 436
+  }
+}

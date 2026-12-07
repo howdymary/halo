@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "study_id": "halo-social-forecast-v1",
+  "status": "data_collection_and_operational_pilot",
+  "collection_stop_at": "2027-08-12T00:00:00+00:00",
+  "capture_cron_utc": "30 17 * * *",
+  "issue_cron_utc": "10 19 * * *",
+  "settlement_cron_utc": "10 0 * * *",
+  "max_http_response_bytes": 2000000,
+  "http_timeout_seconds": 30,
+  "pilot": {
+    "panel_id": "daily-reference-pilot-20261208",
+    "purpose": "operational_pilot",
+    "first_origin": "2026-12-08",
+    "last_origin": "2027-01-31",
+    "quote_window_utc": [
+      "17:00",
+      "19:00"
+    ],
+    "cutoff_utc": "19:00",
+    "issuance_deadline_utc": "20:00",
+    "min_history_days": 1,
+    "history_window_days": 180,
+    "max_contracts": 8,
+    "selected_pricing_tier": "on-demand",
+    "target_families": [
+      "a100",
+      "h100"
+    ],
+    "arm_models": {
+      "P": "persistence-v1",
+      "PE": "empirical-residual-v1",
+      "N": "empirical-log-return-v1",
+      "NQ": "ridge-residual-v1"
+    },
+    "price_reference_arm": "NQ",
+    "final_analysis_after": "2027-02-09T00:00:00+00:00",
+    "min_paired_origins": 10,
+    "block_length_origins": 7,
+    "minimum_effect_usd": 0,
+    "max_failure_rate": 0.1,
+    "confidence_level": 0.95,
+    "cohort_rule": "Deterministic provider round-robin over sorted complete A100/H100 on-demand identities; uses metadata, never forecast scores. Baseline-only operational panel; missing and stale quotes are skipped with reasons."
+  },
+  "confirmatory_design": {
+    "status": "draft_not_locked_no_confirmatory_forecasts",
+    "proposed_first_origin": "2027-02-07",
+    "proposed_last_origin": "2027-08-01",
+    "proposed_final_analysis_after": "2027-08-10T00:00:00+00:00",
+    "weekly_origins": 26,
+    "min_contracts": 8,
+    "min_providers": 3,
+    "minimum_history_days": 56,
+    "required_arms": [
+      "P",
+      "PE",
+      "N",
+      "NQ",
+      "U0",
+      "U1",
+      "T0",
+      "T1"
+    ],
+    "primary_horizon_days": 7,
+    "primary_metric": "paired origin-block mean q10/q50/q90 dollar pinball",
+    "confidence_level": 0.95,
+    "required_before_lock": [
+      "Actual pinned base and trained artifacts with reload/generation proof",
+      "Frozen same-packet U1/T1 and matched-supervision T0/T1 training",
+      "Qualified training/evaluation data with permitted reuse",
+      "Development power/precision assessment and practical effect threshold",
+      "Adequate observed price variation; evaluate spot/marketplace cohorts separately from stable on-demand rate cards",
+      "Freeze source, normalization and extractor versions; engagement features require actual cutoff-valid counter snapshots",
+      "Frozen final cohort and origin dates before first cutoff"
+    ],
+    "missed_readiness_rule": "No backdated issuance; a changed calendar requires a new pre-origin panel registration."
+  },
+  "permission_review": {
+    "verified": true,
+    "unit": "USD/GPU-hour",
+    "min_gpus_semantics": "minimum_reported_contract_allocation",
+    "initial_permission_body_sha256": "f9c48853142b0340dfd7d9e49ed04a153b9dd53edee9edd859a7818069ba64e9",
+    "initial_permission_raw_file": "source-probes/20261207T035017884895Z/permission.raw",
+    "reviewed_at": "2026-12-07T04:03:04+00:00",
+    "reviewed_by": "Codex GPT-6 source-contract review",
+    "human_review": false,
+    "model_training": true,
+    "public_redistribution": true,
+    "license": "CC-BY-4.0",
+    "source_url": "https://gpurentalprices.com/data",
+    "contract_sha256_status": "computed in official Halo image from retained reviewed source definitions before use"
+  },
+  "external_collection": {
+    "status": "active_daily_heartbeat",
+    "automation_id": "collect-gpu-forecasting-evidence",
+    "broad_queries_daily": 2,
+    "high_engagement_queries_daily": 2,
+    "engagement_filters_exploratory": true,
+    "engagement_snapshots_must_precede_forecast_cutoff": true,
+    "captured_counters_are_not_historical_engagement": true,
+    "proposed_local_time": "09:00 America/Los_Angeles",
+    "max_anyapi_calls_per_run": 4,
+    "max_returned_items_per_call": 20,
+    "expected_anyapi_credits_per_call": 5,
+    "max_daily_firecrawl_credits": 40,
+    "hard_total_firecrawl_credits": 6000,
+    "initial_intake_conservative_debit": 175,
+    "prospective_ledger_cap": 5825,
+    "stop_at": "2027-08-12T00:00:00+00:00",
+    "actual_timestamp_filtering_required": true,
+    "metadata_dates_do_not_establish_historical_body": true,
+    "training_and_public_release_not_automatic": true
+  },
+  "news_discovery": {
+    "enabled": true,
+    "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "max_records": 100,
+    "lookback_hours": 72,
+    "query": "(H100 OR A100 OR H200 OR B200) (price OR rental OR capacity)",
+    "interpretation": "Newly observed article metadata and links only; reported seendate does not verify historical article text or license"
+  },
+  "protected_boundaries": {
+    "protected_dates": [
+      "2026-11-07",
+      "2026-11-13"
+    ],
+    "original_reference_repo_read_only": true,
+    "old_prospective_studies_unchanged": true
+  },
+  "publishing": {
+    "public_release": false,
+    "final_review": false
+  }
+}

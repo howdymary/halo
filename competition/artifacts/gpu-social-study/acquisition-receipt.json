@@ -1,0 +1,28 @@
+{
+  "study_id": "halo-social-forecast-v1",
+  "initial_batch_conservative_credit_cap": 175,
+  "root_gross_reserved_credits": 90,
+  "historical_price_agent_gross_reserved_credits": 85,
+  "unresolved_reserved_credits_included": 5,
+  "refunds_expand_budget": false,
+  "firecrawl_balance_at_start": 9938,
+  "firecrawl_balance_after_batch": 9793,
+  "balance_delta_including_refunds": 145,
+  "x_historical_raw_post_records": 120,
+  "x_calls": 6,
+  "x_interval_validation": "Actual record creation times are checked independently; provider search filters are not trusted",
+  "gdelt_article_metadata_records": 99,
+  "gdelt_metadata_is_verified_historical_body": false,
+  "archived_index": {
+    "source": "https://gpurentalprices.com/api/latest.json",
+    "capture": "2026-08-24T18:03:23Z",
+    "offers": 295,
+    "providers": 34,
+    "complete_region_instance_minimum_gpu_contracts": 0
+  },
+  "provider_archived_ratecard_review_candidates": 37,
+  "independently_reviewed_archived_evidence_bodies": 3,
+  "human_reviewed": false,
+  "training_or_public_release_rights_implied_by_retrieval": false,
+  "historical_intake_report": "../historical-price-intake/intake-report.json"
+}

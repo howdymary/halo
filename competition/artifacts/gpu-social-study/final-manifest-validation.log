@@ -1,0 +1,21 @@
+✓ Initialized. View run at
+https://modal.com/apps/howdymary/main/ap-NSpDDyJ14Ju75ZPLPDU6f7
+✓ Created objects.
+├── ✓ Uploaded
+│   /Users/maryliu/Documents/Codex/2026-12-05/lo/work/gpu-social-study/schema_va
+│   lidate.py
+├── ✓ Uploaded
+│   /Users/maryliu/Documents/Codex/2026-12-05/lo/work/gpu-social-study/official-
+│   submission-template.yaml
+├── ✓ Uploaded
+│   /Users/maryliu/Documents/Codex/2026-12-05/lo/work/halo-private/competition/s
+│   ubmission.yaml
+└── ✓ Created Function check.
+{
+  "status": "passed",
+  "final_review": false,
+  "manifest_sha256": "0f8ba2962e18f2dc418985cd65ef454d5a1f07ec8b27b09894d92e077c33f9a0"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at
+https://modal.com/apps/howdymary/main/ap-NSpDDyJ14Ju75ZPLPDU6f7

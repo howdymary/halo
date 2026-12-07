@@ -1,0 +1,15 @@
+{
+  "automation_id": "collect-gpu-forecasting-evidence",
+  "name": "Collect GPU forecasting evidence",
+  "kind": "heartbeat",
+  "status": "ACTIVE",
+  "local_time": "09:00 America/Los_Angeles",
+  "notification_policy": "failed_runs_only",
+  "prompt": "competition/gpu_social_daily_intake_prompt.txt",
+  "daily_anyapi_calls": 4,
+  "sampling_strata": {"broad_recent": 2, "high_engagement": 2},
+  "uses_shared_deployed_modal_worker": true,
+  "requires_desktop_availability": true,
+  "stop_at": "2027-08-12T00:00:00+00:00",
+  "future_runs_do_not_authorize_training_or_publication": true
+}

@@ -1,0 +1,85 @@
+{
+  "job_dir": "/mnt/halo/social-forecast/halo-social-forecast-v1/jobs/status-1796618204450909248",
+  "result": {
+    "study_id": "halo-social-forecast-v1",
+    "checked_at": "2026-12-07T04:36:45.270881+00:00",
+    "captures": 1,
+    "latest_capture": {
+      "capture_dir": "/mnt/halo/social-forecast/halo-social-forecast-v1/captures/capture-20261207T042056043003Z",
+      "completed_at": "2026-12-07T04:21:02.327805+00:00",
+      "eligible_price_rows": 0,
+      "errors": [],
+      "evidence_candidates": [],
+      "price_rows": 617,
+      "receipts": {
+        "health": {
+          "body_sha256": "185868efa90402219dc0dc6e8b84d28e2a9b4e9719090067f5bb7d7bc30af81f",
+          "bytes": 17113,
+          "headers": {
+            "Content-Length": "17113",
+            "Content-Type": "application/json",
+            "Date": "Mon, 07 Dec 2026 04:20:57 GMT",
+            "ETag": "\"6b13d5f1-42d9\"",
+            "Last-Modified": "Sat, 05 Dec 2026 09:14:25 GMT"
+          },
+          "http_status": 200,
+          "observed_at": "2026-12-07T04:20:57.170630+00:00",
+          "raw_file": "raw/185868efa90402219dc0dc6e8b84d28e2a9b4e9719090067f5bb7d7bc30af81f.bin",
+          "requested_at": "2026-12-07T04:20:56.682316+00:00",
+          "url": "https://gpurentalprices.com/api/health.json"
+        },
+        "latest": {
+          "body_sha256": "5e92788855cbbb53befd3d452b259914f60f867eec16398fc93dd3863d9786c2",
+          "bytes": 512208,
+          "headers": {
+            "Content-Length": "512208",
+            "Content-Type": "application/json",
+            "Date": "Mon, 07 Dec 2026 04:20:57 GMT",
+            "ETag": "\"6b13d5f1-7d0d0\"",
+            "Last-Modified": "Sat, 05 Dec 2026 09:14:25 GMT"
+          },
+          "http_status": 200,
+          "observed_at": "2026-12-07T04:20:58.054960+00:00",
+          "raw_file": "raw/5e92788855cbbb53befd3d452b259914f60f867eec16398fc93dd3863d9786c2.bin",
+          "requested_at": "2026-12-07T04:20:57.175088+00:00",
+          "url": "https://gpurentalprices.com/api/latest.json"
+        },
+        "permission": {
+          "body_sha256": "e5287bea320a3a14684263d71b36b04185bad6fcd01f609aac36d25e04549c7c",
+          "bytes": 41844,
+          "headers": {
+            "Content-Type": "text/html; charset=utf-8",
+            "Date": "Mon, 07 Dec 2026 04:20:56 GMT",
+            "Last-Modified": "Sat, 05 Dec 2026 09:14:25 GMT"
+          },
+          "http_status": 200,
+          "observed_at": "2026-12-07T04:20:56.676961+00:00",
+          "raw_file": "raw/e5287bea320a3a14684263d71b36b04185bad6fcd01f609aac36d25e04549c7c.bin",
+          "requested_at": "2026-12-07T04:20:56.043137+00:00",
+          "url": "https://gpurentalprices.com/data"
+        }
+      },
+      "snapshot_quality_reasons": [
+        "source_snapshot_not_current_utc_day"
+      ],
+      "started_at": "2026-12-07T04:20:56.043003+00:00",
+      "status": "captured",
+      "study_id": "halo-social-forecast-v1"
+    },
+    "normalized_price_records": 617,
+    "qualified_price_records": 0,
+    "external_candidate_documents": 61,
+    "external_distinct_x_ids": 54,
+    "external_quarantined_records": 1,
+    "latest_news_discovery": {
+      "error_type": "HTTPError",
+      "historical_body_verified": false,
+      "requested_at": "2026-12-07T04:21:02.432583+00:00",
+      "status": "source_error",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28H100+OR+A100+OR+H200+OR+B200%29+%28price+OR+rental+OR+capacity%29&mode=artlist&format=json&startdatetime=20261204042102&enddatetime=20261207042102&maxrecords=100&sort=datedesc"
+    },
+    "pilot_lock_exists": true,
+    "confirmatory_status": "draft_not_locked_no_confirmatory_forecasts",
+    "collection_stop_at": "2027-08-12T00:00:00+00:00"
+  }
+}

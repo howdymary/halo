@@ -1,0 +1,20 @@
+All checks passed!
+test_capture_metrics_are_never_backdated_to_post_publication (competition.test_gpu_x_feed.GpuXFeedTests.test_capture_metrics_are_never_backdated_to_post_publication) ... ok
+test_cli_writes_new_outputs_and_refuses_overwrite (competition.test_gpu_x_feed.GpuXFeedTests.test_cli_writes_new_outputs_and_refuses_overwrite) ... ok
+test_excerpt_limits_and_no_fulltext_export (competition.test_gpu_x_feed.GpuXFeedTests.test_excerpt_limits_and_no_fulltext_export) ... ok
+test_future_capture_uses_older_valid_snapshot_and_keeps_quarantine_reason (competition.test_gpu_x_feed.GpuXFeedTests.test_future_capture_uses_older_valid_snapshot_and_keeps_quarantine_reason) ... ok
+test_future_publication_missing_and_conflicting_capture_do_not_create_metrics (competition.test_gpu_x_feed.GpuXFeedTests.test_future_publication_missing_and_conflicting_capture_do_not_create_metrics) ... ok
+test_high_engagement_is_exploratory_with_independent_lexical_filters (competition.test_gpu_x_feed.GpuXFeedTests.test_high_engagement_is_exploratory_with_independent_lexical_filters) ... ok
+test_invalid_and_conflicting_counts_remain_unknown (competition.test_gpu_x_feed.GpuXFeedTests.test_invalid_and_conflicting_counts_remain_unknown) ... ok
+test_invalid_json_is_audited_without_dropping_valid_neighbors (competition.test_gpu_x_feed.GpuXFeedTests.test_invalid_json_is_audited_without_dropping_valid_neighbors) ... ok
+test_invalid_status_hosts_and_nonmatching_ids_are_not_post_links (competition.test_gpu_x_feed.GpuXFeedTests.test_invalid_status_hosts_and_nonmatching_ids_are_not_post_links) ... ok
+test_latest_snapshot_is_whole_not_maximum_or_carried_forward (competition.test_gpu_x_feed.GpuXFeedTests.test_latest_snapshot_is_whole_not_maximum_or_carried_forward) ... ok
+test_legacy_shape_and_space_utc_capture_are_supported (competition.test_gpu_x_feed.GpuXFeedTests.test_legacy_shape_and_space_utc_capture_are_supported) ... ok
+test_missing_counts_are_null_and_real_zero_is_retained (competition.test_gpu_x_feed.GpuXFeedTests.test_missing_counts_are_null_and_real_zero_is_retained) ... ok
+test_null_edit_ids_and_duplicate_body_provenance (competition.test_gpu_x_feed.GpuXFeedTests.test_null_edit_ids_and_duplicate_body_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.039s
+
+OK
+{"all_interactions_unknown_posts": 40, "capacity_relevant_posts": 938, "distinct_authors": 1063, "distinct_posts": 1886, "high_engagement_posts": 175, "high_engagement_rental_or_capacity_posts": 142, "high_engagement_rule": "Exploratory: likes >=100 OR reposts >=25 OR views >=10000; missing counters remain unknown.", "ignored_source_x_records": 0, "input_files": 266, "interpretation": "Counters as returned at capture; engagement and lexical relevance do not establish GPU price impact. No historical engagement features or causal effect is inferred.", "invalid_input_files": 0, "metrics_as_of_max": "2026-12-07T04:25:27.736000+00:00", "metrics_as_of_min": "2026-12-07T02:41:35+00:00", "metrics_quarantined_posts": 0, "partial_interaction_posts": 40, "post_time_max": "2026-12-07T04:25:07+00:00", "post_time_min": "2024-09-11T07:37:51+00:00", "rental_price_relevant_posts": 1089, "source_x_records": 2140}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "initial": {
+    "status": "55 matching posts · 1,886 collected posts available",
+    "cards": 8,
+    "first": "@elonmusk"
+  },
+  "all": "1,886 matching posts · 1,886 collected posts available",
+  "search": "11 matching posts · 1,886 collected posts available",
+  "interaction_checks": [
+    "all 1886 posts",
+    "author search",
+    "pagination",
+    "390px no horizontal overflow"
+  ],
+  "exceptions": [],
+  "mobile_size": {
+    "width": 358,
+    "scroll": 358
+  }
+}

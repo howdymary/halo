@@ -1,0 +1,52 @@
+✓ Initialized. View run at
+https://modal.com/apps/howdymary/main/ap-bqWbh5aWMIRIQCFLAgZgWb
+✓ Created objects.
+├── ✓ Uploaded
+│   /Users/maryliu/Documents/Codex/2026-12-05/lo/work/halo-private/competition/m
+│   odal_gpu_social_study.py
+├── ✓ Uploaded /Users/maryliu/Documents/Codex/2026-12-05/lo/work/halo-private
+├── ✓ Created Function scheduled_tick.
+├── ✓ Created Function command.
+└── ✓ Created Function validate.
+{
+  "job_dir": "/mnt/halo/social-forecast/halo-social-forecast-v1/jobs/budget-1796618203350291250",
+  "result": {
+    "as_of_utc": "2026-12-07T04:36:43.572113+00:00",
+    "blocked": false,
+    "call_authorized": false,
+    "config": {
+      "daily_cap": 40,
+      "initial_intake_conservative_debit": 175,
+      "lifetime_cap": 5825,
+      "max_calls_per_reservation": 4,
+      "max_reservation_credits": 20,
+      "stop_at": "2027-08-12T00:00:00+00:00",
+      "study_lifetime_cap": 6000
+    },
+    "confirmed_gross_credits": 20,
+    "daily_gross_accounted_credits": {
+      "2026-12-07": 20
+    },
+    "gross_accounted_credits": 20,
+    "initial_intake_conservative_debit": 175,
+    "initialized": true,
+    "journal_head_sha256": "0ba5aeeee7f8d8dbc33b777d25ccf9cced59bcd3b1cc0755a9be8a2644251d5d",
+    "journal_records": 3,
+    "ledger_scope": "prospective_external_calls",
+    "open_reservations": [],
+    "remaining_lifetime_credits": 5805,
+    "remaining_today_credits": 20,
+    "reported_refund_credits": 0,
+    "reservations": 1,
+    "schema_version": 1,
+    "stopped": false,
+    "study_id": "halo-social-forecast-v1",
+    "today_gross_accounted_credits": 20,
+    "total_study_committed_credits": 195,
+    "total_study_lifetime_cap": 6000,
+    "unresolved_reserved_credits": 0
+  }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at
+https://modal.com/apps/howdymary/main/ap-bqWbh5aWMIRIQCFLAgZgWb

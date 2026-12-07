@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "halo_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "execution": "current local source uploaded to official Halo CPU image; not deployed validation",
+  "app_url": "https://modal.com/apps/howdymary/main/ap-SqKzizEjHA06dLSYapLn4O",
+  "validation_dir": "/mnt/halo/social-forecast/halo-social-forecast-v1/validation/1796618202880672793",
+  "ruff_passed": true,
+  "test_count": 196,
+  "test_elapsed_seconds": 2.294,
+  "unittest_ok": true,
+  "retained_log": "final-validation.log"
+}
