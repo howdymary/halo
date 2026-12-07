@@ -1,0 +1,30 @@
+{
+  "remote_root": "/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/transfer",
+  "files": [
+    {
+      "file": "base-seed17.log",
+      "sha256": "04a25e2a08a14ca2931995fb2a704e96da2b9335b7323738a7be56040639b8f8",
+      "bytes": 76346
+    },
+    {
+      "file": "base-seed17/predictions.jsonl",
+      "sha256": "98bf2edf653158921cdd0a2099770c4cdf40105761d32c9ff455b9d9ddf9fbc9",
+      "bytes": 312766
+    },
+    {
+      "file": "sft-seed17/predictions.jsonl",
+      "sha256": "bafd813ed8bfeefd48844cc49c2ea98bb58601dff59057d20c089e7ffb89161d",
+      "bytes": 523836
+    },
+    {
+      "file": "prepare-seed17.log",
+      "sha256": "72d489e1c8eb827ccc2e5a3b377577953588f6bfa39c8bdc7e19945b324ee894",
+      "bytes": 1041
+    },
+    {
+      "file": "sft-seed17.log",
+      "sha256": "346c0b27fa6cf2a3f5c4cf22aa93c754c0196a768bb0b0a45c775317300e85f1",
+      "bytes": 85289
+    }
+  ]
+}

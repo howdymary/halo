@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "reconstructed_output_sha256": "122de6c3a0df74493612b6b5b2fbbea9d0540cc0538dffba6b67339270c3756f",
+  "source_sha256": "e560fc3fe35018a848e1d7165e8d7035b5e33c26a5510035a603e9ea99fc6f87",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "model_calls": 0,
+  "statistical_tests": 0,
+  "ruff": {
+    "exit_code": 0,
+    "stdout": "All checks passed!\n"
+  },
+  "stdout": "{\"output\": \"/tmp/posthoc-rebuilt.json\", \"sha256\": \"122de6c3a0df74493612b6b5b2fbbea9d0540cc0538dffba6b67339270c3756f\", \"model_calls\": 0, \"statistical_tests\": 0}\n"
+}

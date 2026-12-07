@@ -1,0 +1,24 @@
+{
+  "seed": 43,
+  "completed_at_utc": "2026-12-07T12:28:34.544Z",
+  "outcome_status": "completed",
+  "registration_sha256": "bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838",
+  "request_sha256": "2d742b764ad10a99e17a9190d9202f5f9320ea6b536aa2ec89016f2088f28a40",
+  "attempt_dir": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43",
+  "adapter": {
+    "path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/adapter/checkpoint-90",
+    "sha256": "aff079c913a8e6b04074746c5e7a2c6955af867cab501de744fbb82bc4da821a"
+  },
+  "retained_files": [
+    "outcome.json",
+    "adapter.json",
+    "base-study/metrics.json",
+    "base-study/summary.json",
+    "base-regression/metrics.json",
+    "base-regression/summary.json",
+    "sft-study/metrics.json",
+    "sft-study/summary.json",
+    "sft-regression/metrics.json",
+    "sft-regression/summary.json"
+  ]
+}

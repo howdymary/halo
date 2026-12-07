@@ -1,0 +1,105 @@
+{
+  "schema_version": "gpu-grounding-posthoc-descriptive-decomposition-v1",
+  "status": "POSTHOC DESCRIPTIVE; not a preregistered primary metric",
+  "definition": "schema_valid AND decision_correct AND value_correct, ignoring all_citations_exact and required_proof_covered, compared with the unchanged full primary row.success.",
+  "denominator": "All480 presentations per role/seed; same retained rows, no filtering or selection.",
+  "inference": "No bootstrap, confidence interval, hypothesis test or new model inference. These flags mix schema/decision/value behavior; they do not isolate reasoning or causal learning mechanisms.",
+  "rows": [
+    {
+      "seed": 17,
+      "role": "base",
+      "denominator": 480,
+      "schema_decision_value_ignoring_proof_n": 414,
+      "schema_decision_value_ignoring_proof_rate": 0.8625,
+      "full_primary_success_n": 374,
+      "full_primary_success_rate": 0.7791666666666667,
+      "additional_literal_citation_or_required_support_failure_n": 40,
+      "additional_literal_citation_or_required_support_failure_rate": 0.08333333333333333,
+      "source_metrics_sha256": "659be5106a790f38933d1d81326f0379a6fce83358921bb5ce8dc91615960456"
+    },
+    {
+      "seed": 17,
+      "role": "sft",
+      "denominator": 480,
+      "schema_decision_value_ignoring_proof_n": 471,
+      "schema_decision_value_ignoring_proof_rate": 0.98125,
+      "full_primary_success_n": 458,
+      "full_primary_success_rate": 0.9541666666666667,
+      "additional_literal_citation_or_required_support_failure_n": 13,
+      "additional_literal_citation_or_required_support_failure_rate": 0.027083333333333334,
+      "source_metrics_sha256": "a56c33a90aa93f0576aed95c1a08c4325c8c5cfb7a14acf8705dcac6c03cd74a"
+    },
+    {
+      "seed": 29,
+      "role": "base",
+      "denominator": 480,
+      "schema_decision_value_ignoring_proof_n": 414,
+      "schema_decision_value_ignoring_proof_rate": 0.8625,
+      "full_primary_success_n": 374,
+      "full_primary_success_rate": 0.7791666666666667,
+      "additional_literal_citation_or_required_support_failure_n": 40,
+      "additional_literal_citation_or_required_support_failure_rate": 0.08333333333333333,
+      "source_metrics_sha256": "286e2be09fadc51258b7318e1f5462b29d7a61dfbe1f4a4d3359c26578df2f7c"
+    },
+    {
+      "seed": 29,
+      "role": "sft",
+      "denominator": 480,
+      "schema_decision_value_ignoring_proof_n": 470,
+      "schema_decision_value_ignoring_proof_rate": 0.9791666666666666,
+      "full_primary_success_n": 469,
+      "full_primary_success_rate": 0.9770833333333333,
+      "additional_literal_citation_or_required_support_failure_n": 1,
+      "additional_literal_citation_or_required_support_failure_rate": 0.0020833333333333333,
+      "source_metrics_sha256": "8d7caacb412ecc932709f5e158baaa1321550d83362e69502581f2cd40e0d443"
+    },
+    {
+      "seed": 43,
+      "role": "base",
+      "denominator": 480,
+      "schema_decision_value_ignoring_proof_n": 414,
+      "schema_decision_value_ignoring_proof_rate": 0.8625,
+      "full_primary_success_n": 374,
+      "full_primary_success_rate": 0.7791666666666667,
+      "additional_literal_citation_or_required_support_failure_n": 40,
+      "additional_literal_citation_or_required_support_failure_rate": 0.08333333333333333,
+      "source_metrics_sha256": "650e9a71f2dbb819ed6452a04a9524d45ba41b7b472cd5fa6ec8b3d078f7c393"
+    },
+    {
+      "seed": 43,
+      "role": "sft",
+      "denominator": 480,
+      "schema_decision_value_ignoring_proof_n": 468,
+      "schema_decision_value_ignoring_proof_rate": 0.975,
+      "full_primary_success_n": 453,
+      "full_primary_success_rate": 0.94375,
+      "additional_literal_citation_or_required_support_failure_n": 15,
+      "additional_literal_citation_or_required_support_failure_rate": 0.03125,
+      "source_metrics_sha256": "4c68d9a82a11a5733a06db7f2be65df3536641e3b7bbe7e6aca52a033810d245"
+    }
+  ],
+  "additive_descriptive_primary_deltas": [
+    {
+      "seed": 17,
+      "schema_decision_value_delta": 0.11875,
+      "literal_citation_or_support_gap_reduction": 0.05625,
+      "sum_equals_primary_delta": 0.175,
+      "interpretation": "Algebraic descriptive components only; no causal attribution to a training mechanism."
+    },
+    {
+      "seed": 29,
+      "schema_decision_value_delta": 0.11666666666666667,
+      "literal_citation_or_support_gap_reduction": 0.08125,
+      "sum_equals_primary_delta": 0.19791666666666669,
+      "interpretation": "Algebraic descriptive components only; no causal attribution to a training mechanism."
+    },
+    {
+      "seed": 43,
+      "schema_decision_value_delta": 0.1125,
+      "literal_citation_or_support_gap_reduction": 0.052083333333333336,
+      "sum_equals_primary_delta": 0.16458333333333333,
+      "interpretation": "Algebraic descriptive components only; no causal attribution to a training mechanism."
+    }
+  ],
+  "original_primary_statistics_unchanged": true
+}

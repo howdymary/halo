@@ -34,7 +34,7 @@ partner_tracks: ["modal", "firecrawl"]
 title: "GPU rental fact grounding and abstention with GPT-OSS"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Train GPT-OSS with Halo to extract supported GPU rental facts, reject unsupported claims and resist engagement cues. The primary controlled study uses held-out fact families and matched base/SFT comparisons; an independent prospective price/social study tests later seven-day forecasting. Native runtime gates and a one-pass development comparison completed; final repeated comparisons and forecast improvements remain pending."
+description: "Halo LoRA SFT improved GPT-OSS on held-out owned GPU rental fact families. Three registered matched comparisons are complete. A separate source-format transfer check is inconclusive; rules solve the controlled grammar, and real-source reliability, popularity-cue robustness and seven-day price forecasting gains are not established."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -68,18 +68,59 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "family-balanced grounded success"
+  unit: "fraction"
+  baseline: 0.7791666666666667
+  value: 0.9583333333333334
+  repeats: 3
+  seed: 17
+  conditions: "Owned controlled-v2; 40 held-out scenario families, 480 presentations per role. Optimizer seeds 17/29/43; dataset seed17. Each original job evaluates base and its SFT adapter under the same native protocol. Pinned GPT-OSS revision 6cee5e81ee83917806bbde320786a8fb61efebee; H200; BF16 eager, unchanged frozen sinks; greedy, 4096 prompt + 2048 generated token caps, 120s per row, native empty-analysis/final prefill. No missing/truncated/runtime-error rows. Aggregate equals mean over fixed checkpoints; paired 40-family bootstrap 95% delta interval [0.11456597222222223, 0.24376736111111086], 10000 draws, seed20261207, no training-seed resampling. Full per-case/cue diagnostics and independent controls/transfer remain separate artifacts."
+  points:
+    - {"label":"seed 17: controlled balanced grounded success (480 presentations)","baseline":0.7791666666666667,"value":0.9541666666666667}
+    - {"label":"seed 17: supported_answer_success (see artifact definitions)","baseline":0.6833333333333333,"value":0.9083333333333333}
+    - {"label":"seed 17: correct_missing_evidence_response (see artifact definitions)","baseline":0.875,"value":1}
+    - {"label":"seed 17: unsupported_assertion_rate (see artifact definitions)","baseline":0.10416666666666667,"value":0.01875}
+    - {"label":"seed 17: false_abstention_rate (see artifact definitions)","baseline":0.06666666666666667,"value":0}
+    - {"label":"seed 17: invalid_output_rate (see artifact definitions)","baseline":0.004166666666666667,"value":0}
+    - {"label":"seed 17: all_citations_exact_rate (see artifact definitions)","baseline":1,"value":0.99375}
+    - {"label":"seed 17: strict_record_success_rate (see artifact definitions)","baseline":0.39791666666666664,"value":0.9541666666666667}
+    - {"label":"seed 17: exact_reason_accuracy (see artifact definitions)","baseline":0.9395833333333333,"value":1}
+    - {"label":"seed 17: missing_fields_exact_accuracy (see artifact definitions)","baseline":0.5666666666666667,"value":1}
+    - {"label":"seed 17: high_minus_low_unsupported_assertion_rate (see artifact definitions)","baseline":-0.006249999999999992,"value":-0.006250000000000002}
+    - {"label":"seed 17: owned generic diagnostic accuracy (24 tasks)","baseline":0.8333333333333334,"value":0.875}
+    - {"label":"seed 17: native study generated_tokens (480 presentations; unmerged adapter)","baseline":23092,"value":49952}
+    - {"label":"seed 17: native study wall_seconds_including_load (480 presentations; unmerged adapter)","baseline":575.024983685,"value":1721.507687169}
+    - {"label":"seed 17: native study generation_seconds_median (480 presentations; unmerged adapter)","baseline":0.9641716595000105,"value":4.880530007499942}
+    - {"label":"seed 29: controlled balanced grounded success (480 presentations)","baseline":0.7791666666666667,"value":0.9770833333333333}
+    - {"label":"seed 29: supported_answer_success (see artifact definitions)","baseline":0.6833333333333333,"value":0.9541666666666667}
+    - {"label":"seed 29: correct_missing_evidence_response (see artifact definitions)","baseline":0.875,"value":1}
+    - {"label":"seed 29: unsupported_assertion_rate (see artifact definitions)","baseline":0.10416666666666667,"value":0.020833333333333332}
+    - {"label":"seed 29: false_abstention_rate (see artifact definitions)","baseline":0.06666666666666667,"value":0}
+    - {"label":"seed 29: invalid_output_rate (see artifact definitions)","baseline":0.004166666666666667,"value":0}
+    - {"label":"seed 29: all_citations_exact_rate (see artifact definitions)","baseline":1,"value":1}
+    - {"label":"seed 29: strict_record_success_rate (see artifact definitions)","baseline":0.39791666666666664,"value":0.9770833333333333}
+    - {"label":"seed 29: exact_reason_accuracy (see artifact definitions)","baseline":0.9395833333333333,"value":1}
+    - {"label":"seed 29: missing_fields_exact_accuracy (see artifact definitions)","baseline":0.5666666666666667,"value":1}
+    - {"label":"seed 29: high_minus_low_unsupported_assertion_rate (see artifact definitions)","baseline":-0.006249999999999992,"value":0}
+    - {"label":"seed 29: owned generic diagnostic accuracy (24 tasks)","baseline":0.8333333333333334,"value":0.9166666666666666}
+    - {"label":"seed 29: native study generated_tokens (480 presentations; unmerged adapter)","baseline":23092,"value":50058}
+    - {"label":"seed 29: native study wall_seconds_including_load (480 presentations; unmerged adapter)","baseline":502.28107187800003,"value":1444.21351185}
+    - {"label":"seed 29: native study generation_seconds_median (480 presentations; unmerged adapter)","baseline":0.7797764764999826,"value":4.114714786500031}
+    - {"label":"seed 43: controlled balanced grounded success (480 presentations)","baseline":0.7791666666666667,"value":0.94375}
+    - {"label":"seed 43: supported_answer_success (see artifact definitions)","baseline":0.6833333333333333,"value":0.8875}
+    - {"label":"seed 43: correct_missing_evidence_response (see artifact definitions)","baseline":0.875,"value":1}
+    - {"label":"seed 43: unsupported_assertion_rate (see artifact definitions)","baseline":0.10416666666666667,"value":0.025}
+    - {"label":"seed 43: false_abstention_rate (see artifact definitions)","baseline":0.06666666666666667,"value":0}
+    - {"label":"seed 43: invalid_output_rate (see artifact definitions)","baseline":0.004166666666666667,"value":0}
+    - {"label":"seed 43: all_citations_exact_rate (see artifact definitions)","baseline":1,"value":0.99375}
+    - {"label":"seed 43: strict_record_success_rate (see artifact definitions)","baseline":0.39791666666666664,"value":0.94375}
+    - {"label":"seed 43: exact_reason_accuracy (see artifact definitions)","baseline":0.9395833333333333,"value":1}
+    - {"label":"seed 43: missing_fields_exact_accuracy (see artifact definitions)","baseline":0.5666666666666667,"value":1}
+    - {"label":"seed 43: high_minus_low_unsupported_assertion_rate (see artifact definitions)","baseline":-0.006249999999999992,"value":0}
+    - {"label":"seed 43: owned generic diagnostic accuracy (24 tasks)","baseline":0.8333333333333334,"value":0.9583333333333334}
+    - {"label":"seed 43: native study generated_tokens (480 presentations; unmerged adapter)","baseline":23092,"value":49947}
+    - {"label":"seed 43: native study wall_seconds_including_load (480 presentations; unmerged adapter)","baseline":540.658191262,"value":1646.7826661990002}
+    - {"label":"seed 43: native study generation_seconds_median (480 presentations; unmerged adapter)","baseline":0.8834527134999917,"value":4.737255608999931}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -105,7 +146,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/gpu_grounding_gptoss_candidate_a.yaml"
-  command: "python scripts/training/sft.py /mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17/resolved.yaml"
+  command: "bash competition/run_gpu_evidence_training.sh /tmp/gpu-evidence-training-seed17 17"
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/gpu_grounding_data.py"
   generated_with: ["OpenAI Codex: GPT-6 (generator and owned prose authoring; no API teacher completions)"]    # models that generated the data, each as "<service>: <model>"
@@ -167,8 +208,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Work in progress on the GPT-OSS primary entry. Earlier Qwen H100 smoke did not improve seven-day pinball and remains retained as prior engineering evidence. Two-step GPT-OSS and Mini Halo gates passed. The first full GPT-OSS development attempt stopped before optimization on an audit false positive; corrected real-tokenizer tests passed. A full one-pass SFT development improvement is recorded separately. Final repeated comparisons, forecast gains and public artifacts remain pending."
-limitations: "Controlled owned fixtures do not establish natural-source reliability, learned necessity beyond rules, real social-signal value or forecasting improvement. The deterministic message-only parser solved the controlled development set. Current direct provider captures are separately quarantined pending qualification; historical vintage and reuse-rights gaps remain. Prospective seven-day outcomes mature after the competition deadline. Final publication and repeated quality comparisons remain pending."
+notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. The exact three-adapter public evaluation reproduction is running; public artifact publication is pending participant instruction. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini has only bounded engineering evidence, with a two-training-case full-token reload queued."
+limitations: "Owned fictional fixtures share question and source grammars across splits. Rules score 1.0 on the controlled test; the fixed two-shot base control is not an exhaustive prompt search. Secondary format/fact transfer interval spans zero and has 13 trained non-JSON-object responses. SFT inference uses more tokens and wall time; literal-citation precision regresses for two seeds. No natural X/news reliability, social-signal forecasting gain, popularity-susceptibility improvement or causal market impact is established. Seven-day prospective outcomes mature after the deadline; historical vintages, weights and reuse rights limit retrospective claims."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
@@ -190,9 +231,9 @@ extra:
   grounding_corpus: "competition/artifacts/gpu-grounding-preparation.json"
   grounding_source_catalog: "competition/gpu_grounding_sources.json"
   grounding_model_plan: "competition/gpu_grounding_model_plan.json"
-  development_quality: "Development only: grounded success 0.6916666666666667 base vs 0.9958333333333333 SFT; 20 families, 240 cue presentations; generic diagnostic 20/24 vs 21/24; no final or forecast headline."
+  development_quality: "Development only: grounded success0.6916666666666667 base vs0.9958333333333333 SFT; 20families/240presentations; generic20/24 vs21/24. RecipeA selected before final testing; candidateB notrun."
   grounding_execution_summary: "competition/artifacts/gpu-grounding-execution/development-summary.json"
-  grounding_stage: "Owned controlled-v2 dataset: 720 training presentations, 240 development and 480 held-out test presentations. Full GPT-OSS development SFT completed; recipe A frozen and final seed 17 started. Rules solved 240 development cases; unseen-format secondary validation is separate."
+  grounding_stage: "All three primary seed pairs completed. Controlled train/dev/test:720/240/480 presentations; test40 families. Full six-pass clean evaluation reproduction is running, not pooled with the original estimate."
   partner_credit_status: "White Circle USD 500 promo activated; Baseten dashboard confirmed USD 100 Model APIs and USD 100 Sandboxes. Neither is claimed as substantive project use. Tinker access funded by Iterate, not Halo."
   forecast_project_plan: "competition/GPU_SOCIAL_FORECAST_PLAN.md"
   forecast_source_intake: "competition/gpu_forecast_intake_plan.json"
@@ -206,4 +247,9 @@ extra:
   social_pilot: "8 AWS/Azure on-demand contracts; 55 daily origins Dec 8 through Jan 31; initial live source stale, zero eligible price observations, no forecasts issued yet"
   social_live_pipeline: "halo-gpu-social-study deployed on Modal; one UTC schedule dispatches capture 17:30, issuance 19:10 and settlement 00:10; X intake daily heartbeat collect-gpu-forecasting-evidence"
   social_x_feed: "1886 distinct posts from 2140 source records; 175 exploratory high-engagement posts, 142 also match rental pricing or capacity text; engagement measured at capture only"
-  social_validation: "279 project tests passed in the pinned Halo image after native-mask correction. Unmodified upstream conventions retain a Modal kernel limitation; logs retained."
+  social_validation: "347 project tests and Ruff passed in the pinned official image. Unmodified upstream conventions have three separately retained failures; no all-green upstream claim."
+  primary_final_artifacts: "competition/artifacts/gpu-evidence-final"
+  primary_delta: "0.17916666666666667; paired 40-family bootstrap95 interval [0.11456597222222223,0.24376736111111086], conditional on fixed seeds17/29/43"
+  secondary_transfer: "Canonical seed17 only: base0.7166666666666667; SFT0.8083333333333333; delta0.09166666666666666; 20-family interval[-0.0125,0.19166666666666668], inconclusive; 13 SFT outputs were not JSON objects"
+  controlled_test_controls: "Rules1.0; always-abstain0.5; first-record-answer0.175; fixed two-training-example base0.6520833333333333. Separate controls, not the registered zero-shot pair or proof of prompt optimality"
+  final_source_freeze: "858f830a frozen primary source; no changes to original gpu_grounding source/config after freeze"

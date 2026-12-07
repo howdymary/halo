@@ -1,0 +1,12 @@
+{
+  "schema_version": "gpu-evidence-artifact-release-gates-v1",
+  "primary_three_seed_original_runs": "complete",
+  "primary_raw_and_stage_log_export": "complete31files",
+  "secondary_transfer_raw_export": "complete5files",
+  "portable_controls_CPU_byte_equivalence": "passed",
+  "fresh_full_three_adapter_reproduction": "pending_not_substituted_with_legacy_clone_outputs",
+  "cold_training_command_GPU_validation": "pending",
+  "anonymous_public_model_dataset_revision_fetch": "pending_publication",
+  "publication": "not_performed_by_packaging",
+  "timestamp_companion": "one_service_rejection_no_signed_token_no_deployment"
+}

@@ -2,39 +2,39 @@
   "schema_version": 2,
   "study_id": "halo-social-forecast-v1",
   "revision_date_pacific": "2026-12-07",
-  "status": "primary_frozen_final_runs_in_progress",
+  "status": "primary_completed_positive_transfer_inconclusive_release_validation_running",
   "human_plan": "GPU_PROJECT_PLAN.md",
   "actual_manifest": {
     "track": "ft-gpt-oss",
     "model": "openai/gpt-oss-20b",
     "changed_by_this_plan": true,
-    "reason": "Native Halo gate and substantive base development errors support starting the GPT-OSS primary entry; final quality remains pending."
+    "reason": "Selected before final testing after native Halo gate and substantive base development errors; all three registered primary pairs completed."
   },
   "claims": {
-    "competition_primary": "Within-model Halo SFT improvement in supported GPU market facts and appropriate missing-evidence responses.",
-    "popularity_mechanism": "Effect of likes-only input cues on unsupported assertions, separately from changes that alter factual gold.",
-    "forecast_primary": "Prospective seven-day predictive improvement from social inputs and forecast post-training in matched arms.",
+    "competition_primary": "Within-model Halo SFT improvement in supported GPU rental facts and appropriate missing-evidence responses on owned controlled fixtures.",
+    "popularity_mechanism": "Likes-only diagnostic measured; no demonstrated reduction in susceptibility to popularity cues.",
+    "forecast_primary": "Future question: prospective seven-day predictive improvement from social inputs and forecast post-training in matched arms; no gain established.",
     "causal_market_impact_claim": false,
     "model_quality_gain_measured": true,
-    "model_quality_gain_scope": "Measured development and explicitly interim canonical17 test pair. Registered three-seed final estimate, natural-source reliability and forecasting remain pending.",
-    "final_quality_gain_measured": false
+    "model_quality_gain_scope": "All three fixed GPT-OSS optimizer seeds completed on 40 held-out owned fact families; natural-source reliability and forecasting remain unestablished.",
+    "final_quality_gain_measured": true
   },
   "models": [
     {
       "id": "openai/gpt-oss-20b",
       "track": "ft-gpt-oss",
-      "priority": "preferred primary after runtime, Halo-base headroom and budget gates",
-      "one_gpu_sft_shipped": false,
+      "priority": "primary entry selected before final-test use",
+      "one_gpu_sft_shipped": true,
       "runtime_gate_hardware": "H200",
-      "runtime_status": "Native gate and full development comparison completed; primary frozen and final repeated evaluation underway"
+      "runtime_status": "Native gate, development and three registered full Halo SFT/base comparisons completed; exact public evaluation reproduction running."
     },
     {
       "id": "thinkingmachines/Inkling-2-Mini",
       "track": "ft-inkling",
-      "priority": "documented runtime first; conditional replication or primary fallback",
+      "priority": "bounded engineering comparison only",
       "one_gpu_sft_shipped": true,
       "runtime_gate_hardware": "H200",
-      "runtime_status": "Native artifact gate passed; compact512-token structured-output check failed; no full-budget quality ranking",
+      "runtime_status": "Two-step native artifact gate passed; initial 512-token structured-output check failed. Two training-case 2048-token engineering reload is queued; no quality ranking or full replication.",
       "large_replication_authorized_by_runtime_gate": false
     },
     {
@@ -129,7 +129,7 @@
     "unit_rule": "The retained index price is already USD/GPU-hour. min_gpus is minimum contract allocation. Divide by GPU count only for an explicit per-instance quote."
   },
   "controlled_benchmark": {
-    "status": "v2_frozen_final_three_seed_comparison_in_progress",
+    "status": "v2_frozen_all_three_primary_pairs_completed",
     "source_type": "Owned fictional scenario/fact graphs, clearly marked as fixtures.",
     "scenario_families": 120,
     "questions_per_family": 4,
@@ -200,7 +200,7 @@
         "same-input deterministic rules",
         "always abstain diagnostic",
         "answer-all diagnostic",
-        "strong prompt-only Halo base",
+        "zero-shot Halo base, plus a separately reported fixed two-training-example base control",
         "Halo SFT"
       ],
       "training_seeds": [
@@ -211,7 +211,7 @@
       "max_development_training_configurations": 2,
       "primary_metric": "0.5 * (supported-answer success + correct missing-evidence response)",
       "invalid_missing_or_truncated": "unsuccessful",
-      "primary_prompt_and_fewshot_examples_matched": true,
+      "primary_prompt_and_fewshot_examples_matched": "Base and SFT primary prompts are identical zero-shot inputs. Fixed two-shot base is a separate control.",
       "statistical_unit": "scenario/source family; average cue variants and cases before paired family inference",
       "training_seed_variation_reported_separately": true,
       "proposed_practical_delta": 0.05,
@@ -247,7 +247,8 @@
         "seed": 20261207,
         "unit": "40 scenario families",
         "training_seeds_resampled": false
-      }
+      },
+      "primary_completed": true
     },
     "E1b": {
       "required": false,
@@ -310,7 +311,7 @@
       "reset_sinks": false,
       "train_sinks": false,
       "packing": false,
-      "attention": "eager_validated_in_native_gate_development_and_completed_seed17",
+      "attention": "eager_validated_in_native_gate_development_and_all_three_final_pairs",
       "sft_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
       "native_harmony_final_channel_and_loss_mask_verified": true,
       "native_harmony_final_channel_and_loss_mask_verification_required": true
@@ -432,31 +433,38 @@
   "calendar_pacific": [
     {
       "date": "2026-12-06",
-      "milestone": "integrated plan and source/runtime review"
+      "milestone": "integrated plan and source/runtime review",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     },
     {
       "date": "2026-12-07",
-      "milestone": "case/gold review, development screen and bounded native runtime gates"
+      "milestone": "case/gold review, development screen and bounded native runtime gates",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     },
     {
       "date": "2026-12-08",
-      "milestone": "primary family, splits, evaluation and recipe freeze before final-test use"
+      "milestone": "primary family, splits, evaluation and recipe freeze before final-test use",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     },
     {
       "date": "2026-12-09/2026-12-10",
-      "milestone": "primary three-seed Halo SFT and matched evaluation"
+      "milestone": "primary three-seed Halo SFT and matched evaluation",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     },
     {
       "date": "2026-12-11",
-      "milestone": "conditional replication or transfer diagnostics"
+      "milestone": "conditional replication or transfer diagnostics",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     },
     {
       "date": "2026-12-12",
-      "milestone": "clean reproduction and artifact/writeup review"
+      "milestone": "clean reproduction and artifact/writeup review",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     },
     {
       "date": "2026-12-13",
-      "milestone": "authorized final publication with buffer before 23:59 Pacific"
+      "milestone": "authorized final publication with buffer before 23:59 Pacific",
+      "plan_type": "original schedule; actual early completion is recorded separately"
     }
   ],
   "protected_boundaries": {
@@ -557,31 +565,21 @@
     "unused_slot_runtime_probe": "passed"
   },
   "validation": {
-    "project_all_suite": {
-      "tests_passed": 334,
-      "source_scope": "Before UUID worker delta"
-    },
-    "uuid_scoped": {
-      "tests_passed": 15,
-      "includes_new_UUID_fixture": true
-    },
-    "native_scoped": {
-      "tests_passed": 27
-    },
-    "core_gpu_grounding_unchanged_since": "858f830a",
+    "project_tests_passed": 347,
+    "project_ruff": "passed",
+    "image": "official pinned unmodified training image",
     "upstream_conventions": {
       "passed": 763,
       "failed": 3,
       "skipped": 4,
-      "subtests_passed": 4176,
-      "source_unmodified": true,
-      "all_green": false,
+      "status": "not_all_green",
       "failures": [
-        "CPU BF16 GPT-OSS routing gradient cosine below0.9999",
-        "Gloo stall timing discrepancy",
-        "gVisor missing/proc/self/clear_refs"
+        "CPU BF16 GPT-OSS routing-gradient tolerance",
+        "Gloo stall timing",
+        "gVisor missing /proc/self/clear_refs"
       ]
-    }
+    },
+    "scientific_source_since_freeze": "unchanged"
   },
   "budget_execution": {
     "primary_and_auxiliary_reserved_usd": 83.95,
@@ -658,5 +656,108 @@
     "preparation": "720-row mask audit and frozen-A configuration equivalence passed; path/seed failures rejected",
     "gpu_validation": "queued",
     "scope": "Training reproduction only; no new experimentalrepeat or final quality score"
+  },
+  "results": {
+    "scope": "Owned controlled fixtures, not historical GPU forecasting or natural X/news validation",
+    "primary": {
+      "base": 0.7791666666666667,
+      "sft": 0.9583333333333334,
+      "delta": 0.17916666666666667,
+      "paired_family_bootstrap_95_interval": [
+        0.11456597222222223,
+        0.24376736111111086
+      ],
+      "families": 40,
+      "presentations_per_role": 480,
+      "training_seeds": [
+        17,
+        29,
+        43
+      ],
+      "resamples": 10000,
+      "bootstrap_seed": 20261207,
+      "seeds_resampled": false,
+      "invalid_missing_truncated": "retained as unsuccessful",
+      "all_expected_retained": true
+    },
+    "controls": {
+      "rules": 1,
+      "always_abstain": 0.5,
+      "first_record_answer": 0.175,
+      "fixed_two_shot_base": 0.6520833333333333,
+      "scope": "Controlled grammar only; two-shot is not an exhaustive prompt search"
+    },
+    "transfer": {
+      "base": 0.7166666666666667,
+      "sft": 0.8083333333333333,
+      "delta": 0.09166666666666666,
+      "paired_family_bootstrap_95_interval": [
+        -0.0125,
+        0.19166666666666668
+      ],
+      "families": 20,
+      "seed": 17,
+      "presentations_per_role": 240,
+      "positive_improvement_established": false,
+      "sft_non_json_object_responses": 13,
+      "scope": "New fact graphs and source formats with repeated outer questions; not natural sources"
+    },
+    "forecast_improvement_established": false,
+    "popularity_susceptibility_reduction_established": false,
+    "inference_caveat": "SFT outputs use approximately twice the generated tokens and about three times the native inference wall time; unmerged adapter serving."
+  },
+  "release": {
+    "status": "prepared_privately_validation_running",
+    "public_publishing_completed": false,
+    "public_artifact_destinations_proposed_only": true,
+    "final_review": false,
+    "three_adapter_clean_evaluation": "running",
+    "cold_cache_training_command": "queued_after_serial_auxiliary_checks",
+    "natural_source_release_rights": "not_established",
+    "timestamp_companion": "one live RFC3161 request rejected by service; no signed token or production integration"
+  },
+  "actual_milestones": [
+    {
+      "date": "2026-12-07",
+      "completed": [
+        "recipe/data/scorer freeze before final use",
+        "three primary seed pairs",
+        "fixed controls",
+        "secondary transfer",
+        "figures and full-family diagnostics"
+      ],
+      "in_progress": [
+        "clean six-pass evaluation reproduction",
+        "release packaging and final source validation"
+      ],
+      "queued": [
+        "Mini full-token engineering reload",
+        "cold portable training command"
+      ],
+      "future": [
+        "prospective origins from Dec8 UTC",
+        "first possible seven-day outcome after Dec16 UTC",
+        "larger readiness-gated forecasting study"
+      ]
+    }
+  ],
+  "current_budget": {
+    "currency": "USD",
+    "modal_cap": 200,
+    "modeled_holds_total": 190.9275928,
+    "nominal_unallocated": 9.0724072,
+    "invoice_cost_usd": null,
+    "source_receipt_sha256": "b99b0c578ac3be6ca5079c1f74de2a1289c3bf792b09b7cfda55120ec93ad219",
+    "development_and_compute_and_miscellaneous": 67.35,
+    "mini_engineering": 3,
+    "prospective_history_monitor_clock": 16,
+    "known_retention": 60.3775928,
+    "cold_cache_retention": 43.2,
+    "failed_timestamp_prototype": 1,
+    "retention_months": 9,
+    "retention_rate_usd_per_gib_month": 0.15,
+    "cold_cache_planning_gib": 32,
+    "postrun_gate": "Preserve all artifacts, measure actual cache and revise envelope before further discretionary commitments if above32GiB.",
+    "limitations": "Modeled completed-run upper windows and selected storage inventory, not billing amounts, fresh balances, or a full workspace storage audit. No new purchases or deletion."
   }
 }

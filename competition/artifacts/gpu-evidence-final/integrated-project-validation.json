@@ -1,0 +1,33 @@
+{
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "output": "/mnt/halo/release-preparation/integrated-project-1796648772898610364",
+  "status": "passed",
+  "gpu_requested": false,
+  "new_model_generations": 0,
+  "checks": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "competition"
+      ],
+      "returncode": 0,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "competition",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "log_sha256": "fd753339ea9a455abb60e74930049d63ef7a2619ab079e0b37e19ad7b8b9e351"
+    }
+  ]
+}

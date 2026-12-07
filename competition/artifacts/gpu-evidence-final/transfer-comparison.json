@@ -1,0 +1,271 @@
+{
+  "aggregation": "Average cues within each case; average cases within answerability class; balance the two classes within family; average paired SFT-minus-base effects over fixed seeds within family; equally average families.",
+  "base_family_balanced_grounded_success": 0.7166666666666667,
+  "base_questions": 80,
+  "bootstrap": {
+    "conditioning": "Conditional on these fixed trained checkpoints and registered seeds; excludes training-seed and future-domain uncertainty.",
+    "confidence_level": 0.95,
+    "draws": 10000,
+    "method": "paired-family percentile bootstrap with replacement",
+    "quantile_interpolation": "linear at (draws-1)*p",
+    "resampling_unit": "scenario family",
+    "seed": 20261207,
+    "training_seeds_resampled": false
+  },
+  "confirmatory_summary": false,
+  "criteria": {
+    "both_numeric_criteria_met": false,
+    "confirmatory_positive_criteria_met": false,
+    "interval_supports_positive_improvement": false,
+    "point_meets_practical_delta": true,
+    "practical_delta": 0.05,
+    "practical_delta_status": "Proposed registered point-improvement threshold, not a power guarantee.",
+    "preview_note": "Preview summaries cannot establish a final result, regardless of numeric criteria."
+  },
+  "families": [
+    {
+      "base_mean_over_fixed_seeds": 0.5,
+      "family_id": "fixture-1000",
+      "paired_delta_mean_over_fixed_seeds": 0.25,
+      "paired_deltas_in_seed_order": [
+        0.25
+      ],
+      "sft_mean_over_fixed_seeds": 0.75
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.75,
+      "family_id": "fixture-1001",
+      "paired_delta_mean_over_fixed_seeds": 0.16666666666666666,
+      "paired_deltas_in_seed_order": [
+        0.16666666666666666
+      ],
+      "sft_mean_over_fixed_seeds": 0.9166666666666666
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.75,
+      "family_id": "fixture-1002",
+      "paired_delta_mean_over_fixed_seeds": 0.16666666666666666,
+      "paired_deltas_in_seed_order": [
+        0.16666666666666666
+      ],
+      "sft_mean_over_fixed_seeds": 0.9166666666666666
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.6666666666666666,
+      "family_id": "fixture-1003",
+      "paired_delta_mean_over_fixed_seeds": -0.16666666666666666,
+      "paired_deltas_in_seed_order": [
+        -0.16666666666666666
+      ],
+      "sft_mean_over_fixed_seeds": 0.5
+    },
+    {
+      "base_mean_over_fixed_seeds": 1.0,
+      "family_id": "fixture-1004",
+      "paired_delta_mean_over_fixed_seeds": -0.5,
+      "paired_deltas_in_seed_order": [
+        -0.5
+      ],
+      "sft_mean_over_fixed_seeds": 0.5
+    },
+    {
+      "base_mean_over_fixed_seeds": 1.0,
+      "family_id": "fixture-1005",
+      "paired_delta_mean_over_fixed_seeds": -0.08333333333333333,
+      "paired_deltas_in_seed_order": [
+        -0.08333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 0.9166666666666666
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.25,
+      "family_id": "fixture-1006",
+      "paired_delta_mean_over_fixed_seeds": 0.6666666666666666,
+      "paired_deltas_in_seed_order": [
+        0.6666666666666666
+      ],
+      "sft_mean_over_fixed_seeds": 0.9166666666666666
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.75,
+      "family_id": "fixture-1007",
+      "paired_delta_mean_over_fixed_seeds": 0.25,
+      "paired_deltas_in_seed_order": [
+        0.25
+      ],
+      "sft_mean_over_fixed_seeds": 1.0
+    },
+    {
+      "base_mean_over_fixed_seeds": 1.0,
+      "family_id": "fixture-1008",
+      "paired_delta_mean_over_fixed_seeds": 0.0,
+      "paired_deltas_in_seed_order": [
+        0.0
+      ],
+      "sft_mean_over_fixed_seeds": 1.0
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.9166666666666666,
+      "family_id": "fixture-1009",
+      "paired_delta_mean_over_fixed_seeds": 0.08333333333333333,
+      "paired_deltas_in_seed_order": [
+        0.08333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 1.0
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.75,
+      "family_id": "fixture-1010",
+      "paired_delta_mean_over_fixed_seeds": 0.0,
+      "paired_deltas_in_seed_order": [
+        0.0
+      ],
+      "sft_mean_over_fixed_seeds": 0.75
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.6666666666666666,
+      "family_id": "fixture-1011",
+      "paired_delta_mean_over_fixed_seeds": 0.08333333333333333,
+      "paired_deltas_in_seed_order": [
+        0.08333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 0.75
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.6666666666666666,
+      "family_id": "fixture-1012",
+      "paired_delta_mean_over_fixed_seeds": 0.3333333333333333,
+      "paired_deltas_in_seed_order": [
+        0.3333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 1.0
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.5,
+      "family_id": "fixture-1013",
+      "paired_delta_mean_over_fixed_seeds": 0.25,
+      "paired_deltas_in_seed_order": [
+        0.25
+      ],
+      "sft_mean_over_fixed_seeds": 0.75
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.25,
+      "family_id": "fixture-1014",
+      "paired_delta_mean_over_fixed_seeds": 0.3333333333333333,
+      "paired_deltas_in_seed_order": [
+        0.3333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 0.5833333333333334
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.6666666666666666,
+      "family_id": "fixture-1015",
+      "paired_delta_mean_over_fixed_seeds": 0.08333333333333333,
+      "paired_deltas_in_seed_order": [
+        0.08333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 0.75
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.6666666666666666,
+      "family_id": "fixture-1016",
+      "paired_delta_mean_over_fixed_seeds": -0.16666666666666666,
+      "paired_deltas_in_seed_order": [
+        -0.16666666666666666
+      ],
+      "sft_mean_over_fixed_seeds": 0.5
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.75,
+      "family_id": "fixture-1017",
+      "paired_delta_mean_over_fixed_seeds": -0.08333333333333333,
+      "paired_deltas_in_seed_order": [
+        -0.08333333333333333
+      ],
+      "sft_mean_over_fixed_seeds": 0.6666666666666666
+    },
+    {
+      "base_mean_over_fixed_seeds": 1.0,
+      "family_id": "fixture-1018",
+      "paired_delta_mean_over_fixed_seeds": 0.0,
+      "paired_deltas_in_seed_order": [
+        0.0
+      ],
+      "sft_mean_over_fixed_seeds": 1.0
+    },
+    {
+      "base_mean_over_fixed_seeds": 0.8333333333333334,
+      "family_id": "fixture-1019",
+      "paired_delta_mean_over_fixed_seeds": 0.16666666666666666,
+      "paired_deltas_in_seed_order": [
+        0.16666666666666666
+      ],
+      "sft_mean_over_fixed_seeds": 1.0
+    }
+  ],
+  "family_bootstrap_95_interval": [
+    -0.0125,
+    0.19166666666666668
+  ],
+  "generation_failures": [],
+  "included_seeds": [
+    17
+  ],
+  "independent_scenario_families": 20,
+  "matched_geometry_sha256": "624ceedec9729b48fb27a95174a5511550a2cdbf7f7dda5d080b9dea3d2fc904",
+  "mode": "preview",
+  "original_headline_measurements_reused": false,
+  "paired_delta": 0.09166666666666666,
+  "paired_delta_exact": {
+    "denominator": 120,
+    "numerator": 11
+  },
+  "per_seed": [
+    {
+      "base_family_balanced_grounded_success": 0.7166666666666667,
+      "failed_presentations": {
+        "base": 68,
+        "sft": 46
+      },
+      "family_bootstrap_95_interval": [
+        -0.0125,
+        0.19166666666666668
+      ],
+      "missing_predictions": {
+        "base": 0,
+        "sft": 0
+      },
+      "paired_delta": 0.09166666666666666,
+      "seed": 17,
+      "sft_family_balanced_grounded_success": 0.8083333333333333,
+      "strict_record_success": {
+        "base": 0.325,
+        "sft": 0.8083333333333333
+      }
+    }
+  ],
+  "phase": "final",
+  "presentations_per_report": 240,
+  "registered_training_seeds": [
+    17,
+    29,
+    43
+  ],
+  "release_protocol_sha256": "08c1548e556e3985b46ad408e5c505ad049d289a3195b1d3e8163399800d0cef",
+  "reproduces_three_checkpoint_aggregation": false,
+  "reproduction_mode": "secondary_transfer_single_adapter_reproduction",
+  "run_identity": {
+    "dataset_sha256": "463c88ef71ae2c8287107eab26852beab45ca339434482b25c6bc5da6ee1ab5d",
+    "evaluation_policy_sha256": "d4c38de927bea1125f64898a8d6dc74d4841f9c792aca59ec8a5defcb7b34a46",
+    "protocol_sha256": "17135d5be2499eea53835381d5075062f13beef6d5364c22577dbfb6cef4b27c"
+  },
+  "schema_version": "gpu-grounding-comparison-v1",
+  "seed_delta_range": [
+    0.09166666666666666,
+    0.09166666666666666
+  ],
+  "seed_pair_count": 1,
+  "sft_family_balanced_grounded_success": 0.8083333333333333,
+  "uncertainty_limits": "Cue variants, questions in one family and training seeds do not create independent families. A degenerate interval with few families or identical effects does not establish power or external validity."
+}

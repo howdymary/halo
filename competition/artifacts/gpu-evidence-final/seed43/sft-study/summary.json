@@ -1,0 +1,20 @@
+{
+  "requested_rows": 480,
+  "returned_rows": 480,
+  "valid_json_objects": 480,
+  "protocol_valid_rows": 480,
+  "truncated_rows": 0,
+  "error_rows": 0,
+  "generation_seconds_median": 4.737255608999931,
+  "generated_tokens": 49947,
+  "reasoning_tokens": 0,
+  "final_tokens": 49467,
+  "generation_tokens_per_second": 30.524761410412868,
+  "projected_240_row_compute_usd_from_screen_mean": 1.6098750497433376,
+  "projection_scope": "Screen mean extrapolation only; task/cue mix and actual bill can differ.",
+  "wall_seconds_including_load": 1646.7826661990002,
+  "compute_cost_estimate_usd": 3.202077406498056,
+  "peak_allocated_gib": 39.43126821517944,
+  "peak_reserved_gib": 40.056640625,
+  "scope": "test"
+}

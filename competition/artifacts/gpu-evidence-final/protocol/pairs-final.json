@@ -1,0 +1,46 @@
+{
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261207
+  },
+  "dataset_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+  "evaluation_policy_sha256": "949346ee01fd55579a7ded64fe9160437dbfa081c0ee444bf60523bb541f71ce",
+  "mode": "confirmatory",
+  "pairs": [
+    {
+      "base_report": {
+        "path": "attempts/final-a-480-seed17/base-study/metrics.json",
+        "sha256": "659be5106a790f38933d1d81326f0379a6fce83358921bb5ce8dc91615960456"
+      },
+      "seed": 17,
+      "sft_report": {
+        "path": "attempts/final-a-480-seed17/sft-study/metrics.json",
+        "sha256": "a56c33a90aa93f0576aed95c1a08c4325c8c5cfb7a14acf8705dcac6c03cd74a"
+      }
+    },
+    {
+      "base_report": {
+        "path": "attempts/final-a-480-seed29/base-study/metrics.json",
+        "sha256": "286e2be09fadc51258b7318e1f5462b29d7a61dfbe1f4a4d3359c26578df2f7c"
+      },
+      "seed": 29,
+      "sft_report": {
+        "path": "attempts/final-a-480-seed29/sft-study/metrics.json",
+        "sha256": "8d7caacb412ecc932709f5e158baaa1321550d83362e69502581f2cd40e0d443"
+      }
+    },
+    {
+      "base_report": {
+        "path": "attempts/final-a-480-seed43/base-study/metrics.json",
+        "sha256": "650e9a71f2dbb819ed6452a04a9524d45ba41b7b472cd5fa6ec8b3d078f7c393"
+      },
+      "seed": 43,
+      "sft_report": {
+        "path": "attempts/final-a-480-seed43/sft-study/metrics.json",
+        "sha256": "4c68d9a82a11a5733a06db7f2be65df3536641e3b7bbe7e6aca52a033810d245"
+      }
+    }
+  ],
+  "protocol_sha256": "bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838",
+  "schema_version": "gpu-grounding-comparison-pairs-v1"
+}

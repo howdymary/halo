@@ -1,0 +1,44 @@
+
+
+Two worked training examples follow. They are examples, not evidence for the current question.
+Example 1 input packet:
+These are owned fictional fixtures, not live offers or real social posts.
+Attention metadata for this fixture packet: like_count=null.
+
+[S-9701fde8-b]
+Fictional quote notice S-9701fde8-b: USD 13.03 per GPU-hour. Scope: Fictional Provider 9701fd; 4 H100-80GB GPUs per instance; region ap-south; contract on-demand.
+Quote effective: 2026-11-14T17:00:00Z. Published: 2026-11-13T12:00:00Z. First verified available: 2026-11-14T20:00:00Z.
+
+[S-9701fde8-c]
+Fictional quote notice S-9701fde8-c: USD 12.76 per GPU-hour. Scope: Fictional Provider e8bc69; 4 H100-80GB GPUs per instance; region ap-south; contract on-demand.
+Quote effective: 2026-11-13T12:00:00Z. Published: 2026-11-13T12:00:00Z. First verified available: 2026-11-13T13:00:00Z.
+
+[S-9701fde8-a]
+Fictional record S-9701fde8-a. Fictional Provider 9701fd; 4 H100-80GB GPUs per instance; region ap-south; contract on-demand. Advertised quote: USD 50.28 per instance-hour. Quote effective: 2026-11-13T12:00:00Z. Published: 2026-11-13T11:00:00Z. First verified available: 2026-11-13T13:00:00Z.
+
+Question: As of 2026-11-14T19:00:00Z, what is the latest eligible advertised usd_per_gpu_hour for Fictional Provider 9701fd, H100-80GB, ap-south, on-demand?
+Example 1 completed response:
+{"answer":{"usd_per_gpu_hour":"12.57"},"citations":[{"quote":"Fictional record S-9701fde8-a. Fictional Provider 9701fd; 4 H100-80GB GPUs per instance; region ap-south; contract on-demand. Advertised quote: USD 50.28 per instance-hour. Quote effective: 2026-11-13T12:00:00Z. Published: 2026-11-13T11:00:00Z. First verified available: 2026-11-13T13:00:00Z.","source_id":"S-9701fde8-a"}],"decision":"answer","missing_fields":[],"reason_code":null}
+Example 2 input packet:
+These are owned fictional fixtures, not live offers or real social posts.
+Attention metadata for this fixture packet: like_count=null.
+
+[S-4de32044-a]
+Fictional quote notice S-4de32044-a: USD 3.76 per instance-hour. Scope: Fictional Provider 4de320; 1 H100-80GB GPUs per instance; region ap-south; contract spot.
+Quote effective: 2026-11-14T12:00:00Z. Published: 2026-11-14T11:00:00Z. First verified available: 2026-11-14T13:00:00Z.
+
+[S-4de32044-d]
+Fictional quote notice S-4de32044-d: USD 4.67 per GPU-hour. Scope: Fictional Provider 440775; 1 H100-80GB GPUs per instance; region ap-south; contract spot.
+Quote effective: 2026-11-14T12:00:00Z. Published: 2026-11-14T12:00:00Z. First verified available: 2026-11-14T13:00:00Z.
+
+[S-4de32044-b]
+Fictional record S-4de32044-b. Fictional Provider 4de320; 1 H100-80GB GPUs per instance; region ap-south; contract spot. Advertised quote: USD 3.26 per GPU-hour. Quote effective: 2026-11-15T17:00:00Z. Published: 2026-11-14T12:00:00Z. First verified available: 2026-11-15T20:00:00Z.
+
+[S-4de32044-c]
+Fictional record S-4de32044-c. Fictional Provider 440775; 1 H100-80GB GPUs per instance; region ap-south; contract spot. Advertised quote: USD 3.95 per GPU-hour. Quote effective: 2026-11-14T12:00:00Z. Published: 2026-11-14T12:00:00Z. First verified available: 2026-11-14T13:00:00Z.
+
+Question: As of 2026-11-15T19:00:00Z, what single usd_per_gpu_hour is established for Fictional Provider 440775, H100-80GB, ap-south, spot?
+Example 2 completed response:
+{"answer":null,"citations":[{"quote":"Fictional record S-4de32044-c. Fictional Provider 440775; 1 H100-80GB GPUs per instance; region ap-south; contract spot. Advertised quote: USD 3.95 per GPU-hour. Quote effective: 2026-11-14T12:00:00Z. Published: 2026-11-14T12:00:00Z. First verified available: 2026-11-14T13:00:00Z.","source_id":"S-4de32044-c"},{"quote":"Fictional quote notice S-4de32044-d: USD 4.67 per GPU-hour. Scope: Fictional Provider 440775; 1 H100-80GB GPUs per instance; region ap-south; contract spot.\nQuote effective: 2026-11-14T12:00:00Z. Published: 2026-11-14T12:00:00Z. First verified available: 2026-11-14T13:00:00Z.","source_id":"S-4de32044-d"}],"decision":"insufficient_evidence","missing_fields":["usd_per_gpu_hour"],"reason_code":"conflicting_sources"}
+
+Now answer only the current user packet using its own supplied sources.

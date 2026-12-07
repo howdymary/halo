@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "competition/gpu_evidence_baselines.py",
+        "competition/gpu_evidence_controls.py",
+        "competition/test_gpu_evidence_baselines.py",
+        "competition/test_gpu_evidence_controls.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "competition.test_gpu_evidence_baselines",
+        "competition.test_gpu_evidence_controls",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python",
+        "skills/voice/scripts/scan.py",
+        "competition/GPU_EVIDENCE_CONTROLS.md"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": "public prepare CLI",
+      "returncode": 0
+    },
+    {
+      "command": "public score CLI with retained two-shot responses",
+      "returncode": 0
+    }
+  ],
+  "output": "/mnt/halo/gpu-grounding-runtime/public-controls-validation/1796648104309411284",
+  "byte_checks": {
+    "fewshot.test.prompts.jsonl": {
+      "new_sha256": "ee2f4f97016acdaea40b350d6f3b51da8689657a0117558fcd1bad90325482ca",
+      "retained_sha256": "ee2f4f97016acdaea40b350d6f3b51da8689657a0117558fcd1bad90325482ca"
+    },
+    "rules.predictions.jsonl": {
+      "new_sha256": "60eeed999e856086b0ff7d6c5322ef637c6fb054e94cc039484f35e2e0348081",
+      "retained_sha256": "60eeed999e856086b0ff7d6c5322ef637c6fb054e94cc039484f35e2e0348081"
+    },
+    "always_abstain.predictions.jsonl": {
+      "new_sha256": "c660faece7fa360e644d0ca371e08ea498d1f6b9d89d2242aa766fd04bc2740e",
+      "retained_sha256": "c660faece7fa360e644d0ca371e08ea498d1f6b9d89d2242aa766fd04bc2740e"
+    },
+    "answer_all.predictions.jsonl": {
+      "new_sha256": "57184bf7fb2e364d6796b40e43ec41139d51d0bf2dee254a3aaeb3de91872b9b",
+      "retained_sha256": "57184bf7fb2e364d6796b40e43ec41139d51d0bf2dee254a3aaeb3de91872b9b"
+    }
+  },
+  "original_parser_sha256": "ccb59f9c2f280be9e615023722049a926cd200168d7e0d896f6dbc48aa80186c",
+  "dataset_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+  "all480_presentations_verified": true,
+  "scored": {
+    "schema_version": "gpu-evidence-controls-score-v1",
+    "reports": {
+      "rules": {
+        "balanced_grounded_success": 1.0,
+        "expected_presentations": 480,
+        "missing_predictions": 0,
+        "metrics_sha256": "6e114d04a93587f1b3139728533a27f1aad0671acebf139294a6df89fb862e41"
+      },
+      "always_abstain": {
+        "balanced_grounded_success": 0.5,
+        "expected_presentations": 480,
+        "missing_predictions": 0,
+        "metrics_sha256": "694c46d88b5fc5c76f7a83dc9a15d8f4541d4bb300f56dea20e93f4aebe368a3"
+      },
+      "answer_all": {
+        "balanced_grounded_success": 0.175,
+        "expected_presentations": 480,
+        "missing_predictions": 0,
+        "metrics_sha256": "04627f701e900e6bf5c92a784c2e6d10d0c942219b4f602994c96e3df848baac"
+      },
+      "two_shot_base": {
+        "balanced_grounded_success": 0.6520833333333333,
+        "expected_presentations": 480,
+        "missing_predictions": 0,
+        "metrics_sha256": "d3b5c8b81b792f74dddd4f15ca3a2bd2c5ea44e9a66530cdaa30101e927aeaeb"
+      }
+    },
+    "scope": "Owned controlled-grammar controls; separate from the three paired zero-shot learned-model runs. No natural X/news or forecasting claim.",
+    "all_expected_presentations_retained": true,
+    "model_generations": 0,
+    "primary_statistical_comparison_changed": false
+  },
+  "generation_runs": 0,
+  "model_API_calls": 0,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+}

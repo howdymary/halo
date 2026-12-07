@@ -1,67 +1,60 @@
 # GPU rental fact grounding and abstention with GPT-OSS
 
-## Track
+Track: **ft-gpt-oss** · Model: **openai/gpt-oss-20b** · GPU: **H200**
+Partner tracks: **Modal, Firecrawl** · Team lead: **@howdymary** (solo)
+Final public-fork branch: **work** (publication pending)
 
-- Track: ft-gpt-oss; model: openai/gpt-oss-20b
-- Best-use tracks: Modal and Firecrawl
-- Team lead: @howdymary (solo)
-- Final public-fork branch: work (public fork pending)
+Halo LoRA SFT teaches supported GPU rental fact extraction, literal evidence
+quotes and appropriate abstention. Owned fictional fact families are split
+between training, development and test; question and source grammars are shared
+and disclosed. Recipe A was selected on development before final testing.
+The scorer requires valid schema, decision, requested value and supporting
+evidence; exact reason labels are separate diagnostics.
 
-## Method and status
+Across the registered seed pairs, family-balanced grounded success increased
+from **0.7791666666666667 to 0.9583333333333334**. The paired family-bootstrap
+interval for the difference is **[0.11456597222222223, 0.24376736111111086]**,
+conditional on the fixed checkpoints. Missing, invalid and truncated responses
+remain failures. Per-seed points, all family effects, regressions and original
+failed attempts accompany the results.
 
-Halo LoRA SFT targets supported GPU rental facts, exact evidence quotes,
-appropriate abstention and resistance to likes-only cues. Owned controlled
-fixtures split by fact family; repeated question templates are disclosed.
-Recipe A cleared the predeclared development gates; candidate B was not run.
-Three fresh matched base/SFT seed comparisons use held-out families. A separate
-owned set of unseen source formats
-assesses transfer separately from natural X/news reliability.
+The task-specific rules parser scored **1.0** on the controlled test. SFT
+therefore demonstrates improved learned behavior without establishing
+superiority to rules. The separate unseen-format/fact check is inconclusive:
+its interval spans zero, and trained outputs include non-JSON-object responses.
+Native SFT inference uses more tokens and wall time; literal citation precision
+also regresses for some checkpoints. No natural X/news reliability,
+popularity-susceptibility improvement or seven-day forecasting gain is claimed.
 
-Both GPT-OSS and Inkling-2-Mini native two-step train/save/reload gates passed.
-The first full SFT development comparison improved grounding and cleared the
-small general regression gate; final repeated evaluation is running. The
-message-only rules parser solves the controlled development set, so a gain
-would establish learned behavior,
-not superiority to rules or natural-source competence. The earlier Qwen H100
-forecast smoke did not improve seven-day pinball and is retained separately.
+The independent prospective pipeline captures source versions, locks
+pre-origin packets and settles target-day labels after the day ends. Fixed-offer
+advertised-ask persistence monitoring and provider history collection are
+deployed. These are infrastructure and baseline studies; mature price/social
+forecasting outcomes remain future work. Historical availability, contract
+identity, quote units, reuse rights and pretrained-weight timing constrain
+retrospective evidence.
 
-An independent prospective pipeline captures prices and evidence, locks
-pre-origin packets and settles target-day labels after the day ends. The longer
-study crosses base/trained models with price-only/social inputs using matched
-supervision and frozen evidence. Historical vintage, exact contract identity,
-quote units, data rights and model-weight timing limit retrospective claims.
-Direct provider captures are separate from the locked operational pilot.
-Separate provider history and fixed-offer advertised-ask persistence monitoring
-are locked and deployed. Seven-day prospective outcomes mature after the
-competition deadline; no forecasting or social-input gain is established.
+Training: `bash competition/run_gpu_evidence_training.sh /tmp/gpu-evidence-training-seed17 17`.
+The final token-free evaluation command, measured rerun duration and public
+destinations remain pending the running clean reproduction and publication.
+See `GPU_PROJECT_PLAN.md`, `GPU_EVIDENCE_CONTROLS.md` and the retained artifacts.
 
-## Reproduction and reused work
+**Platforms used.** Modal runs Halo training, evaluation, validation, artifacts
+and bounded source monitoring. Firecrawl retrieves X API records, archived
+bodies and web sources; retrieval alone grants no training or redistribution
+rights. Tinker supplied a separate Iterate-funded development screen.
+Baseten and White Circle are not claimed as substantive platform entries.
 
-`modal run competition/gpu_grounding_modal.py --prepare` builds the owned dataset
-and validates grounding code in the pinned Halo image. Registered requests
-bind source/data/model hashes and retain failed attempts. The final token-free
-one-command model evaluation and public artifacts remain pending.
-
-The work reuses Halo, OpenAI GPT-OSS, Thinking Machines Inkling-2-Mini, prior Qwen
-engineering, Tinker cookbook serialization, the pinned `howdymary/mochi-demo`
-forecasting project, Pacific Machines gpu-price-pack, Hubbard GPU Price Tracker
-and GPU Rental Prices. Versions, hashes and attribution accompany artifacts.
-See `GPU_PROJECT_PLAN.md` for the full design and limits.
-
-## Platforms used
-
-Modal runs Halo training, validation, private artifacts and bounded CPU source
-collection. Firecrawl provides X API records, archived bodies and web retrieval.
-Tinker supplied a separate hosted development screen, funded by Iterate rather
-than Halo. Baseten and White Circle have credit setup but no substantive project
-experiment yet. Neither is claimed as a partner entry.
+The work builds on Halo, pinned GPT-OSS and Inkling-2-Mini, earlier Qwen
+engineering, Tinker cookbook serialization, the pinned mochi-demo forecasting
+project, Pacific Machines gpu-price-pack, Hubbard GPU Price Tracker and GPU
+Rental Prices. Versions and attribution are recorded in the manifest/artifacts.
 
 ## Acknowledgment
 
-- @howdymary accepted the rules on 2026-12-05, confirmed acceptance, read the
-  Terms and competition README, and confirmed solo participation.
-- The App is installed only on the selected private repository and copies
-  pushed branches about every 30 minutes without a reply.
-- Final code, model, data, and writeup must be public. Current organizer guides
-  and upstream competition tip set Dec 13, 2026, 11:59 PM Pacific:
-  https://whitecircle.notion.site/How-to-submit-426c3dbe979081f7af37c3387c946dd8
+@howdymary confirmed acceptance, read the Terms and competition README, and
+confirmed solo participation on 2026-12-05. The App is installed only on the
+selected private repository and copies pushed branches about every 30 minutes
+without a reply. Final code, model, data and writeup must be public. The current
+organizer deadline is December 13, 2026, 11:59 PM Pacific, as recorded in the
+upstream competition branch and organizer submission guide.

@@ -1,0 +1,120 @@
+{
+  "schema_version": "gpu-grounding-figure-export-receipt-v1",
+  "completed_at_utc": "2026-12-07T12:39:51.703672+00:00",
+  "purpose": "Figure export and posthoc descriptive decomposition only; separate from all frozen training/evaluation/statistical computation environments.",
+  "base_image_digest": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "declared_installation": "matplotlib==3.10.7, binary wheels only",
+  "installed_matplotlib_version": "3.10.7",
+  "dependency_additions": {
+    "matplotlib": "3.10.7"
+  },
+  "existing_base_package_version_changes": {},
+  "python": "3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "savefig_signature": "(self, fname, *, transparent=None, **kwargs)",
+  "budget_authorized_usd": 0.25,
+  "cpu": 1,
+  "memory_mib": 4096,
+  "function_timeout_seconds": 180,
+  "gpu_requested": false,
+  "model_calls": 0,
+  "primary_statistics_recomputed": false,
+  "posthoc_flag_summary_only": true,
+  "invoice_cost_usd": null,
+  "inputs_manifest_sha256": "bf64ab27edf2763a1b68a0d6b4be5332d8dc0cd669e07c82b225bab75ccc10e5",
+  "input_receipts": [
+    {
+      "name": "comparison.json",
+      "original_path": "work/gpu-social-study/final-results/comparison.json",
+      "sha256": "396f9a4ec7e57d4da928cd5376d62f69cb694f8b5f23426aa98259d30c0bb6ba",
+      "bytes": 18882
+    },
+    {
+      "name": "diagnostics.json",
+      "original_path": "work/gpu-social-study/final-results/diagnostics.json",
+      "sha256": "fd1f33f47f1af7752e55e8daf82130c844cb931f192b35879022bc1ddc800d76",
+      "bytes": 42593
+    },
+    {
+      "name": "seed17-base-metrics.json",
+      "original_path": "work/gpu-social-study/final-results/seed17/base-study/metrics.json",
+      "sha256": "659be5106a790f38933d1d81326f0379a6fce83358921bb5ce8dc91615960456",
+      "bytes": 372976
+    },
+    {
+      "name": "seed17-sft-metrics.json",
+      "original_path": "work/gpu-social-study/final-results/seed17/sft-study/metrics.json",
+      "sha256": "a56c33a90aa93f0576aed95c1a08c4325c8c5cfb7a14acf8705dcac6c03cd74a",
+      "bytes": 352098
+    },
+    {
+      "name": "seed29-base-metrics.json",
+      "original_path": "work/gpu-social-study/final-results/seed29/base-study/metrics.json",
+      "sha256": "286e2be09fadc51258b7318e1f5462b29d7a61dfbe1f4a4d3359c26578df2f7c",
+      "bytes": 372976
+    },
+    {
+      "name": "seed29-sft-metrics.json",
+      "original_path": "work/gpu-social-study/final-results/seed29/sft-study/metrics.json",
+      "sha256": "8d7caacb412ecc932709f5e158baaa1321550d83362e69502581f2cd40e0d443",
+      "bytes": 350370
+    },
+    {
+      "name": "seed43-base-metrics.json",
+      "original_path": "work/gpu-social-study/final-results/seed43/base-study/metrics.json",
+      "sha256": "650e9a71f2dbb819ed6452a04a9524d45ba41b7b472cd5fa6ec8b3d078f7c393",
+      "bytes": 372976
+    },
+    {
+      "name": "seed43-sft-metrics.json",
+      "original_path": "work/gpu-social-study/final-results/seed43/sft-study/metrics.json",
+      "sha256": "4c68d9a82a11a5733a06db7f2be65df3536641e3b7bbe7e6aca52a033810d245",
+      "bytes": 352088
+    },
+    {
+      "name": "rules-final-metrics.json",
+      "original_path": "work/auxiliary-execution/final-rules-metrics.json",
+      "sha256": "62fdf08f9936adc75386b16742dff6b1593b2abdb9cdf260b1ad9c17e3a110f8",
+      "bytes": 348904,
+      "role": "Explicit final controlled-grammar100% reference; not a primary learned-model replicate"
+    }
+  ],
+  "export_source_sha256": "22ff7f7a330757c863c55cd391abfe81e005a80f6be2ed13f8b1160415d2a31a",
+  "plot_source_sha256": "6204aa38c7c2b84d9fed70538e83574503f0893a2a59844a624df0fc5c25ebb4",
+  "pypi_release_receipt_sha256": "5eff39b81771458b318ce61efc343f90368044a9b10994daad8927f71270b27f",
+  "posthoc_decomposition_path": "/mnt/halo/gpu-grounding-runtime/publication-exports/1796647188375166735/posthoc-decomposition.json",
+  "posthoc_decomposition_sha256": "122de6c3a0df74493612b6b5b2fbbea9d0540cc0538dffba6b67339270c3756f",
+  "figures": {
+    "status": "completed",
+    "library": "matplotlib",
+    "library_version": "3.10.7",
+    "caption_scope": "Owned controlled test: 40 fictional scenario families; 160 questions and 480 presentations per report. The 95% CI resamples scenario families and is conditional on the fixed seed 17/29/43 checkpoints; it excludes training-seed and natural-domain uncertainty. Final controlled-grammar rules control: 100% on the same 480 presentations.",
+    "families_retained": 40,
+    "individual_seed_intervals_drawn": false,
+    "bootstrap_recomputed_for_plot": false,
+    "plot_source_sha256": "6204aa38c7c2b84d9fed70538e83574503f0893a2a59844a624df0fc5c25ebb4",
+    "files": [
+      {
+        "path": "/mnt/halo/gpu-grounding-runtime/publication-exports/1796647188375166735/paired-seed-and-aggregate.png",
+        "bytes": 308970,
+        "sha256": "2606ac6b6e943b7e1211a68aab951e6e3f5461bec8a01752fd3a08788a08fbbf"
+      },
+      {
+        "path": "/mnt/halo/gpu-grounding-runtime/publication-exports/1796647188375166735/paired-seed-and-aggregate.svg",
+        "bytes": 19997,
+        "sha256": "846f76bcce2f01fb5f991c9cd4048cd0af57e88afb9bc7178f58ad3f94acaf18"
+      },
+      {
+        "path": "/mnt/halo/gpu-grounding-runtime/publication-exports/1796647188375166735/all-family-effects.png",
+        "bytes": 408042,
+        "sha256": "42b4de61fba6ab680b6eb29adaf0c7ef7b5c1e01c8f4cab83877febb87c9bd45"
+      },
+      {
+        "path": "/mnt/halo/gpu-grounding-runtime/publication-exports/1796647188375166735/all-family-effects.svg",
+        "bytes": 38782,
+        "sha256": "6cca7e2ebe2859ec38d8b1e0efc968a9a55a3fcda52d8de928038ea3764b414e"
+      }
+    ]
+  },
+  "function_wall_seconds": 3.3618426469999996
+}

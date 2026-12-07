@@ -1,0 +1,222 @@
+{
+  "source": "Retained original registered runs, no new generations",
+  "files": [
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/base-study/predictions.jsonl",
+      "file": "seed17/base-study/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 604973,
+      "sha256": "d291e928386242146847183c8b35f46a505979770bb5aec8298dd16044a66283"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/sft-study/predictions.jsonl",
+      "file": "seed17/sft-study/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 883483,
+      "sha256": "80a640d19942346678a3c376ba573059e2ea0b4f7edb0a3e3e0eece39e92ef1d"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/base-regression/predictions.jsonl",
+      "file": "seed17/base-regression/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 15847,
+      "sha256": "7cf367022c86722d3296fa437f16d45237388c50da1f087dd6232157a81117fe"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/sft-regression/predictions.jsonl",
+      "file": "seed17/sft-regression/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 15837,
+      "sha256": "cb847a964ff1a56bbf546017d954c527bed537646ec395530d11bc079dfaf029"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/audit.log",
+      "file": "seed17/audit.log",
+      "exit_code": 0,
+      "bytes": 186582,
+      "sha256": "e0d3a17b9f9a26994df903e5bd0a6a75be378ec290b89bdd96890a554e8f4efb"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/sft.log",
+      "file": "seed17/sft.log",
+      "exit_code": 0,
+      "bytes": 119112,
+      "sha256": "aceb00e7ee746314e6a586bee6cf2c915bee8af26b37cd83bd55babdb9c64787"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/base-study.log",
+      "file": "seed17/base-study.log",
+      "exit_code": 0,
+      "bytes": 142281,
+      "sha256": "982e51bc593d5c3206da2a6cd7de2e82a5bc47d71273e17937e5c0a29f917efe"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/sft-study.log",
+      "file": "seed17/sft-study.log",
+      "exit_code": 0,
+      "bytes": 151254,
+      "sha256": "c239daa886b13b72040ac52941d3b2eeaa3d27cc8e8dbb2d71b046596ae1e3de"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/base-regression.log",
+      "file": "seed17/base-regression.log",
+      "exit_code": 0,
+      "bytes": 17538,
+      "sha256": "7ac5255cbff9ba61fca9be109ee2a3bcab2f33009ee3c2b57e4e6d539104b7d6"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/sft-regression.log",
+      "file": "seed17/sft-regression.log",
+      "exit_code": 0,
+      "bytes": 26352,
+      "sha256": "c458173bc11fc3bbc91891e62f7b3e0d098e83f6a7982ac8abde586420efd4d8"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/base-study/predictions.jsonl",
+      "file": "seed29/base-study/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 605002,
+      "sha256": "706d5c41dce49c384195ffdf2e0d4147abe341b11a0903987f6f7a05d570e0d1"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/sft-study/predictions.jsonl",
+      "file": "seed29/sft-study/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 884783,
+      "sha256": "b8ab991a877a459f7057a2372bed5f9c3c368c08add5e10c4dd669604e3dbf40"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/base-regression/predictions.jsonl",
+      "file": "seed29/base-regression/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 15854,
+      "sha256": "b39d931bd379d030c559c6a335f364b59b6492d1995fc3f24817dc241d07a9af"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/sft-regression/predictions.jsonl",
+      "file": "seed29/sft-regression/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 15835,
+      "sha256": "ecba80a440f1064f25bb8b60d18144d415375b58ced2bb91a20f22ca487948f3"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/audit.log",
+      "file": "seed29/audit.log",
+      "exit_code": 0,
+      "bytes": 186582,
+      "sha256": "514b451a0fe8903dac6d507a23d376f259b2a442ee8f3e4e9f65792e013c99b3"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/sft.log",
+      "file": "seed29/sft.log",
+      "exit_code": 0,
+      "bytes": 119273,
+      "sha256": "85998e5369501156de254bd9becb73f57d8f7d38b6d683cb2209c496deece773"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/base-study.log",
+      "file": "seed29/base-study.log",
+      "exit_code": 0,
+      "bytes": 142273,
+      "sha256": "5653baf50a8e4c36dad64fd63919f7187ff215832f4f6f838cb9a59063064e55"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/sft-study.log",
+      "file": "seed29/sft-study.log",
+      "exit_code": 0,
+      "bytes": 151442,
+      "sha256": "7ad72ef02eeb747ac7e428f7202fb04049e805af2c39fbd9f0fc9648f65b8c71"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/base-regression.log",
+      "file": "seed29/base-regression.log",
+      "exit_code": 0,
+      "bytes": 17478,
+      "sha256": "de8cc18175b92e93a1c6983699864d4536b59e6b6fe92c52a82d511acf0ce616"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/sft-regression.log",
+      "file": "seed29/sft-regression.log",
+      "exit_code": 0,
+      "bytes": 26349,
+      "sha256": "c01bce89e0ba998aedb7e83b84c1befceaefbe97ef0f99c37085e800be58abc5"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/base-study/predictions.jsonl",
+      "file": "seed43/base-study/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 605003,
+      "sha256": "6199cddb1874c9fdf6ecdbed61715222469466e087d2b6e196e4cda83910e8c7"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/sft-study/predictions.jsonl",
+      "file": "seed43/sft-study/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 883549,
+      "sha256": "b88dbf6772348a31361f91f91dfdef72310b938a0b2028519b7b961a2890f490"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/base-regression/predictions.jsonl",
+      "file": "seed43/base-regression/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 15857,
+      "sha256": "281b252b2db5516d2ba24415f802e89004e2b52c19e6eb276bb2db94c250f4e2"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/sft-regression/predictions.jsonl",
+      "file": "seed43/sft-regression/predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 15824,
+      "sha256": "0a91bcdb9d6e5b6b7ceb39cf4a7d4986a23bd6adfe430130a8ed122f95856966"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/audit.log",
+      "file": "seed43/audit.log",
+      "exit_code": 0,
+      "bytes": 186582,
+      "sha256": "56c26e53bb71b3d2ccabdcf58bee7b7fcec5d65eaf089d050775327e5e34f463"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/sft.log",
+      "file": "seed43/sft.log",
+      "exit_code": 0,
+      "bytes": 119517,
+      "sha256": "db696eabc6944253f6c76a3814f088b475bf09536cabb5eb849e9eaf5902ce40"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/base-study.log",
+      "file": "seed43/base-study.log",
+      "exit_code": 0,
+      "bytes": 142190,
+      "sha256": "54fd2e82ff7ddfc85a51cc7493bb1008da77c161264be962c73f27d67b7f5381"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/sft-study.log",
+      "file": "seed43/sft-study.log",
+      "exit_code": 0,
+      "bytes": 151339,
+      "sha256": "82e8bcc80145c0d69c438efca13d6c758f3a373ee3a86af2b766d3b2914b7459"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/base-regression.log",
+      "file": "seed43/base-regression.log",
+      "exit_code": 0,
+      "bytes": 17328,
+      "sha256": "5bf22baf0a7ba75a3ef585ee4321462863162804105ca73e50d9db0fb96c353f"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/sft-regression.log",
+      "file": "seed43/sft-regression.log",
+      "exit_code": 0,
+      "bytes": 26284,
+      "sha256": "22d58f960f6c44d6a81c29fe80087684059cd8d9fe22b0f53e342245f7f4a13f"
+    },
+    {
+      "remote": "/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/two-shot-controls/two-shot-native-base/predictions.jsonl",
+      "file": "controls/two-shot.predictions.jsonl",
+      "exit_code": 0,
+      "bytes": 965727,
+      "sha256": "1e303b1f0728c769c97a14750667042656078eb3e44256ff6a23aceaae8bc5d4"
+    }
+  ]
+}

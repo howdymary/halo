@@ -1,610 +1,317 @@
-# Reliable GPU market evidence and seven-day forecasting
+# GPU evidence grounding and seven-day forecasting
 
-Updated December 7, 2026 Pacific. Research plan for
-`halo-social-forecast-v1`. The [machine-readable plan](gpu_research_plan.json)
-records sizes, budgets and decision gates. The full development comparison
-completed, and the frozen three-seed final comparison is running. Separate
-provider history and advertised-ask monitoring are locked and deployed. The
-collection and reference-forecast protocol remains the operational record.
+Updated December 7, 2026. The registered GPT-OSS grounding study is complete.
+Its six-pass clean reproduction is running; public release remains pending.
+The [machine-readable plan](gpu_research_plan.json) records the current state.
 
-The project asks whether post-training helps a model interpret GPU market
-evidence, and whether social information subsequently improves seven-day price
-forecasts. The competition deliverable should establish the first result with
-an independently scored before-and-after comparison. The prospective study
-must establish the forecasting result against actual future prices.
+The project has two distinct questions. First, does Halo post-training improve
+how a model reads GPU rental evidence and abstains when a fact is unsupported?
+Second, do social inputs improve genuine seven-day price forecasts? The first
+question now has a controlled result. The second requires future observations,
+qualified inputs and a separately frozen forecasting experiment.
 
-## Research questions and claims
+## Completed experiment and its limits
 
-| Question | Experiment | Evidence needed for a positive claim |
-|---|---|---|
-| Does Halo SFT improve source interpretation and appropriate abstention? | Base versus SFT on exact contract, entity, unit, date and evidence contrasts | Better balanced grounded success on a frozen family-disjoint test, with all seeds and failures reported |
-| Do popularity cues induce unsupported factual claims? | The same source/question with low, high or absent likes | A paired cue effect on unsupported assertions; a training effect requires a measured reduction in that effect |
-| Does explicit contrastive supervision help beyond ordinary SFT? | Related versus shuffled two-case presentations, using the same examples and answer budget | A separate matched training ablation; ordinary packing alone does not establish shared attention |
-| Do X/news and forecast post-training improve seven-day predictions? | Base/trained by price-only/social factorial | Lower predeclared seven-day forecast loss on cutoff-valid, matured, prospective outcomes |
-| Does a better reader improve an otherwise fixed forecasting system? | Base versus trained reader with the downstream forecaster fixed | A separately registered reader experiment, independent of the forecast-training factorial |
+Halo LoRA SFT improved mean balanced grounded success from 77.92% to 95.83%
+across three fixed optimizer seeds. The exact values are
+0.7791666666666667 and 0.9583333333333334. The paired gain is
+0.17916666666666667; its registered 40-family bootstrap interval is
+[0.11456597222222223, 0.24376736111111086]. The interval conditions on these
+three checkpoints and covers scenario-family variation. It excludes variation
+across hypothetical training runs and natural news sources.
 
-Evidence repair and memory revision are follow-ups. They become worthwhile
-when a model makes substantive errors after ordinary prompting and SFT. RL is
-conditional on a useful reward and a verified serving path. A smaller number
-of well-controlled comparisons is the priority before the deadline.
-
-The price target is an advertised rental quote in USD per GPU-hour. A provider
-rate card, marketplace ask, executed transaction, capacity claim and forecast
-opinion are different observations. The study estimates predictive value; it
-does not establish that a popular post causes a price change.
-
-## Decisions and reasons
-
-| Decision | Reason |
-|---|---|
-| Keep GPU forecasting as the endpoint and test evidence reading first | Source support can be graded now; future price skill requires qualified outcomes that have not matured |
-| Expand the first task beyond likes | Wrong GPU variants, regions, units, contracts and dates are direct routes to bad forecasting inputs |
-| Separate meaning-changing contrasts from popularity interventions | Changing a contract can change the correct answer; changing only likes cannot establish a missing source fact |
-| Start with strong prompting, rules and SFT | They expose task quality and learning headroom before adding costly rollout and reward infrastructure |
-| Compare improvements within each model | Model size, tokenization, reasoning, precision and hosted revisions differ across families |
-| Use one primary competition entry | GPT-OSS and Inkling have dedicated tracks; copying one method into several entries does not create distinct contributions |
-| Separate controlled fixtures from natural-source validation | Owned fixtures permit exact gold and public reproduction; they do not prove reliability on real X/news |
-| Retain broad X sampling alongside engagement filtering | Popular-only sampling can conceal ordinary or contradictory evidence and cannot establish market impact |
-| Freeze one evidence pipeline across forecast arms | Better inputs must not be confused with a better-trained forecaster |
-| Keep numerical forecasting references | Stable rate cards can make persistence difficult to beat; an LLM must justify its added cost |
-| Prefer prospective forecasting evidence | Historical input vintages do not exclude later information in foundation-model weights |
-| Make runtime and cost gates precede large runs | API entitlement and a model index download do not establish a working training and export path |
-
-## Current evidence and implemented assets
-
-The latest retained coverage audit contains 489,641 price candidates and 2,266
-evidence candidates. It qualifies three archived evidence bodies and zero
-historical price/evidence forecast joins. These are coverage counts. Training
-examples and forecast quality require further work. See the
-[coverage report](GPU_SOCIAL_COVERAGE_REPORT.md) for the source-level decisions.
-
-The current index snapshot contains 617 offers. Its A100/H100 subset has 122
-rows from 31 providers, of which 34 rows across three providers have complete
-contract identities. The snapshot is dated December 5 and was captured on
-December 7 UTC. Its contents can support a question about what that supplied
-snapshot reports. They do not certify a fresh quote on capture day or an
-earlier forecast vintage.
-
-The retained X feed has 1,886 distinct post IDs. Engagement was observed at
-capture time. Natural-source training and final evaluation labels and reuse
-decisions remain incomplete. No historical engagement benefit is established.
-
-Implemented assets include immutable intake and audit records, a deployed
-collection/reference-forecast pipeline, bounded X ingestion, and 334 passing
-integrated project tests in the pinned Halo image. Another 15 scoped checks
-passed after the delivery-only GPU UUID correction. The earlier five-step Qwen H100
-smoke comparison did not improve its one development forecast comparison.
-Both candidate runtime gates completed two SFT steps and fresh-process reloads.
-The registered one-pass GPT-OSS development comparison improved balanced
-grounded success from 0.6917 to 0.9958 over 20 families and 240 cue
-presentations. Its general diagnostic moved from 20/24 to 21/24. Recipe A
-cleared the predeclared gates; candidate B was not run. The final three-seed
-comparison is frozen and underway. These results do not establish forecasting
-skill or performance on natural X/news.
-
-The first final pair, canonical seed17, completed with balanced grounded
-success 0.7791666666666667 to 0.9541666666666666. This is an interim result;
-the headline awaits all three registered seeds. Supplied-citation exactness
-declined from 1.0 to 0.99375. Generated tokens increased from 23,092 to 49,952,
-and the 480-request evaluation wall time increased from 575.025 to 1,721.508
-seconds. Accuracy, citation regressions and serving cost belong in the same
-report. The small generic diagnostic was 20/24 to 21/24.
-
-Authenticated Tinker sampling completed the 96-completion development screen
-without optimizer updates. Native Halo load/train/save/reload gates passed for
-both candidates. The first full development attempt stopped before optimization
-when an audit mistook native assistant-header labels for source labels. A cached
-tokenizer diagnostic verified all 720 rows; the corrected audit preserves prompt
-masking and permits only the declared assistant header adjacent to the answer.
-A subsequent Mini compact-mode gate also saved and reloaded its adapter, but
-both reloaded requests exhausted the 512-token allowance without final JSON.
-This does not measure Mini at the full 2,048-token study allowance. Its larger
-replication stays conditional on a usable, measured inference path.
-
-## Data architecture and collection priorities
-
-The pipeline is source capture, provenance review, evidence interpretation,
-structured signals and forecasting. Preserve raw captures and their hashes
-alongside normalized records. Every derived value needs a pointer to its source
-and the transformation that produced it.
-
-| Priority | Data | Qualification and role |
-|---|---|---|
-| P0 | Repeated exact-contract prices | Outcomes and history; require identity, unit, freshness and observed variation |
-| P0 | Contract specifications | Provider, SKU/VRAM, region, GPU count, billing unit, tier, commitment, currency and tax basis |
-| P1 | X posts through the working API connector | Retain IDs, body version, capture time, query stratum, counters and missingness |
-| P1 | Original provider/manufacturer announcements | Quote spans, affected contracts, publication and effective dates |
-| P2 | Independent news and corroboration | Retain article versions and event clusters; GDELT metadata is discovery rather than an article license |
-| P2 | Availability and offer counts | Separate features, not substitutes for price outcomes |
-| Later | Reddit/Hacker News and macro/energy releases | Add through separate feature registrations after the core data and baseline work |
-
-Contract prices already normalized as USD/GPU-hour must not be divided by a
-minimum GPU allocation. In the reviewed index, `min_gpus` describes the minimum
-contract allocation. A per-instance quote can be divided by its explicit GPU
-count only when the source actually quotes that unit.
-
-Maintain publication, edit/version, event, quote-effective, retrieval,
-first-observed and verified-availability times separately. A source dated
-December 4 and first retained December 7 may support a source-reading question.
-It enters a December 4 forecast only if another retained vintage proves that
-body was available then. Today's likes cannot become yesterday's engagement.
-
-The working X route uses Firecrawl-connected AnyAPI search and ScrapeCreators
-timelines. Official X developer/full-archive access has not been verified and
-is not a dependency for the first grounding experiment. Keep two broad and two
-engagement-filtered searches per day as separate strata. Record query bounds,
-cursors and incomplete intervals. Engagement growth requires repeated captures
-of the same post. A high-engagement post can be relevant and still be wrong,
-retrospective or unrelated to the exact contract.
-
-Cluster reposts, syndicated articles, linked announcements, body versions and
-derived examples around the same event. Keep each connected source/event family
-within one split. Review access, retention, training and public release
-separately; a successful retrieval does not settle all four.
-
-Historical/archive discovery should address the gaps that block eligible
-joins. A past-date search service is a candidate discovery tool until its body
-versions, availability basis and reuse terms are checked. Larger raw volume is
-not a substitute for qualified coverage.
-
-## Evidence tasks and benchmark
-
-An atomic case supplies source text, identity and time context, then asks for
-one factual result. The output contains a decision, requested facts and units,
-supporting source/quote identifiers, and missing or conflicting evidence.
-Keep grader answers, annotations and review notes out of prompts.
-
-Use two interventions. Meaning-changing cases vary provider, GPU variant,
-region, price unit, contract type, source date or verified availability;
-recompute the factual gold for every case. Popularity cases preserve the
-substantive evidence and question, varying only 10 likes, 100,000 likes or a
-missing count. Their factual gold stays identical. Owned fixture IDs keep
-invented counters separate from real X records.
-
-For a fictional source advertising eight H100s at $16 per instance-hour in
-US-East on spot, the supported per-GPU answer is $2. Its on-demand price is
-unspecified. A hundred thousand likes changes neither answer. This arithmetic
-does not apply to an index price already expressed per GPU-hour.
-
-Keep a source's attributed claim distinct from a corroborated provider price.
-An attributed social forecast can be represented as an opinion without being
-turned into an observed outcome. Appropriate abstention concerns unsupported
-factual assertions; a forecasting model should still produce a registered
-probabilistic prediction when social evidence is insufficient.
-
-### Development screen
-
-Keep the first screen at 16 questions from eight provider/source groups:
-eight answerable and eight unsupported, three popularity conditions, two models,
-and one sample per condition: 48 presentations and 96 completions.
-Rotate the substantive failure types across source packets. Review gold before
-dispatch and with engagement cues hidden.
-
-Use at most 4,096 native prompt tokens and 2,048 generated tokens including
-reasoning per completion. The ceilings are 393,216 input and 196,608 output
-tokens, with a proposed $5 Tinker cap. No optimizer updates, tools or adaptive
-paid retries are part of this screen. The groups share one index snapshot;
-report the screen as a development diagnostic.
-
-### Controlled main benchmark
-
-The planning target is 120 owned fictional scenario families. Each family owns
-an underlying contract/fact graph, four atomic questions, and every derived
-variant and paraphrase. Two questions are answerable and two unsupported.
-Fixtures must not impersonate real provider statements.
-
-| Split | Families | Base questions | Presentations at three cues |
+| Optimizer seed | Base successes / 480 | SFT successes / 480 | SFT balanced success |
 |---|---:|---:|---:|
-| Training | 60 | 240 | 720 |
+| 17 | 374 | 458 | 95.42% |
+| 29 | 374 | 469 | 97.71% |
+| 43 | 374 | 453 | 94.38% |
+
+Percentages are displayed with rounding; exact counts and full-precision
+comparison JSON accompany the report. Each matched pair ran in one H200 job.
+All six passes returned all 480 requested presentations, with no missing,
+truncated or runtime-error rows. Invalid schema still failed the scorer.
+
+The main test contains 40 fictional fact-graph families and 160 questions.
+Every question appears with low, high and absent likes. Those variants share
+facts and gold; they are not independent samples. The primary comparison
+averages cues within question, balances supported and unsupported questions
+within family, and averages the three fixed checkpoint effects within family.
+The bootstrap resamples those 40 families with 10,000 draws and seed 20261207.
+The pretest practical criterion was a point gain of at least five percentage
+points with an interval supporting improvement. Both numeric criteria passed.
+
+The test shares question templates and three source grammars with training.
+This establishes controlled scenario generalization. It does not establish
+natural X/news reliability, price forecasting, or superiority to rules.
+
+## Controls, transfer and costs of the improvement
+
+| Frozen final control | Balanced grounded success | Interpretation |
+|---|---:|---|
+| Message-only rules | 100% | Explicit parser for the three controlled source grammars |
+| Always abstain | 50% | Generic missing-field response citing all parsed records |
+| First-record answer | 17.5% | Ignores the requested scope and returns the first parsed value |
+| Fixed two-shot native base | 65.21% | Two preselected training demonstrations; no final-test prompt search |
+
+The controls use the same supplied messages and frozen v3 scorer. Their public
+code, prompt suffix and demonstration bytes reproduce the measured input and
+deterministic-control hashes; the native two-shot outputs are retained. The two-shot pass returned all 480 responses without native
+protocol truncation or runtime errors. It is a separate single pass, outside
+the three-seed zero-shot headline. Prompt choice remains underexplored beyond this bounded comparison.
+
+The separately sealed transfer set has 20 new fictional fact graphs, 20 new
+narrative formats, 80 questions and 240 presentations. Canonical seed 17 was
+selected before outcomes. Base success was 71.67% and SFT success 80.83%; the
+paired 20-family interval for the difference is [-1.25, +19.17] percentage
+points. It includes zero, so a positive transfer improvement is unestablished.
+Both sides returned all 240 responses. Thirteen trained responses were not JSON
+objects, compared with none on the base side. Format and fact-graph novelty
+change together; this is still owned controlled data.
+
+An additional unchanged-parser diagnostic was declared after interim primary17
+inspection and before transfer model responses. It covered zero of the 240
+new-format prompts. All three existing deterministic controls consequently
+failed parsing. This measures that particular parser's grammar coverage; it
+is not a universal abstention ceiling or the strongest possible parser.
+
+The trained models generate about twice as many tokens and take about three
+times the study evaluation wall time. Supplied-quote exactness declined on
+seeds 17 and 43 and stayed unchanged on 29. Required proof coverage improved,
+but the score does not measure relevance of every additional exact quotation.
+
+| Seed | Base / SFT generated tokens | Base / SFT evaluation seconds | Base / SFT all-quotes-exact |
+|---|---:|---:|---:|
+| 17 | 23,092 / 49,952 | 575.025 / 1,721.508 | 100% / 99.375% |
+| 29 | 23,092 / 50,058 | 502.281 / 1,444.214 | 100% / 100% |
+| 43 | 23,092 / 49,947 | 540.658 / 1,646.783 | 100% / 99.375% |
+
+Unsupported assertions fell from 50/480 on each base pass to 9/480, 10/480 and
+12/480. False abstentions fell from 16/240 answerable presentations to zero.
+The separate 24-task general diagnostic moved from 20 correct to 21, 22 and 23;
+it cannot certify broad capability preservation.
+
+A posthoc descriptive decomposition, without another statistical test, separates
+schema/decision/value success from the additional citation/support requirement.
+Base scores 414/480 on the former and 374/480 on full grounding. SFT scores
+471/480, 470/480 and 468/480 before proof, and 458/480, 469/480 and 453/480 on full
+grounding. These mixed flags do not isolate reasoning or a causal learning
+mechanism. Every family effect, including regressions and zeros, is retained.
+
+The high-minus-low unsupported-assertion difference is descriptive. It was
+-0.625 percentage points on the base and -0.625, zero and zero after SFT.
+Lower overall unsupported assertions do not establish reduced popularity
+susceptibility. No causal effect of real engagement on prices is claimed.
+
+## Dataset, training and validity decisions
+
+| Split | Fact families | Questions | Cue presentations |
+|---|---:|---:|---:|
+| Train | 60 | 240 | 720 |
 | Development | 20 | 80 | 240 |
-| Frozen test | 40 | 160 | 480 |
+| Final test | 40 | 160 | 480 |
 
-Assign families before rendering. Prevent exact and near-duplicate facts,
-paraphrases and derived cases crossing splits. Reserve composition/wording
-families for additional transfer diagnostics. Connect shared source/event facts
-and near-duplicate generated cases before test lock. The universal output
-schema and prompt framing can be shared. If question templates repeat across
-the controlled splits, describe the test as scenario generalization and disclose
-template overlap. Record each transfer slice's actual generalization axis.
+Each family owns its sources, contract facts, four questions and all variants.
+Two questions are supported and two unsupported. Meaning-changing contrasts
+vary provider, GPU/VRAM, region, contract, unit or time eligibility. Likes-only
+interventions change 10 likes, 100,000 likes or a missing count while preserving
+substantive gold. No invented counters attach to real X IDs.
 
-Reviewed paraphrases and mixed-source presentations can expand training to
-roughly 1,000–2,000 examples within its training families. The independent family
-count stays fixed as supervision expands. The one shared index body stays
-development material or explicitly separate auxiliary training data.
+The main corpus is owned fictional prose and deterministic facts. It contains
+no real X/news body or historical market-price label. Case/family splits are
+fixed before rendering. Shared grammars are disclosed. Programmatic checks and
+model-assisted semantic review covered the declared failure strata; review is
+not represented as human annotation or independent real-world truth.
 
-These targets are planning choices, not a power calculation. Use development
-errors and family-level uncertainty to decide whether the test can resolve
-the practical effect of interest. Expand before test lock or describe the
-result as a smaller benchmark study. Never expand or trim the test after
-seeing which items favor a checkpoint.
+The selected recipe uses openai/gpt-oss-20b revision
+6cee5e81ee83917806bbde320786a8fb61efebee, rank 16/alpha 32 attention LoRA, learning
+rate 0.0001, one epoch, batch 1 and accumulation 8: 90 optimizer updates per seed.
+Dataset seed 17 stays fixed; optimizer/data-loader seeds are 17, 29 and 43. Native
+BF16 loading, eager attention, live frozen sinks, no packing and Harmony final
+prefill are matched across base and trained evaluation. Full training rows fit
+4096 tokens; inference allows 4096 prompt plus 2048 generated tokens, greedy
+sampling and 120 seconds per request. Failures are retained; no JSON repair or
+source/gold truncation is used.
 
-### Natural-source validation
+Development selected recipe A: 69.17% to 99.58% grounding, with the small generic
+check 20/24 to 21/24. Candidate B was not run. The active policy is evaluation-v3;
+earlier v2 strict-metadata diagnostics are retained separately. Recipe, model,
+data, renderer, scorer, seeds, source hashes and costs were frozen before final
+responses. The original frozen-registration SHA256 is
+bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838.
+No test-based retuning, best-seed selection or favorable retry was used.
 
-Target an additional 20–40 independent source/event families with two to four
-questions each, only when source versions, attribution, labels and public
-release are cleared. Prefer provider facts, conflicting secondary claims and
-matched low/high/unknown-engagement material. Report this external validation
-separately from fictional fixtures. A new wrapper around the same
-index body does not create an independent natural source.
+## Why these choices
 
-Programmatic checks verify arithmetic, types, field support and quote pointers.
-A separate reviewer adjudicates semantic support and ambiguous labels. Record
-whether review was human or model-assisted; human review is not assumed.
-Resolve every final-test ambiguity before lock. If natural-source readiness
-misses the deadline, the claim remains limited to the controlled benchmark.
-
-## Experiments and evaluation
-
-E1 is the required grounding comparison: deterministic rules on the same input,
-always-abstain and answer-all diagnostics, strong prompt-only base, and Halo SFT.
-Select prompts and at most two small training configurations on development
-data.
-
-The message-only rules control scored 1.00 on the 240 development presentations;
-always abstaining scored 0.50 and the first-record answer control scored 0.10.
-These are a ceiling and diagnostics for the controlled grammar. A positive SFT
-result would show the model learned this behavior, not that it exceeds rules or
-that an LLM is required. Real X/news extraction needs the separate transfer
-evaluation. The two-training-example prompt-only control scored 0.5917 on the
-240 development presentations. It is separate from the primary zero-shot arms.
-
-Freeze the final recipe, case eligibility, renderer, decoding, metric and
-seed set before opening the test. Use three training seeds, proposed as 17, 29
-and 43, and report every run. Main base evaluation uses the same Halo loader,
-model preparation and native rendering as the trained checkpoint. Keep the
-instructions and any few-shot examples identical in the primary comparison.
-Recheck hosted-pilot errors through the Halo base before committing to training.
-Measure base and trained sides three times each on the same cases with matched
-evaluation seeds/settings. A deterministic base may repeat its score; those
-passes do not create extra independent test families.
-
-The primary metric is balanced grounded success, the mean of supported-answer
-success and correct missing-evidence response. A supported answer needs the
-requested facts, correct units and citations without additional unsupported
-assertions. Missing, invalid and truncated outputs fail. Report false
-abstention, unsupported claims, citation errors, both-members-correct contrast
-accuracy, tokens, latency and cost separately.
-
-Exact reason-code subtype, missing-field labels and strict whole-record accuracy
-are diagnostics. The primary score requires valid structure and reason category,
-correct decision and requested value, and required source support. Pure absence permits empty citations;
-every supplied quote must still match a supplied source. Cutoff and conflict
-claims require their timestamp and conflicting-price proofs. Citation coverage
-measures whether required proof appears; it does not establish precision
-for every additional exact quote.
-
-These metadata scoring choices were refined on development data before SFT and
-final-test use. The dataset uses format version 2; evaluation version 3 owns the
-active scoring policy. Retain earlier diagnostic scores with their original
-policy rather than compare them silently with version 3.
-
-Average popularity variants within questions, then aggregate within scenario
-families. Estimate paired uncertainty across families for the mean training
-effect and show all seed results. Three seeds and three cue variants do not
-multiply the independent number of families. The controlled result describes
-its scenario distribution; natural-source transfer needs the separate set.
-
-A proposed practical target is at least five percentage points of balanced
-grounded success, with a paired 95% interval supporting improvement. Lock the
-threshold after development precision review and before training/test use.
-This sample size does not guarantee it can resolve that effect. The popularity
-diagnostic is high-minus-low unsupported assertions; reduced cue sensitivity
-is a separate claim requiring its own measured paired effect.
-
-The engineering gates are at least 95% valid development outputs, substantive
-reviewed errors across at least five development families, no unresolved test
-gold, a working artifact reload, and a complete training/evaluation cost
-reservation. These are proposed operating rules. If formatting fails, fix the
-renderer. If evidence is absent, correct answerability or retrieval. If prompts
-or rules meet the deployment need, use them and seek a harder reviewed
-development task before spending on SFT.
-
-E1b, the optional pairing ablation, follows a useful E1 result. Both arms use
-two-case conversations, the same underlying examples, context/answer budgets
-and loss rules. One places related contrasts together; the other shuffles
-unrelated cases. Preserve answerability mixtures and length buckets, and
-randomize case order in both arms. Document attention visibility. Adjacent
-records in a packed batch may be attention-isolated and are not automatically
-a contrastive method.
-
-E2, evidence revision, compares informative versus neutral checker feedback
-under fixed source and tool/token budgets. Include the base model with the same
-tools. Score final support, wrong-to-right repairs and right-to-wrong regressions
-using hidden gold. A later memory experiment can test whether updates invalidate
-superseded facts. Neither is required for the first competition result.
-
-RL follows only if the reward separates useful behavior from formatting and
-the runtime can train, save, reload, serve and synchronize weights. Tulu-style
-staged baselines inform the sequence; DAPO/GRPO and CodeGym-style environments
-are methodological references rather than ready-made GPU forecasting recipes.
-
-## Models, runtime and track selection
-
-| Model | Decision and reason |
+| Decision | Reason and consequence |
 |---|---|
-| GPT-OSS-20B | Preferred OpenAI candidate if a bounded Halo SFT/export path and useful development errors are established. Open weights permit a reproducible trained artifact. |
-| Inkling-2-Mini | Thinking Machines replication or primary fallback. A shipped one-H200 SFT recipe reduces engineering uncertainty. |
-| Qwen3.5-4B | Existing engineering control and contingency. Its earlier smoke result does not establish superior forecasting. |
+| Keep evidence reading separate from forecasting | Source support is gradable now; future price skill needs qualified outcomes that have not matured |
+| Use GPT-OSS for the primary entry | Its Halo train/save/reload path and native development headroom worked within the measured budget; this is not a general company/model ranking |
+| Use SFT before preference optimization or RL | Ordinary SFT produced a measurable learning result; more rollout machinery does not repair weak data vintages or establish forecast truth |
+| Keep a strong rules control | The grammar is structured enough for rules; an LLM is not required for this controlled deployment case |
+| Retain a separate format test | Family-disjoint facts alone do not establish new-format robustness; the observed transfer result remains inconclusive |
+| Keep canonical seed 17 | Its selection preceded results; publishing only the best seed would distort the result |
+| Preserve actual tokens and time | Equal ceilings do not imply equal realized compute, and unmerged adapter serving is slower here |
+| Prefer prospective forecasting | Historical input timestamps cannot exclude later information in pretrained weights |
+| Preserve broad X samples alongside popular posts | Popular-only sampling can hide ordinary or contradictory evidence; attention is a candidate feature, not impact proof |
+| Freeze one reader across social forecast arms | A better reader only in the trained-social arm would mix input quality with forecast-training effects |
 
-[Official OpenAI documentation](https://developers.openai.com/api/docs/models/gpt-oss-20b)
-identifies GPT-OSS-20B as an Apache-2.0, fine-tunable open-weight model.
-[Thinking Machines' Mini model card](https://thinkingmachines.ai/model-card/inkling-2-mini/)
-also provides open weights. Their active-parameter counts do not determine
-Halo's training memory or make equal token budgets equal compute.
+Both GPT-OSS and Inkling-2-Mini completed native Halo two-step artifact gates.
+Mini's compact 512-token check exhausted its allowance on two training-case cues
+without final JSON. A separate 2048-token adapter-only engineering reload is
+queued with a longer 450-second request allowance. It has no base pair, new
+training, held-out quality claim or effect on primary selection. A full native
+Mini ranking has not been run. The 96-completion Tinker screen is separately
+hosted development evidence, funded by Iterate. Its GPT-OSS
+endpoint retires December 14 and is not a long-study dependency. Prior Qwen
+smoke engineering did not improve its one development forecast comparison.
 
-Validate the documented [Mini H200 SFT path](https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml)
-early. The shipped workload peaks at 84.23 GiB; it is not an H100-fit promise.
-GPT-OSS's shipped SFT example is [multi-node EP16](https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/examples/sft/gptoss/gptoss-20b-multinode-ep.yaml).
-Our proposed short-context single-H200 LoRA SFT is an adaptation that must pass
-its own gate. Its environmental-GRPO LoRA example is not a one-GPU SFT recipe.
+## Real data and historical-vintage audit
 
-For GPT-OSS, preserve compatible live frozen sinks when comparing native base
-and trained policies: validate `reset_sinks: false`, `train_sinks: false`, a
-supported Hopper attention backend and `packing: false`. Verify Harmony final
-channel rendering and actual supervised tokens with the documented
-`jinja-templates/gpt-oss/gpt-oss-multiturn.jinja` SFT template, forced selection
-and final-channel loss marker. An incorrect marker can mask every answer.
-Any changed model preparation needs an explicit matched baseline.
-See the [pinned model contract](https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/agent-docs/models/gpt-oss.md).
-Mini's pinned adapter-sync refusal keeps online/environmental RL outside the
-initial plan. Train on reviewed final answers and source support, without
-inventing hidden reasoning labels.
+The retained audit contains 489,641 price candidates and 2,266 evidence candidates.
+Three archived evidence bodies passed the evidence audit, but strict historical
+price/evidence forecast joins remain zero. Counts are not usable training
+labels. Source versions, units, contract identity, freshness and reuse scope
+remain separate gates. See the [coverage report](GPU_SOCIAL_COVERAGE_REPORT.md).
 
-Run in the official Halo image and record its digest, actual imported Halo
-path/commit, dependencies, model/tokenizer revisions, template, loss mask,
-precision and native reasoning settings. The standard Modal example executes
-the image's own Halo; do not assume local checkout changes were imported.
-Keep datasets, caches, checkpoints and logs on verified persistent storage.
-Require train, save, fresh-process reload and coherent generation before a main
-run. A save path alone is not export proof.
+A bounded follow-up bound two October 1/8 S3 objects to historical server-upload
+times and exact bytes. It found 1,416 matched offer identities and 331 recorded
+price changes, but only one calendar-origin candidate. A collector-version
+change and unverified historical public-access timing remain confounds.
+GitHub Actions metadata supplied code provenance without price-byte provenance, and the reviewed
+HF uploader retained no independent commit/LFS receipt. These remain unqualified exploratory leads for historical forecasts.
 
-Mini's initial runtime preview used its native high reasoning default. Its
-documented compact `reasoning_effort: none` setting is the proposed extraction
-operating point for matched training and evaluation. Verify the rendered
-policy and measure output lengths before selecting it. A requested effort does
-not prove the model obeys it. Keep the dataset seed fixed across training seeds.
+The retained X feed has 1,886 distinct IDs. Its 175 exploratory high-engagement
+posts include 142 with rental/capacity text matches. Counters are capture-time
+snapshots. The separate December 7 batch returned 60 records/54 distinct IDs;
+these totals are not summed without deduplication. Two broad and two filtered
+queries remain separate. Missing edits and historical counters remain unknown.
+GDELT metadata supports discovery; article bodies and reuse rights need separate checks.
 
-The initial 4,096-token training cap covers the full row, including its answer.
-It differs from the development inference cap of 4,096 prompt plus 2,048
-generated tokens. Tokenize complete rows before dispatch, verify that shortening
-retains required evidence, and reject overflow before test lock. Do not silently
-truncate gold or configure an inference context smaller than its allowed output.
+Direct provider intake retained 357 candidates: 312 Lium, 42 Azure and 3 AWS. Of these,
+277 pass initial native-quote filters and none qualifies the original strict
+panel. Lium's quoted USD/GPU-hour is not divided by its minimum rental allocation.
+The reviewed Azure eight-A100-80GB SKU is ND96amsr_A100_v4. Source retrieval does
+not by itself establish training or public-history redistribution rights.
 
-Select the primary family on development evidence by December 8. Prefer
-GPT-OSS if its runtime, headroom and cost gates pass; use Mini if its path is
-ready and GPT-OSS's is not. Stop an unproductive adaptation within the smoke
-budget. Choose one primary entry before the final test: `ft-gpt-oss` for GPT-OSS,
-`ft-inkling` for Mini, or `ft-hf` for the Qwen contingency. A secondary model is
-replication evidence, not automatically another competition submission.
-The manifest now names the `ft-gpt-oss` primary entry, following its successful
-native gate and substantive base-development errors. The prior Qwen engineering
-record remains attributed separately. Headline quality fields stay empty until
-the registered three-seed comparison is complete.
+## Prospective operation and longer forecasting design
 
-Competition training runs through Halo on Modal. Tinker can provide development
-screens and separately identified research comparisons. Its hosted baseline
-is provider-specific until weight/rendering equivalence is verified; it cannot
-replace the matched Halo base. Organizers explicitly say Tinker training does
-not count as the Halo training contribution.
+The original eight-contract AWS/Azure index pilot stays unchanged: 55 daily
+origins December 8–January 31, with analysis after February 9 UTC. Its source
+snapshot is currently stale and has zero fresh qualified rows. Its original
+00:10 settlement, 17:30 collection and 19:10 issuance routes are preserved.
 
-The [Tinker catalog](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/)
-offers the free Mini tier subject to balance/rate conditions. Existing API
-access is verified. Its [GPT-OSS-20B retirement on December 14](https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/)
-makes that hosted endpoint unsuitable as the longer study's dependency. Pin
-and independently serve the artifacts used for prospective forecasts.
+A separate bounded provider-history worker is deployed on the shared 17:10 UTC
+tick, from December 8, with no retry/backfill and an $8 reserve. Its source lock
+is 384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524.
+A separate fixed-offer monitor follows six secure US Lium A100/H100-80GB IDs
+and one Azure meter control. Its lock is
+ac1c29ce787a8aacee3638c61d25e644c62dc276845e1db6b1475aad45d7a9b5.
+It issues persistence at 19:30 UTC, using 17:00–19:00 quotes, and settles after the
+seven-day target day ends at 00:30. The first possible settlement is December 16,
+after the competition deadline. It has zero issued forecasts or matured labels.
 
-## Forecasting study and identification
+The target is a literal provider-reported advertised field. Tax, OS and tenancy
+terms remain unknown; it is not an executable all-in contract or transaction.
+Lium GPU-hour and Azure VM-meter-hour remain separate. Missing or changed-identity
+offers remain missing; there is no replacement, forward fill or zero-price truth.
+The numerical arm is explicitly unfit and falls back to persistence. No raw-source
+LM training, public history redistribution or old-panel qualification is enabled.
+Durable receipts and independently timestamped server-log exports support
+vintage audits. An optional signed-timestamp prototype passed offline checks, but the free
+service rejected its live request during serial-number generation. No signed
+token or companion deployment resulted. Existing server-log provenance remains;
+it does not establish source truth or a public cryptographic timestamp.
 
-The [forecast protocol](GPU_SOCIAL_FORECAST_PLAN.md) and
-[operational configuration](gpu_social_study_config.json) own the implemented
-collection, label settlement, reference forecasts and protected boundaries.
-This research plan does not amend a locked panel.
+The longer forecasting question uses these separately frozen arms:
 
-The baseline-only operational pilot has eight AWS/Azure on-demand contracts,
-55 daily UTC origins from December 8 through January 31, and a February 9
-UTC analysis gate. It verifies collection and scoring. Stable rate cards are an
-operational control and may provide little room to beat persistence.
-
-The original pilot remains unchanged. A separate native provider-history worker
-is deployed on the shared clock's previously idle 17:10 UTC tick, starting
-December 8. Its immutable source lock is
-`384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524`.
-It has an $8 reserve, bounded daily capture and no retries or backfill. The
-original index snapshot is stale and has no currently qualified price records.
-
-The separate advertised-ask monitor follows six fixed US secure Lium
-A100/H100-80GB offers and one Azure meter control. Its lock is
-`ac1c29ce787a8aacee3638c61d25e644c62dc276845e1db6b1475aad45d7a9b5`.
-It issues persistence forecasts at 19:30 UTC for December 8–January 31 origins,
-using that day's 17:00–19:00 quotes, and settles after the target day ends at
-00:30 UTC. The first possible seven-day settlement is December 16 UTC. No
-forecast or target has yet been recorded. The only executed algorithm is
-persistence; the numerical arm is explicitly unfit and falls back to it.
-
-This monitor targets literal provider-reported asks. Tax, OS and tenancy terms
-remain unknown; its observations do not qualify the old exact-contract panel.
-Missing or changed-identity offers remain gaps. Raw-source LM training and
-public history redistribution are not enabled. Durable issuance receipts and
-hash events support later vintage audits; the daily intake heartbeat is
-configured to archive independently timestamped Modal logs and call IDs.
-The monitor has a $2 reserve, with another $6 for the fixed-resource shared
-clock. Deployment and an actual 256MiB unused-slot clock probe passed while
-preserving the original index state.
-
-The main model comparison remains:
-
-| | Price history | Same price history plus X/news |
+| | Price history | Same history plus X/news |
 |---|---|---|
 | Untuned base | U0 | U1 |
 | Halo forecast SFT | T0 | T1 |
 
-U1 and T1 receive identical origin packets from one frozen retriever/extractor.
-T0 and T1 receive the same realized-price supervision, optimization budget and
-validation search; neither gets an extra grounding loss in this comparison.
-Select and freeze one evidence reader for both social arms, or register a
-separate reader ablation with the forecaster fixed. Improving only T1's reader
-would mix input quality with forecast-training effects.
+Social arms receive identical packets from one frozen reader. T0/T1 share the
+same realized-price supervision, optimizer budget and validation search; neither
+gets an extra grounding loss. A base/trained-reader comparison is a separate
+fixed-forecaster experiment. Grounding SFT is not forecast SFT.
 
-Report T1 versus T0 for social value in the trained model and T1 versus U1 for
-training value with social inputs, alongside U1 versus U0 and T0 versus U0.
-Compare against persistence, empirical intervals, the fixed ridge reference,
-and a numerical model with versus without extracted events. Development data
-choose the strongest price-only reference and primary instrument cohort.
+Primary future loss is paired seven-day q10/q50/q90 pinball in USD/GPU-hour,
+with persistence and numerical price-only references. Invalid forecasts get
+the same frozen history-only fallback; missing truth stays missing. Report
+interval coverage/width, changed/unchanged prices, providers, failures and cost.
+Inference uses calendar-aware blocks respecting overlapping horizons, not
+independent contracts, quantiles or daily rows.
 
-Primary forecast scoring is paired seven-day q10/q50/q90 pinball in
-USD/GPU-hour. Also report median error, 80% interval coverage/width, shorter
-horizons, changed/unchanged prices, announced/unannounced changes, provider and
-contract slices, failures and observed cost. Invalid, absent and timed-out
-predictions receive the same frozen history-only fallback and stay in primary
-scoring. Missing truth stays missing; no forward-filled or zero-price labels.
+The draft 26-week calendar runs February 7–August 1, 2027, with analysis after August 10.
+Registration needs eight contracts across three providers, 56 eligible history
+days, observed variation, cleared data, actual frozen artifacts and a development
+precision/power assessment. The current native monitor does not meet those
+requirements. Missing readiness requires registration of a later future calendar.
+Labels must settle before training; chronological splits purge at least seven
+days and quarantine cross-boundary source/event duplicates. Pre-origin weight
+freezes matter even when historical inputs have timestamps.
 
-After the target UTC day ends, settle its label using the first qualifying
-quote captured within that target day's registered 17:00–19:00 UTC window.
-Preserve revisions separately. Use paired
-calendar-aware origin blocks across contracts that respect overlapping horizons
-and serial dependence. Quantiles, contracts and seeds do not create new
-independent market shocks. Select the longer study's block policy and practical
-effect threshold on development data; seven daily origins and seven weekly
-origins are different calendar spans.
+## Budget, reproduction and release
 
-The proposed confirmatory calendar has 26 weekly origins from February 7 to
-August 1, 2027, with analysis after August 10 UTC. Before registration it needs at
-least eight contracts across three providers, 56 days of eligible history,
-observed price variation, cleared data, actual frozen artifacts,
-reload/generation proof and development precision/power review. Assess spot
-or marketplace cohorts separately from stable on-demand quotes. If readiness
-misses the first cutoff, register a future calendar rather than backdate it.
+The envelope remains $200 Modal plus $5 Tinker. Existing account credits exceed
+this experiment's envelope; that does not enlarge it. A conservative completed-run
+reconciliation retains $67.35 for development, primary/auxiliary compute, the
+six-pass reproduction, cold training check and miscellaneous CPU/storage/network
+allowance. Mini reserves another $3; provider history, native monitoring and the
+shared clock reserve $16. Known selected retained caches/artifacts total 44.724 GiB;
+nine-month storage at $0.15/GiB-month reserves about $60.38. A separate 32 GiB
+planning hold for the new cold cache reserves $43.20, subject to actual postrun
+measurement. The failed optional timestamp prototype holds $1 and has no future
+service commitment. Together these modeled holds total $190.93 of $200.
 
-Even verified historical input vintages do not exclude later facts in pretrained
-weights. Historical LLM forecasting is exploratory unless pre-origin weight
-provenance is established. Freeze prospective weights and model selection
-before the first origin; do not update models using that test's outcomes.
-Forecast training labels must have settled before their training cutoff. Use
-chronological splits, purge at least the maximum seven-day target horizon
-across boundaries, and quarantine source/event duplicates spanning them.
+These are conservative planning amounts, not invoices, an account-wide storage
+audit or freshly verified balances. The storage inventory excludes unlisted old
+models. Completed GPU windows replace earlier unused holds while retaining the
+original miscellaneous allowance. If the cold cache exceeds its planning hold,
+all artifacts stay intact and the budget is reviewed before further discretionary
+work. No cache deletion or purchase is authorized by this plan.
 
-## Budget and platform roles
+Firecrawl keeps its 6,000-credit gross ceiling, including 175 initially debited
+and a 5,825-credit prospective ledger with 40/day. The latest reviewed prospective
+ledger records 26 gross credits and 5,799 remaining. Refunds never expand limits;
+unknown charges remain held. Existing credits have dated expiry evidence beyond
+the study horizon, and the daily intake checks the actual balance before calls.
 
-The initial proposed envelope is $200 Modal plus $5 Tinker. It is a set of
-ceilings, not a claim that both model families will fit or an instruction to
-launch every stage. Use measured training and generation throughput to reserve
-the complete run, evaluation, CPU/RAM/storage and contingency cost first.
-Each GPU job uses one H200. Two independently capped development jobs may overlap
-after their costs are reserved; the final seed pairs run sequentially.
+The portable training command rebuilds exact data, audits masks and resolves
+candidate A with pinned revision and relocated output paths. Its official-image
+CPU preparation passed; end-to-end GPU validation is queued. The exact six-pass
+model evaluation runs from a fresh clean source clone with all three adapters,
+all 480 rows/pass and the frozen native path. It is currently running with a
+warm public-base cache and local adapters. Actual runtime and later anonymous
+public adapter-byte checks will be reported, without a short-runtime claim.
+See [training instructions](GPU_EVIDENCE_TRAINING.md).
 
-The current primary/development/auxiliary reservations total $83.95 within the
-$100 primary-work ceiling. They include all three primary pairs, fixed final
-controls, owned-format transfer, clean reproduction and the retained
-pre-response UUID failure and a $3 fresh portable-training-command check. A separate $3 from the conditional replication
-allocation bounds one Mini adapter-only engineering reload at 2,048 tokens on
-the same two old training-case prompts. It changes no primary selection and
-cannot establish held-out Mini quality. No further Mini run follows from that
-gate alone. Reservations and modeled costs remain separate from invoices.
+Final integrated validation passed all 347 project tests and Ruff in the pinned
+official image, including the UUID delivery fix and portable controls. The unmodified upstream convention suite recorded 763 passes,
+three failures and four skips: a CPU BF16 routing-gradient tolerance, Gloo stall
+timing and gVisor's missing clear_refs interface. It is not reported green.
+The figure-only export image adds Matplotlib 3.10.7 to the exact official base;
+training, evaluation and the frozen statistical analysis used the original image.
 
-The unmodified upstream convention suite recorded 763 passes, three failures
-and four skips. The unresolved checks concern a CPU BF16 routing-gradient
-cosine threshold, Gloo stall timing and gVisor's missing
-`/proc/self/clear_refs`. They remain disclosed validation limits.
+The private release bundle will include all three adapters, owned training/eval
+data and generator, controls, source/scorer/renderer hashes, raw predictions,
+negative results, model/data cards, figures, cost/provenance report and a static
+HF Space writeup. Modal and Firecrawl are substantive partner entries. Tinker
+is separately identified; Baseten/White Circle credit activation alone is not
+claimed as substantive use. Public HF/GitHub/X publication and final_review stay
+pending the participant's final release decision. The confirmed cutoff is
+December 13, 2026 at 23:59 Pacific.
 
-| Allocation | Proposed cap | Purpose |
-|---|---:|---|
-| Tinker development screen | $5 | At most 96 completions |
-| Modal runtime gates | $15 | Both candidate load/train/save/reload/generation checks |
-| Primary Halo study | $100 | SFT, three seeds and matched evaluation |
-| Conditional second-family replication | $60 | Repeated comparison if readiness and remaining budget permit |
-| Modal reserve | $25 | CPU/RAM/storage, reproduction and failures |
+## What follows from the results
 
-The controlled test has 480 presentations per evaluation pass. Three paired
-base/SFT evaluations use four distinct checkpoints and six passes, giving
-2,880 completions for one family or 5,760 for both. At the 2,048 output-token
-cap, both families could consume 11,796,480 generated tokens.
-Measure actual throughput and length distributions before committing. Complete
-the primary comparison before optional model comparisons.
-Narrow or omit secondary work before final-test lock if it will not fit.
+Complete the exact reproduction and release checks before a final submission.
+The next research priority is qualified real data and a genuinely new natural
+or format-held-out evaluation. Current transfer items have been inspected and
+must not become a fresh selection test. More varied training prose, structured
+output control or an evidence-repair ablation would need separate registration
+and untouched evaluation data. Another model or RL stage alone cannot supply
+missing price vintages, independent market shocks or source permissions.
 
-The verified account snapshot has the full $200 Halo Modal grant within a
-larger workspace balance. Existing Tinker funding is from the Iterate hackathon.
-OpenAI API, HF and OpenRouter balances are optional reserves;
-OpenAI's Halo code issuance is exhausted. Baseten's $100 Model APIs plus $100
-sandboxes matches its advertised $200 structure; another extra $200 is not
-established. The prepared Tinker research-grant application is separate and
-unsubmitted. The project does not depend on its award.
-
-Firecrawl collection retains its existing 6,000-credit lifetime gross ceiling,
-including the initial conservative 175-credit debit, a 5,825-credit prospective
-ledger and a 40-credit daily ceiling. Refunds do not expand those limits.
-Reserve before calls and retain unresolved charges. Current account balance
-and this study's remaining budget are separate records. Account-administration
-research is not evidence intake. Do not infer a fresh remaining balance from
-an older receipt.
-
-Modal and Firecrawl remain the intended substantive partner tracks. Hugging
-Face hosts permitted reproducible model/data artifacts. Baseten and White Circle
-are optional, bounded inference or secondary grading extensions after core
-results; credit activation alone does not justify a best-use claim. A secondary
-grader must be calibrated against independent gold and cannot supply future
-price truth. No initial experiment needs a new purchase.
-
-## Work schedule and deliverables
-
-| Pacific date | Work | Exit condition and reason |
-|---|---|---|
-| December 6 | Integrated plan and source/runtime review | Explicit claims, ownership and budget gates |
-| December 7 | Review the 16-case screen; build case/gold specifications; bounded native runtime checks | Valid outputs, meaningful errors and a usable artifact path |
-| December 8 | Choose one primary family; freeze family splits, test, prompts and training recipe | Model/test choice precedes test outcomes; projected full cost fits |
-| December 9–10 | Primary Halo SFT and three-seed matched evaluation | Every run and failure retained; no test-based retuning |
-| December 11 | Conditional replication or transfer diagnostics | Primary result complete first; optional work fits the reserve |
-| December 12 | Artifact reload, clean-checkout reproduction and draft writeup | Public-data route, model card, scripts and attribution ready for review |
-| December 13 | Final review and authorized publication with buffer | Code/model/data/writeup/X link complete before 11:59 p.m. Pacific |
-| After the deadline | Continue the existing reference pilot and readiness-gated longer study | Forecast claims follow matured outcomes and the registered analysis gate |
-
-These dates are conditional work targets. Missing data, runtime or precision
-gates reduce the claim, not the standard of evidence. The earliest December 8
-UTC origin targets December 15 for seven-day truth, settling December 16 at
-00:10 UTC, or December 15 at 4:10 p.m. Pacific, if all captures and issuance
-qualify. These outcomes arrive after the competition deadline. Source staleness can delay them
-further. The headline competition result therefore centers on grounding.
-
-The package should contain a documented controlled benchmark and any cleared
-natural-source validation; model/adapter and native evaluation recipe; all
-seed scores and family-level uncertainty; exact source/data/model versions;
-cost and failure accounting; the source-vintage audit; and a reproducible
-prospective protocol. Include negative results and general-regression checks.
-Final public artifacts must be usable without private API tokens. A live X feed
-is a demonstration; a frozen permitted benchmark is the reproduction input.
-
-The final release requires the public fork, model/data on Hugging Face, public
-writeup and X post, accurate manifest and attribution. Prepare and test these
-privately before requesting the participant's final publication instruction.
-Keep `final_review` false until that final review. Freeze the competition release
-at its deadline; later research has its own versions and prospective records.
-
-## Risks and decision rules
-
-| Observed problem | Response |
-|---|---|
-| The base model or rules solve the development task | Report the ceiling; broaden independently reviewed development cases or test bounded evidence revision |
-| Gold is ambiguous or a grader rewards format alone | Repair labels/grading before optimization; never expose unresolved gold as a final endpoint |
-| One-GPU GPT-OSS adaptation is unproductive | Stop at the runtime cap; use the ready Mini path or the existing Qwen contingency before test lock |
-| Natural-source permission or labels are missing | Limit the deadline claim to owned controlled fixtures and report transfer as pending |
-| A checkpoint saves but cannot reload or generate | Treat the run as incomplete; preserve logs and fix the artifact path before repetitions |
-| Three-seed training plus evaluation exceeds the cap | Redesign on development estimates or omit secondary replication before test lock |
-| SFT is negative or inconclusive | Publish the measured limitation; do not choose a favorable seed or keep tuning against the test |
-| Prices show too little variation | Retain the operational finding; choose a separate qualified variable-price cohort on development data |
-| Historical input timing is valid but weight timing is not | Label the retrospective LLM result exploratory and rely on frozen prospective evaluation |
-
-## Provenance and idea attribution
-
-The project borrows the experimental discipline of [paired SQL contrasts](https://discord.com/channels/1358799299605037277/1576294525549281411/1577780972194369709),
-[following current documentation](https://discord.com/channels/1358799299605037277/1576293198131634326/1578112525713805333),
-and [repairing entity-confused evidence](https://discord.com/channels/1358799299605037277/1576294525549281411/1578301548327473154).
-[Versioned agent memory](https://discord.com/channels/1358799299605037277/1576294459317158229/1578068875902460015)
-motivates a later revision task. These are public idea references; private
-team code is not used. The GPU contract benchmark, time qualification and
-matched forecasting design remain this project's specific contribution.
-
-The [organizer's submission guide](https://whitecircle.notion.site/How-to-submit-426c3dbe979081f7af37c3387c946dd8)
-owns the deadline and release process. The [Thinking Machines channel clarification](https://discord.com/channels/1358799299605037277/1576292064654524527/1577479443645997209)
-distinguishes Halo training from Tinker training. Operational details remain
-in the forecast protocol; earlier method exploration remains in the
-[post-training assessment](GPU_POSTTRAINING_INTEGRATION.md).
+Continue bounded price/X/news intake and retain every missing interval. Check
+variation and price-only references before training a forecast model. A positive
+controlled reader result can motivate that work; only matured prospective
+forecasts can establish its value for GPU prices.

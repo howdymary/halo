@@ -1,0 +1,57 @@
+{
+  "schema_version": "gpu-grounding-confirmatory-analysis-receipt-v1",
+  "completed_at_utc": "2026-12-07T12:29:56.766678+00:00",
+  "runtime": "Pinned official Halo image; CPU only; no model inference.",
+  "registration_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/frozen-registration.json",
+  "registration_sha256": "bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838",
+  "dataset_manifest_path": "/mnt/halo/gpu-grounding-runtime/preparations/1796636818916076617/data/manifest.json",
+  "dataset_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+  "pairs_manifest_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/pairs-final.json",
+  "pairs_manifest_sha256": "2e44d8c05ff0c142942d86aa848812764b434516010e56b85a775d886302f0ca",
+  "comparison_source_sha256": "2875ccae52b2dd9566c93e729f423ed2f2132738a86dec48d4635d49874c1a9a",
+  "comparison_path": "/mnt/halo/gpu-grounding-runtime/confirmatory-analysis/1796646594621486003/comparison.json",
+  "comparison_sha256": "396f9a4ec7e57d4da928cd5376d62f69cb694f8b5f23426aa98259d30c0bb6ba",
+  "diagnostics_path": "/mnt/halo/gpu-grounding-runtime/confirmatory-analysis/1796646594621486003/diagnostics.json",
+  "diagnostics_sha256": "fd1f33f47f1af7752e55e8daf82130c844cb931f192b35879022bc1ddc800d76",
+  "analysis_wrapper_sha256": "977aa196c68556abfc27c9fabbb443a719f8473a35aa2bdb6c246f03c2c55458",
+  "analysis_request_sha256": "3ea69ee1d7408f99158124dc6996a30c207e7d7b9757651a97b946ab2293fa44",
+  "comparison_cli_exit_code": 0,
+  "comparison_wall_seconds": 2.116838198,
+  "completed_runs": [
+    {
+      "seed": 17,
+      "outcome_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/outcome.json",
+      "outcome_sha256": "8788f7af7278199ac163508f7b331059eee96c5a6ba60f0b427907d50b72c624",
+      "adapter_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/adapter/checkpoint-90",
+      "actual_adapter_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+      "actual_adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "actual_cli_exit_code": 0
+    },
+    {
+      "seed": 29,
+      "outcome_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/outcome.json",
+      "outcome_sha256": "057f22c1e30d78351a3e9df3e18d92dad2a547c7ef6b1fa1f144e8fd422061cb",
+      "adapter_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/adapter/checkpoint-90",
+      "actual_adapter_weight_sha256": "2314056c8ca4f722b63b07f5f943fac7f4893f4aa30ebce36684aeee2191e7ee",
+      "actual_adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "actual_cli_exit_code": 0
+    },
+    {
+      "seed": 43,
+      "outcome_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/outcome.json",
+      "outcome_sha256": "8ecdab1d77ac2e21831c996f07ab405f3635eabad3c4010ede6f2c6b1bd012ef",
+      "adapter_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/adapter/checkpoint-90",
+      "actual_adapter_weight_sha256": "aff079c913a8e6b04074746c5e7a2c6955af867cab501de744fbb82bc4da821a",
+      "actual_adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "actual_cli_exit_code": 0
+    }
+  ],
+  "raw_reports_logs_preserved": true,
+  "scoring_or_protocol_changes": false,
+  "publication_figures": {
+    "status": "matplotlib_unavailable",
+    "error": "No module named 'matplotlib'",
+    "installed_packages": false,
+    "plot_source_sha256": "6b3905da06bd65fd497789fc3af845c538cf9cbda3df84602bb29540116f21e9"
+  }
+}

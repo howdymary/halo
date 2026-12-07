@@ -1,0 +1,49 @@
+{
+  "schema_version": "gpu-evidence-controls-release-v1",
+  "scope": "Owned controlled-grammar controls; separate from the three paired zero-shot learned-model runs. No natural X/news or forecasting claim.",
+  "dataset_seed": 17,
+  "dataset_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+  "dataset_files": {
+    "development.gold.jsonl": "2622682b006f2a6605a01ba81fb2725c34d7390167ec469eca78053018c7e249",
+    "development.prompts.jsonl": "501a1205d773c06cba8a6ea89b2e55b437a20fd36ff326551d41cb349a739853",
+    "test.gold.jsonl": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+    "test.prompts.jsonl": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+    "train.gold.jsonl": "1d4f9dfef8e66a8ab959e7f8aaf4636e3dab9576daeee0c39cfae45f3e80cb4e",
+    "train.jsonl": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "train.prompts.jsonl": "5a418555e5e0a68f840ac870812ecf3ce7b9216a445c2aae3842afcff8f4306e"
+  },
+  "source_sha256": {
+    "competition/gpu_grounding_data.py": "6876b1754b456b2303a56e51154475ba13a1e31608f2f29284afc2965e5acb2e",
+    "competition/gpu_grounding_eval.py": "b74faafd539c933de9115dcce27c85b103ae892adf4c37d874fa375f9fb3a3ed",
+    "competition/gpu_grounding_native_eval.py": "01d5f93ac18aa9eaaf743767c72842d6eb37ff17b6d58cea7c5876a684908193",
+    "competition/gpu_grounding_native_model.py": "55cad463eb69e430c04dd7e8886c5848fb8894e1e45f750dfe226ca250dd805d",
+    "competition/gpu_grounding_native_protocol.py": "7e361cfaa952103222ade6a99abf5e9dde6802c0fa8db431cb164ba85b70a8d6",
+    "competition/gpu_grounding_registered_run.py": "f7ed9cc644865db73843ed10bd8a95b7006976277765600eb87b5b7c1740fc0c",
+    "competition/gpu_evidence_baselines.py": "ccb59f9c2f280be9e615023722049a926cd200168d7e0d896f6dbc48aa80186c",
+    "competition/gpu_evidence_reproduce_worker.py": "87531f53f15ee97026721182a6cd03d7c3ef8b971b0b8705a336fe855a11d97c",
+    "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc"
+  },
+  "asset_sha256": {
+    "training-demonstrations.jsonl": "a2c35be44741fb5fe6ffd9e54c86ec8ee4c507395a791218ca55a0313c71cd61",
+    "demonstration-system-suffix.txt": "b72d6c4c566c0e34e8264abc34df6dd110964b76f7dc208b0a6d03b29d5c3518",
+    "native-base-config.yaml": "a6e36e0a10bbad733ad0dbb0961a93ecec87f32d09cc2c315d24a00a2a61eb99"
+  },
+  "outputs_sha256": {
+    "fewshot.test.prompts.jsonl": "ee2f4f97016acdaea40b350d6f3b51da8689657a0117558fcd1bad90325482ca",
+    "rules.predictions.jsonl": "60eeed999e856086b0ff7d6c5322ef637c6fb054e94cc039484f35e2e0348081",
+    "always_abstain.predictions.jsonl": "c660faece7fa360e644d0ca371e08ea498d1f6b9d89d2242aa766fd04bc2740e",
+    "answer_all.predictions.jsonl": "57184bf7fb2e364d6796b40e43ec41139d51d0bf2dee254a3aaeb3de91872b9b"
+  },
+  "model": "openai/gpt-oss-20b",
+  "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "template_sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+  "policy": {
+    "prompt_tokens": 4096,
+    "generated_tokens": 2048,
+    "request_seconds": 120,
+    "stage_wall_seconds": 3150,
+    "do_sample": false,
+    "native_representation": "Halo native BF16; live frozen sinks; empty-analysis/final prefill"
+  },
+  "measured_two_shot_predictions_sha256": "1e303b1f0728c769c97a14750667042656078eb3e44256ff6a23aceaae8bc5d4"
+}

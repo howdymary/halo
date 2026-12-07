@@ -1,0 +1,9 @@
+{
+  "seed": 29,
+  "outcome_sha256": "057f22c1e30d78351a3e9df3e18d92dad2a547c7ef6b1fa1f144e8fd422061cb",
+  "adapter_path": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/adapter/checkpoint-90",
+  "adapter_weight_sha256": "2314056c8ca4f722b63b07f5f943fac7f4893f4aa30ebce36684aeee2191e7ee",
+  "adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+  "cli_exit_code": 0,
+  "completed_at_utc": "2026-12-07T11:46:11.111Z"
+}
