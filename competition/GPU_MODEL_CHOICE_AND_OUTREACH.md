@@ -16,6 +16,9 @@ GPT-OSS-20B as the next candidate and Inkling-2-Mini as a separate replication.
 Keep Qwen as the control. Compare each model against its own starting checkpoint
 on the same reviewed tasks before drawing cross-model conclusions.
 
+The [experiment comparison](GPU_COMPANY_EXPERIMENTS.md) recommends the first
+development screen and explains how its results select the next training run.
+
 | Candidate | Role | Actual readiness |
 |---|---|---|
 | Qwen/Qwen3.5-4B | Existing control | Five-step Halo SFT engineering check completed. The current text-only recipe needs a serving/weight-sync bridge for online or environmental RL. |

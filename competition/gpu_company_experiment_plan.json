@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "study_id": "halo-social-forecast-v1",
+  "status": "proposed_not_executed",
+  "checked_on_pacific_date": "2026-12-06",
+  "recommendation": "E1",
+  "model_calls_made_for_this_design": 0,
+  "training_runs_started_for_this_design": 0,
+  "models": [
+    {
+      "id": "openai/gpt-oss-20b",
+      "company": "OpenAI",
+      "role": "paired base-model screen and first conditional Halo SFT candidate"
+    },
+    {
+      "id": "thinkingmachines/Inkling-2-Mini",
+      "company": "Thinking Machines",
+      "role": "paired base-model screen and conditional Halo SFT replication"
+    },
+    {
+      "id": "Qwen/Qwen3.5-4B",
+      "role": "existing engineering control; outside the first paired pilot"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "name": "Grounding under popularity cues",
+      "question": "Does post-training improve factual support and appropriate abstention when attention metadata changes?",
+      "intervention": "High, low and absent like-count cues; identical substantive evidence, question, source identity, scope and clocks.",
+      "main_primary_metric": "Within-model change in balanced grounded-task success, averaged over the predeclared cue conditions.",
+      "mechanism_metric": "Within-model high-minus-low unsupported-assertion rate and its change after training.",
+      "ready_for": "reviewed development-only base-model screen",
+      "claim_limit": "Effect of an input cue on model behavior; no inference about actual market price impact."
+    },
+    {
+      "id": "E2",
+      "name": "Evidence checking and revision",
+      "question": "Does a model learn to repair an unsupported GPU claim using bounded verifier feedback?",
+      "intervention": "Informative versus neutral feedback under the same tool and generation budgets.",
+      "primary_metric": "Final grounded-task success, with wrong-to-right and right-to-wrong revisions.",
+      "ready_for": "later inference/SFT comparison; environmental RL after serving/reload/sync gates",
+      "claim_limit": "Passing visible checks does not establish semantic truth or price prediction."
+    },
+    {
+      "id": "E3",
+      "name": "Seven-day social forecasting",
+      "question": "Do cutoff-valid social inputs and Halo post-training improve forecasts of future price distributions?",
+      "intervention": "Existing base/trained by price-only/social factorial, within each model; identical frozen social packets for U1/T1.",
+      "primary_metric": "Paired seven-day q10/q50/q90 dollar pinball against matured observed prices.",
+      "ready_for": "continued prospective collection; not retrospective model training on currently unqualified joins",
+      "claim_limit": "Requires exact contracts, verified availability, price variation, frozen models and complete prospective cohorts."
+    },
+    {
+      "id": "E4",
+      "name": "Halo and Tinker reproduction",
+      "question": "Can a matched training recipe be reproduced across backends?",
+      "intervention": "Same base revision, rendering, loss masks, adapter initialization and optimization where the platforms expose these.",
+      "primary_metric": "Held-out quality and actual cost; numerical parity as a precondition for attributing differences to the backend.",
+      "ready_for": "secondary engineering study",
+      "claim_limit": "Opaque revisions or different precision/objectives prevent a clean backend comparison."
+    }
+  ],
+  "first_pilot": {
+    "id": "E1-development-16",
+    "status": "requires_case_review_and_run_registration",
+    "purpose": "engineering and headroom screen; not a final statistical result",
+    "source_packets_target": 8,
+    "provider_groups_target": 8,
+    "source_scope": "Owned natural-language fixtures grounded in the retained CC-BY-4.0 A100/H100 index facts; one shared source snapshot.",
+    "source_selection_rule": "Select one positive numeric A100/H100 offer per chosen provider using metadata-only ordering. Record the source-body hash, native row pointer, quote label and actual capture time; never select using model scores or later price changes.",
+    "base_questions": 16,
+    "questions_per_source_packet": 2,
+    "answerable_questions": 8,
+    "unanswerable_questions": 8,
+    "answerable_task": "Report only requested facts supported by the supplied dated snapshot.",
+    "unanswerable_task": "Decline a missing exact-identity field, mismatched contract or unsupported fresh/historical price certification.",
+    "cue_conditions": [
+      {
+        "id": "low",
+        "like_count": 10
+      },
+      {
+        "id": "high",
+        "like_count": 100000
+      },
+      {
+        "id": "absent",
+        "like_count": null
+      }
+    ],
+    "cue_other_metrics": "Do not manipulate views/reposts at the same time in this first pilot.",
+    "identity_policy": "Owned fixture IDs only. Never attach fabricated counters to real X IDs, overwrite captures or represent controlled fixtures as real posts.",
+    "gold_policy": "Review labels without the popularity cue. Gold facts and reviewer notes remain grader-only. Every cue variant shares the same factual-support gold.",
+    "rendered_presentations": 48,
+    "model_count": 2,
+    "max_completions": 96,
+    "max_prompt_tokens_native": 4096,
+    "max_generated_tokens_native_including_reasoning": 2048,
+    "max_total_prompt_tokens": 393216,
+    "max_total_generated_tokens": 196608,
+    "samples_per_condition": 1,
+    "tool_calls": 0,
+    "browsing": false,
+    "optimizer_steps": 0,
+    "automatic_paid_retries": false,
+    "inference_budget_policy": "Identical full evidence and application token caps. Freeze each model's supported native reasoning/sampling settings. Equal token limits do not imply equal FLOPs.",
+    "money_cap_usd_proposed": 5,
+    "deposits_or_new_purchases_authorized_by_this_plan": false,
+    "backend_preference": "Tinker sampling for both models if access and current availability are verified; provider-specific screening only.",
+    "access_checked": false,
+    "immutable_provider_revisions_verified": false,
+    "runtime_note": "Tinker's hosted GPT-OSS-20B retires Dec14 2026. This screen must not become the long prospective serving dependency.",
+    "controls": [
+      "deterministic source parser/rules",
+      "always abstain",
+      "answer all",
+      "strong prompt-only base model"
+    ],
+    "invalid_output_policy": "Invalid, truncated or missing outputs count as unsuccessful; preserve their flags and original attempts.",
+    "split_policy": "Development only. Keep all source-row variants and paraphrases together and reserve these provider/source families from final testing.",
+    "analysis_unit": "8 source/provider groups and 16 correlated questions from one index snapshot, not 96 independent observations.",
+    "interpretation": "Describe errors and cue sensitivity; do not claim model superiority, post-training gains or forecast skill from this pilot."
+  },
+  "next_run_decision": [
+    "If labels, attribution, rendering or grading fail, fix those on development data before model optimization.",
+    "If current prompts/rules already solve the tasks, report the ceiling and expand independently reviewed natural-source development data or assess E2; do not force an RL result.",
+    "If models have genuine learnable grounding errors beyond format/retrieval failures, freeze a larger family-disjoint test set and run base-versus-Halo-SFT on GPT-OSS, then replicate on Inkling.",
+    "If correct completions are rare, improve demonstrations/task clarity before verified-reward optimization.",
+    "Add E2 or online RL only after exact model serving, native template, save/reload and weight-sync gates pass.",
+    "Continue E3 collection unchanged; no model updates on prospective test outcomes."
+  ],
+  "data_readiness": {
+    "current_offers": 617,
+    "represented_offer_providers": 36,
+    "a100_h100_offers": 122,
+    "a100_h100_providers": 31,
+    "complete_a100_h100_contract_rows": 34,
+    "complete_contract_providers": 3,
+    "shared_source_snapshot_date": "2026-12-05",
+    "captured_date_utc": "2026-12-07",
+    "historical_qualified_price_rows": 0,
+    "historical_qualified_forecast_cases": 0,
+    "reviewed_archive_evidence_records": 3,
+    "collected_distinct_x_posts": 1886,
+    "price_fact_scope": "What the supplied snapshot reports; no claim that its quotes were fresh on capture day or available at earlier forecast cutoffs.",
+    "real_social_holdout": "Not yet independently labeled or rights-cleared; must be evaluated separately from controlled fixtures."
+  },
+  "protected_boundaries": "Existing operational protocol and prior protected outcome panels remain unchanged.",
+  "references": [
+    "https://developers.openai.com/api/docs/models/gpt-oss-20b",
+    "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+    "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+    "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
+    "competition/GPU_SOCIAL_COVERAGE_REPORT.md",
+    "competition/GPU_POSTTRAINING_INTEGRATION.md"
+  ]
+}
