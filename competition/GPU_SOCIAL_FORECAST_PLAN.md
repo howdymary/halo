@@ -66,6 +66,8 @@ Run a numerical quantile forecaster with and without extracted events alongside 
 
 Begin the complete experiment with Qwen3.5-4B in ft-hf. Test Gemma E4B, GPT-OSS-20b and Inkling Mini after bounded training, saving, adapter reload and generation checks. Candidate model details live in [the model plan](gpu_grounding_model_plan.json). A model being novel or in a partner track is not evidence it forecasts better.
 
+The [post-training integration assessment](GPU_POSTTRAINING_INTEGRATION.md) maps Tulu 3, DAPO and CodeGym ideas to a source-verification and revision task. Start with grounding SFT and a possible offline verified-reward branch. Our text-only Qwen3.5 smoke path cannot directly enter online/environmental GRPO without a serving and weight-sync bridge. Those methods remain proposed; they do not supply missing historical price labels or amend the locked pilot.
+
 ## Experiments
 
 | Arm | Model state | Inputs | What it tests |
