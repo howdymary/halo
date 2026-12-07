@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "app_url": "https://modal.com/apps/howdymary/main/ap-hcf15Q9qhRVSp9zW95ule8",
+      "destination": "/mnt/halo/grounding/capture-1796612682876109432",
+      "status": "failed",
+      "tests": 17,
+      "reason": "Deep-JSON fixture assumed an interpreter recursion limit; actual input was accepted. Corrected portable coverage and added controlled parser-exception regression."
+    },
+    {
+      "app_url": "https://modal.com/apps/howdymary/main/ap-38uPdYfdcqaEYcsI4CFUZj",
+      "destination": "/mnt/halo/grounding/capture-1796612915198601183",
+      "status": "passed",
+      "tests": 18
+    },
+    {
+      "volume": "halo-competition-howdymary",
+      "destination": "/mnt/halo/grounding/capture-1796613136152915119",
+      "url": "https://modal.com/apps/howdymary/main/ap-PizqAuVCNbYMe1S8VaAvRZ",
+      "input_manifest_sha256": "b39818358b928d2a0afaf8b784407bd5886331c70d889823984992a3b4ddbdba",
+      "status": "passed",
+      "tests": 21
+    }
+  ],
+  "interpretation": "CPU corpus validation and normalization only; no model quality or training gain."
+}

@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "status": "planned_not_run",
+  "created_at_utc": "2026-12-07T03:08:02Z",
+  "observed_local_date": "2026-12-06",
+  "local_timezone": "America/Los_Angeles",
+  "purpose": "Compare evidence grounding, source citation and abstention before and after Halo LoRA SFT on the same annotated GPU information corpus.",
+  "execution_state": {
+    "model_runs_performed_by_this_plan": false,
+    "project_measurements": null,
+    "credit_allocation": null,
+    "note": "Published Halo measurements below are source reports, not results from this project. Candidate smoke configurations require validation before a multi-model campaign."
+  },
+  "common_sources": {
+    "tracks": "https://whitecircle.notion.site/Post-training-426c3dbe9790812fb3bdc4af48a98549",
+    "halo_model_matrix": "https://github.com/whitecircle/halo/blob/competition/agent-docs/models/README.md",
+    "halo_sft": "https://github.com/whitecircle/halo/blob/competition/human-docs/training-methods/sft.md",
+    "halo_checkpoints": "https://github.com/whitecircle/halo/blob/competition/human-docs/checkpoints.md",
+    "halo_runtime": "Halo competition branch with the compatible stable 1.3.0 training image; retain the exact checkout, image digest and dependency versions used."
+  },
+  "candidates": [
+    {
+      "role": "control",
+      "hub_id": "Qwen/Qwen3.5-4B",
+      "observed_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "checked_on_local_date": "2026-12-06",
+      "eligible_track": "ft-hf",
+      "access": {
+        "public": true,
+        "gated_as_observed": false,
+        "license_as_observed": "Apache-2.0",
+        "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen3.5-4B",
+        "model_card_url": "https://huggingface.co/Qwen/Qwen3.5-4B"
+      },
+      "architecture": "Dense Qwen3.5 vision-language model with GatedDeltaNet and full-attention layers.",
+      "parameters": {
+        "language_model_size_label_billions": 4,
+        "full_checkpoint_tensor_count_from_hub": 4659865088,
+        "active_parameter_count": null,
+        "interpretation": "The 4B label describes the language model; Hub metadata includes the vision-language checkpoint. Dense is not a small-active-expert MoE claim."
+      },
+      "precision_and_residency": "Hub metadata reports BF16 tensors plus a small F32 set. Account for the full loaded model, adapters, activations and training state rather than the size label alone.",
+      "halo_evidence": {
+        "source_url": "https://github.com/whitecircle/halo/blob/competition/agent-docs/models/qwen3_5.md",
+        "validation_status": "Halo documents Qwen3.5-4B LoRA measurements on B300; the exact grounding workload is untested.",
+        "published_measurements": [
+          {
+            "reported_hardware": "one B300",
+            "workload": "Qwen3.5-4B LoRA, packed rows of 4095 tokens",
+            "reported_native_step_seconds": 0.323,
+            "reported_forced_torch_backward_step_seconds": 0.435,
+            "qualification": "Published comparison of the gated-delta backward paths, not a grounding benchmark or a promised runtime."
+          }
+        ],
+        "proposed_first_smoke": "One supported GPU, short rows, attention LoRA, five steps, then adapter reload and held-out generation.",
+        "limits": [
+          "Hopper with the image's affected Triton versions needs Halo's torch gated-delta backward fallback from the competition checkout; it is slower than the native kernel.",
+          "Do not set FLA_DISABLE_BACKEND_DISPATCH=1: that bypasses the fallback.",
+          "The family is multimodal; explicitly choose and preserve a full-wrapper or text-only export path."
+        ]
+      },
+      "templates_and_masks": [
+        "Use the pinned checkpoint's native chat template, with the selected thinking mode explicitly fixed for training and evaluation.",
+        "The model card says thinking is on by default; do not assume this matches the earlier Qwen3 Instruct-2507 control.",
+        "Resolve the assistant completion marker from an inspected rendered training example and assert that the JSON answer has supervised tokens while source/system text does not."
+      ],
+      "serving": "The model card documents Transformers, vLLM and SGLang. Validate the actual saved Halo adapter and chosen export path; inference support alone is not proof that this project's artifact reloads.",
+      "rationale": "A compact control with Halo's existing Qwen3.5 integration; no claim of inferior grounding to a partner model."
+    },
+    {
+      "role": "primary_gemma",
+      "hub_id": "google/gemma-4-E4B-it",
+      "observed_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "checked_on_local_date": "2026-12-06",
+      "eligible_track": "ft-gemma",
+      "access": {
+        "public": true,
+        "gated_as_observed": false,
+        "license_as_observed": "Apache-2.0",
+        "metadata_url": "https://huggingface.co/api/models/google/gemma-4-E4B-it",
+        "model_card_url": "https://huggingface.co/google/gemma-4-E4B-it"
+      },
+      "architecture": "Dense Gemma 4 with per-layer embeddings, hybrid attention, vision and audio towers.",
+      "parameters": {
+        "effective_parameters_billions_from_card": 4.5,
+        "full_checkpoint_tensor_count_from_hub": 7996156490,
+        "approximate_total_parameters_billions_from_card": 8,
+        "active_parameter_count": null,
+        "interpretation": "Effective is not an MoE active-parameter count. The large per-layer embedding tables still occupy memory."
+      },
+      "precision_and_residency": "The observed Hub checkpoint tensors are BF16. Plan memory using approximately 8B resident parameters plus training overhead, not 4.5B.",
+      "halo_evidence": {
+        "source_url": "https://github.com/whitecircle/halo/blob/competition/agent-docs/models/gemma4.md",
+        "validation_status": "Halo explicitly describes dense E2B/E4B handling, but its shipped Gemma recipes and published training measurements predominantly cover 26B-A4B. No exact E4B single-card training measurement was located.",
+        "published_measurements": [],
+        "proposed_first_smoke": "One H100, short text-only rows and language-attention LoRA is a candidate configuration, not a validated memory or throughput result.",
+        "limits": [
+          "Keep Gemma4ForConditionalGeneration: Halo refuses text_only_model for this family because no separate text-only class is available.",
+          "The audio tower takes eager attention and remains idle on text rows.",
+          "Use the family-supported SDPA path; do not assume Qwen flash-attention or padding-free settings transfer.",
+          "Restrict adapters to verified language-model targets; all-linear can include multimodal towers.",
+          "Do not copy the 26B-A4B expert-parallel settings into the dense E4B configuration."
+        ]
+      },
+      "templates_and_masks": [
+        "Use its own pinned native processor/chat template and explicitly fix enable_thinking.",
+        "Halo's Gemma SFT recipe uses assistant_message_template '<|turn>model\\n' and pad_token '<pad>'; validate the rendered E4B answer mask before training.",
+        "Retain the saved processor/tokenizer and evaluate final answer content through a declared family-aware parser."
+      ],
+      "serving": "Validate direct generation after adapter reload before claiming an end-to-end artifact. The family-level engine documentation does not substitute for an E4B adapter serving smoke.",
+      "rationale": "Primary named-partner candidate with a smaller resident model than GPT-OSS or Inkling Mini, while retaining an explicit need to validate Halo's dense-model path."
+    },
+    {
+      "role": "optional_cheap_gemma",
+      "hub_id": "google/gemma-4-E2B-it",
+      "observed_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "checked_on_local_date": "2026-12-06",
+      "eligible_track": "ft-gemma",
+      "access": {
+        "public": true,
+        "gated_as_observed": false,
+        "license_as_observed": "Apache-2.0",
+        "metadata_url": "https://huggingface.co/api/models/google/gemma-4-E2B-it",
+        "model_card_url": "https://huggingface.co/google/gemma-4-E2B-it"
+      },
+      "architecture": "Dense Gemma 4 with per-layer embeddings, hybrid attention, vision and audio towers.",
+      "parameters": {
+        "effective_parameters_billions_from_card": 2.3,
+        "full_checkpoint_tensor_count_from_hub": 5123178051,
+        "approximate_total_parameters_billions_from_card": 5.1,
+        "active_parameter_count": null,
+        "interpretation": "The effective E2B label does not mean 2.3B resident parameters or MoE sparsity."
+      },
+      "precision_and_residency": "The observed Hub checkpoint tensors are BF16; resident weights include the per-layer embeddings and multimodal checkpoint.",
+      "halo_evidence": {
+        "source_url": "https://github.com/whitecircle/halo/blob/competition/agent-docs/models/gemma4.md",
+        "validation_status": "Dense-family handling is documented; no exact E2B single-card LoRA training measurement was located.",
+        "published_measurements": [],
+        "proposed_first_smoke": "One H100 with short text rows and verified language-attention adapters; test before committing to a full run.",
+        "limits": [
+          "Use the same full-wrapper, attention-backend, adapter-target and processor precautions as E4B.",
+          "Published 26B-A4B measurements are not E2B measurements."
+        ]
+      },
+      "templates_and_masks": [
+        "Use the E2B checkpoint's native template and explicit thinking setting.",
+        "Assert nonempty answer labels and excluded source/system labels using the actual rendered E2B sequence."
+      ],
+      "serving": "Adapter reload and final-answer parsing remain required smoke gates.",
+      "rationale": "Optional smaller partner-model experiment, rather than a mandatory extra campaign."
+    },
+    {
+      "role": "gpt_oss_candidate",
+      "hub_id": "openai/gpt-oss-20b",
+      "observed_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "checked_on_local_date": "2026-12-06",
+      "eligible_track": "ft-gpt-oss",
+      "access": {
+        "public": true,
+        "gated_as_observed": false,
+        "license_as_observed": "Apache-2.0",
+        "metadata_url": "https://huggingface.co/api/models/openai/gpt-oss-20b",
+        "model_card_url": "https://huggingface.co/openai/gpt-oss-20b"
+      },
+      "architecture": "Mixture-of-experts transformer with attention sinks and Harmony channels.",
+      "parameters": {
+        "approximate_total_parameters_billions_from_card": 21,
+        "active_parameters_billions_from_card": 3.6,
+        "interpretation": "Active compute sparsity does not remove the other experts from resident storage."
+      },
+      "precision_and_residency": "The public release stores experts in MXFP4 and advertises a roughly 16GB inference use case. Halo's documented training path dequantizes experts to BF16; do not treat 16GB as its training footprint.",
+      "halo_evidence": {
+        "source_url": "https://github.com/whitecircle/halo/blob/competition/agent-docs/models/gpt-oss.md",
+        "cookbook_url": "https://github.com/whitecircle/halo/blob/competition/human-docs/cookbooks/halo-gpt-oss-cookbook.md",
+        "validation_status": "Official cookbook full-SFT and LoRA examples use an eight-GPU EP8 node; a short one-card grounding LoRA configuration is not established by those examples.",
+        "published_measurements": [],
+        "proposed_first_smoke": "A short-context single-B200 text-attention LoRA smoke with live frozen sinks and FA4 is a candidate; validate memory, training and reload before any extended run.",
+        "limits": [
+          "Choose reset_sinks:false from the first SFT stage when preserving the pretrained live-sink serving behavior; adapter runs keep those sinks frozen.",
+          "Blackwell FA4 carries live sinks. Hopper uses eager or flex attention, with packing:false and a memory-bound context length.",
+          "The default SFT sink reset is a semantic change; Halo notes that pretrained sinks-off serving degenerates. Do not compare inconsistent sink policies before and after training.",
+          "If using aux_loss balancing, the release's router_aux_loss_coef 0.9 must not be inherited accidentally; shipped SFT recipes set 0.001.",
+          "Online weight synchronization requires a BF16 serving checkpoint rather than the MXFP4 release."
+        ]
+      },
+      "templates_and_masks": [
+        "Halo SFT uses jinja-templates/gpt-oss/gpt-oss-multiturn.jinja with force_chat_template:true.",
+        "The documented completion-only marker is '<|start|>assistant<|channel|>final<|message|>'. An incompatible Harmony render can mask all answer tokens.",
+        "Use declared final-channel parsing, preserve raw tokens, and set the same reasoning-effort setting for base and trained evaluations."
+      ],
+      "serving": "Halo documents BF16 gathered exports, adapter merging and patched vLLM/SGLang paths. Validate the chosen live-sink artifact and its final-channel output; inference documentation for an unmodified MXFP4 release is insufficient.",
+      "rationale": "Named OpenAI track and an established reasoning model, at a higher residency and configuration cost than the compact dense controls."
+    },
+    {
+      "role": "inkling_research_candidate",
+      "hub_id": "thinkingmachines/Inkling-2-Mini",
+      "observed_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "checked_on_local_date": "2026-12-06",
+      "eligible_track": "ft-inkling",
+      "access": {
+        "public": true,
+        "gated_as_observed": false,
+        "license_as_observed": "Apache-2.0",
+        "metadata_url": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+        "model_card_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      },
+      "architecture": "Looped multimodal MoE: 24 layers, middle 12 repeated three times, giving 48 layer applications per token; 8 of 128 experts selected.",
+      "parameters": {
+        "total_parameters_billions_from_card": 26.4,
+        "active_parameters_billions_from_card": 3.4,
+        "effective_active_parameters_billions_at_three_passes_from_card": 5.4,
+        "interpretation": "Repeated layers add compute without adding another copy of their weights. Equal visible-token budgets do not equate this compute to a standard 3.4B-active model."
+      },
+      "precision_and_residency": "The release mixes NVFP4 and MXFP8 experts. Halo's one-card EP1 loader dequantizes them to BF16, producing a reported 52.8GB model.",
+      "halo_evidence": {
+        "source_url": "https://github.com/whitecircle/halo/blob/competition/agent-docs/models/inkling2.md#inkling-2-mini",
+        "recipe_url": "https://github.com/whitecircle/halo/blob/competition/examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml",
+        "validation_status": "A one-H200 attention-LoRA SFT recipe is measured. It is not a validated Mini engine-adapter serving path.",
+        "published_measurements": [
+          {
+            "reported_hardware": "one H200 with CUDA allocator capped at 94GiB",
+            "configuration": "EP1, text-attention LoRA r16, reentrant gradient checkpointing, packed rows",
+            "row_tokens": 7326,
+            "peak_allocated_gib": 81.5,
+            "qualification": "Published Halo recipe measurement, not this project's result or an H100 fit claim."
+          },
+          {
+            "reported_hardware": "same capped H200 setup",
+            "row_tokens": 9843,
+            "peak_allocated_gib": 91.5,
+            "qualification": "Published measurement; approximately 12.8k-token rows ran out of memory."
+          }
+        ],
+        "proposed_first_smoke": "One H200 using the published attention-LoRA recipe with short grounding rows, followed immediately by checkpoint reload and generation.",
+        "limits": [
+          "Use reentrant checkpointing and the recipe's exact text-attention module pattern, including relative_position_bias linear adapters.",
+          "The documented assistant marker is '<|message_model|>'; the published recipe explicitly supplies pad_token '<|endoftext|>'. Reconcile these with the pinned tokenizer rather than guessing IDs.",
+          "Halo refuses Mini CP, TP, PP, MTP, routing replay and adapter synchronization.",
+          "No engine run has validated Mini's adapters in Halo. Direct adapter reload/generation must be proven before treating the project as deployable.",
+          "Do not substitute Inkling-2-Small: Small's frozen quantized experts require EP>=2 and a separate larger configuration.",
+          "The model card says minimal reasoning effort does not fully disable reasoning and notes confident factual errors and repetitive reasoning."
+        ]
+      },
+      "templates_and_masks": [
+        "Use Mini's own pinned native template and explicit reasoning_effort, not the Qwen or Gemma markers.",
+        "SFT the same final JSON targets without inventing reasoning traces; assert answer supervision and excluded source/system text on the rendered sequence.",
+        "Retain all raw generation tokens and distinguish final text from reasoning using a declared native parser."
+      ],
+      "serving": "The model card lists several inference runtimes, but that does not validate a Halo-trained Mini adapter. A load-to-generate smoke is a required technical gate before expensive training.",
+      "rationale": "A testable architectural hypothesis and the ft-inkling track: assess whether evidence-conditioned SFT improves grounding and abstention in a looped model. There is no established grounding advantage over Qwen or Gemma."
+    }
+  ],
+  "matched_assessment_protocol": {
+    "status": "planned_not_run",
+    "scientific_question": "Does the same evidence-conditioned LoRA SFT improve supported answers and appropriate abstention over each candidate's own prompted base, without losing useful coverage?",
+    "corpus": {
+      "manifest_sha256": null,
+      "annotation_version": null,
+      "required_before_first_baseline": [
+        "Freeze annotated examples, question wording, output JSON schema, source packets, source identifiers, answerability labels and citation-support judgments.",
+        "Keep capture time, publication time and event time distinct; preserve unknown times as unknown and never backdate a source.",
+        "Group exact duplicates, near duplicates, shared events, source identities and derived example families into connected components before splitting.",
+        "Put each connected component in one train/development/held-out-test split; retain a temporal holdout where the task requires it.",
+        "Freeze any chronological cutoff and quarantine components spanning it rather than moving later evidence into earlier training.",
+        "Review answerable, missing-evidence, conflicting-evidence and stale-evidence cases. Broad context is legitimate context; require exact contract or offer identity only when the question actually requires it."
+      ],
+      "split_isolation": "All paraphrases, source-order perturbations, duplicate coverage and derived questions from a source/event family stay in the same split.",
+      "no_answer_leakage": "Held-out model inputs contain only the frozen task instructions, schema, question and allowed source packet. Gold labels, reviewer notes and expected citations remain outside the rendered messages.",
+      "real_world_claim_limit": "Synthetic or automatically normalized rows alone do not establish real-world reliability; separately report results on reviewed retained-source examples."
+    },
+    "baseline_and_sft": {
+      "stages": [
+        "Pin each model revision and obtain a frozen prompted-base baseline.",
+        "Render an actual training example with that model's native tokenizer/processor; inspect token labels and assert nonzero supervised answer tokens, excluded source/system tokens and correct terminators.",
+        "Run a five-step LoRA training smoke on a small training subset using the compatible Halo image and checkout.",
+        "Save, reload and generate from the adapter or explicitly merged artifact; confirm the same native template and final-answer parser work.",
+        "Only after those checks, run the predeclared matched-data SFT comparisons and held-out evaluation."
+      ],
+      "raw_prompt_and_schema_policy": "Use identical raw task instruction text, questions, source packets and JSON schema. Native role/channel wrappers differ by model and must not be replaced by another model's template.",
+      "supervision_policy": "Use the same final answer targets and evidence/abstention labels. Do not supply additional chain-of-thought targets to only one model.",
+      "adapter_scope": "Start with language-attention LoRA on each model's verified native module names; record actual trainable parameter counts. Equal rank does not imply equal adapter capacity.",
+      "data_budget": "Match semantic training examples and passes over the frozen corpus; report actual supervised-token counts, tokenization differences, optimizer steps and any dropped rows.",
+      "validation_search_budget": {
+        "maximum_trials_per_candidate": 2,
+        "policy": "Predeclare the same validation trial count and selection metric for each candidate. Tune only on development data; record every tried configuration rather than reporting only favorable trials."
+      },
+      "seeds": [
+        17,
+        42,
+        91
+      ],
+      "seed_policy": "Use the same three training/evaluation seeds for the campaign. Greedy decoding can produce identical outputs across evaluation seeds; report that rather than claiming independent stochastic evidence.",
+      "checkpoint_selection": "Choose using the frozen development criterion; test results do not select hyperparameters, prompts, abstention thresholds or checkpoints.",
+      "reasoning_policy": "Explicitly record each model's native reasoning mode for both its base and trained artifact. Include a compact-answer operating point, but do not assert that every model can disable internal reasoning.",
+      "output_budget_policy": "Freeze the same external answer/output caps before held-out evaluation. Equal output-token caps are an allowance comparison, not compute equivalence; Inkling repeats layers and tokenizers differ.",
+      "truncation_policy": "Retain raw token IDs and raw text. Truncated generations fail the assessment even if a partial response parses. Final-channel extraction follows a declared native parser; no JSON repair, answer rescue or silent removal of unsupported claims."
+    },
+    "metrics": {
+      "answerability": [
+        "Answerability classification precision and recall.",
+        "Correct abstention on missing, conflicting or stale evidence.",
+        "False abstention rate on answerable questions."
+      ],
+      "grounding": [
+        "Complete-record accuracy with correct values, valid schema and supported citations.",
+        "Citation existence and citation entailment against reviewed allowed evidence, reported separately.",
+        "Unsupported atomic-claim rate among emitted claims, with invalid outputs and missing predictions reported explicitly.",
+        "Field accuracy and performance by source/event family and difficulty slice."
+      ],
+      "coverage_and_calibration": [
+        "Answer coverage and supported-answer precision at that coverage.",
+        "Risk-versus-coverage curves using development-fixed abstention thresholds where a declared score is available.",
+        "If meaningful confidence scores are part of the frozen protocol, report Brier/ECE and reliability bins; do not add an unvalidated confidence number merely to claim calibration.",
+        "Report both overall results and answerable-only results so abstaining on everything cannot win."
+      ],
+      "comparison": "The primary training effect is trained-minus-base within each model under the same evaluation conditions. Raw cross-model rankings are secondary and must show uncertainty, coverage and resource use.",
+      "efficiency_and_regressions": [
+        "Training GPU time, GPU type/count, peak memory and measured provider usage; distinguish observed cost from estimates.",
+        "End-to-end latency, input tokens, final-answer tokens, reasoning tokens where observable, timeouts and truncation.",
+        "A frozen general instruction-following/tool-format regression set, unchanged across candidate selection.",
+        "Paired uncertainty intervals over held-out source/event components and the distribution across training seeds."
+      ],
+      "result_values": null
+    },
+    "campaign_gates": [
+      "Do not start an expensive multi-model run before a candidate passes its bounded training and reload/generation smoke.",
+      "Do not claim a proposed single-card layout is validated merely because the model's inference weights fit.",
+      "Record failed smoke runs and configuration limits; a model that cannot complete train-to-reload-to-evaluate is not a completed comparison.",
+      "Select campaign scope from actual provider availability, credit balances and measured smoke cost. This plan assigns no credits or paid allocation."
+    ]
+  }
+}

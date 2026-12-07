@@ -1,0 +1,296 @@
+{
+  "volume": "halo-competition-howdymary",
+  "destination": "/mnt/halo/grounding/capture-1796613136152915119",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "hardware": "CPU only; no GPU training or model comparison was run",
+  "coverage": {
+    "audit_split_rows": {
+      "dev": 141,
+      "test": 182,
+      "train": 1786
+    },
+    "collector_providers": {
+      "anyapi": 1944,
+      "scrapecreators": 20,
+      "unspecified": 145
+    },
+    "collectors": {
+      "firecrawl-alexandria": 1964,
+      "firecrawl-scrape": 145
+    },
+    "content_kinds": {
+      "full_text": 2105,
+      "metadata_only": 4
+    },
+    "documents": 2109,
+    "duplicate_clusters": 1852,
+    "duplicate_edges": {
+      "content_sha256": 242,
+      "near_duplicate": 385,
+      "normalized_content_sha256": 243,
+      "source_url": 213,
+      "x_status_id": 213
+    },
+    "full_text_candidates_for_review": 2018,
+    "independent_split_groups": 990,
+    "lexical_relevance_tiers": {
+      "gpu_commercial_context": 1555,
+      "gpu_context": 418,
+      "keyword_unmatched": 136
+    },
+    "missing_event_or_family_review": 2109,
+    "models": {
+      "A100": 26,
+      "B200": 38,
+      "B300": 29,
+      "GB200": 19,
+      "GB300": 11,
+      "H100": 45,
+      "H200": 44,
+      "MI300X": 9,
+      "MI325X": 4,
+      "MI350": 2,
+      "MI350X": 2,
+      "MI355X": 3
+    },
+    "providers": {
+      "amd": 8,
+      "aws": 6,
+      "azure": 6,
+      "coreweave": 5,
+      "crusoe": 6,
+      "fluidstack": 2,
+      "gcp": 5,
+      "hyperstack": 3,
+      "lambda": 2,
+      "nebius": 7,
+      "nvidia": 11,
+      "oracle": 4,
+      "ovhcloud": 4,
+      "runpod": 4,
+      "scaleway": 5,
+      "together": 5,
+      "unannotated": 2019,
+      "vast": 3,
+      "verda": 4
+    },
+    "public_text_redistribution_approved": 0,
+    "publication_timestamps": 1986,
+    "quality_reasons": {
+      "collector_empty_or_unsupported_result_set": 3,
+      "collector_reported_error": 1,
+      "full_source_body_missing": 4,
+      "lexical_gpu_context_not_detected": 136,
+      "missing_or_nonpublic_source_url": 4,
+      "publication_metadata_missing": 122,
+      "redistribution_rights_review_required": 2109,
+      "semantic_source_review_required": 2109,
+      "short_or_missing_source_text": 91
+    },
+    "record_kinds": {
+      "collector_error": 1,
+      "document_candidate": 2105,
+      "empty_or_unsupported_response": 3
+    },
+    "sample_metadata": [
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-d79405187abb7732aa9422a1",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "publication_metadata_missing",
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-001.json",
+        "source_url": "https://aivres.com/newsroom/aivres-ai-platforms-integrate-nvidia-blackwell-ultra"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-b1a8f043f492bdb10247ac52",
+        "models": [],
+        "provider": null,
+        "provisional_split": "test",
+        "quality_reasons": [
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-002.json",
+        "source_url": "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-9776335e320faabde2d73445",
+        "models": [],
+        "provider": null,
+        "provisional_split": "test",
+        "quality_reasons": [
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-003.json",
+        "source_url": "https://blog.equinix.com/blog/2025/03/18/future-proofing-your-enterprise-ai-strategy-with-ai-ready-infrastructure"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-e1cebf9de630a00b717c327b",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-004.json",
+        "source_url": "https://blogs.nvidia.com/blog/ai-cloud-providers-reference-architecture"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-3864bb51b17d2e79507ce170",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "lexical_gpu_context_not_detected",
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-012.json",
+        "source_url": "https://cloud.google.com/blog/products/networking/introducing-virgo-megascale-data-center-fabric"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-c8d4e2ce4eb917fa7e0d1f58",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-013.json",
+        "source_url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-5c65834b51cdfd1f3f12d60d",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "publication_metadata_missing",
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-021.json",
+        "source_url": "https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/gpu-accelerated/nd-family.md"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-5a5fe3eb123abb7343f659db",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-025.json",
+        "source_url": "https://nebius.com/blog/posts/nebius-achieves-nvidia-exemplar-cloud-on-nvidia-gb300-for-training"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-aea36171ea522a74f7c8652c",
+        "models": [],
+        "provider": null,
+        "provisional_split": "train",
+        "quality_reasons": [
+          "publication_metadata_missing",
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-027.json",
+        "source_url": "https://news.lenovo.com/pressroom/press-releases/lenovo-advances-hybrid-ai-to-meet-demands-of-most-compute-intensive-workloads"
+      },
+      {
+        "content_kind": "full_text",
+        "document_id": "gpu-doc-8b094763a8832e94b7daf2ba",
+        "models": [],
+        "provider": null,
+        "provisional_split": "test",
+        "quality_reasons": [
+          "publication_metadata_missing",
+          "redistribution_rights_review_required",
+          "semantic_source_review_required"
+        ],
+        "raw_file": "web-article-028.json",
+        "source_url": "https://nvidianews.nvidia.com/news/generative-ai-microservices-for-developers"
+      }
+    ],
+    "source_document_candidates": 2105,
+    "sources": {
+      "aivres.com": 1,
+      "api.verda.com": 1,
+      "aws.amazon.com": 5,
+      "azure.microsoft.com": 3,
+      "blog.equinix.com": 1,
+      "blogs.nvidia.com": 8,
+      "cloud.google.com": 3,
+      "developer.nvidia.com": 8,
+      "docs.aws.amazon.com": 1,
+      "docs.cloud.google.com": 3,
+      "docs.coreweave.com": 2,
+      "docs.nebius.com": 2,
+      "docs.oracle.com": 2,
+      "docs.runpod.io": 1,
+      "fluidstack.com": 2,
+      "github.com": 4,
+      "instinct.docs.amd.com": 1,
+      "ir.amd.com": 1,
+      "lambda.com": 2,
+      "learn.microsoft.com": 4,
+      "nebius.com": 7,
+      "news.lenovo.com": 1,
+      "nvidianews.nvidia.com": 8,
+      "unknown": 4,
+      "vast.ai": 3,
+      "verda.com": 3,
+      "www.amd.com": 6,
+      "www.coreweave.com": 3,
+      "www.crusoe.ai": 8,
+      "www.hpe.com": 1,
+      "www.hyperstack.cloud": 3,
+      "www.nvidia.com": 9,
+      "www.oracle.com": 4,
+      "www.ovhcloud.com": 4,
+      "www.redhat.com": 1,
+      "www.runpod.io": 3,
+      "www.scaleway.com": 5,
+      "www.together.ai": 20,
+      "www.wiwynn.com": 1,
+      "x.com": 1960
+    },
+    "split_count_basis": "independent_split_groups and split_documents include document_candidate rows only; audit groups/rows retain errors and empty responses",
+    "split_documents": {
+      "dev": 141,
+      "test": 181,
+      "train": 1783
+    },
+    "supervised_examples": 0,
+    "total_audit_split_groups": 994,
+    "unique_full_text_candidate_clusters": 1770,
+    "warnings": []
+  },
+  "input_manifest_sha256": "b39818358b928d2a0afaf8b784407bd5886331c70d889823984992a3b4ddbdba",
+  "normalized_manifest_sha256": "1de9be2a273f71f8fbb3d717e7df30913a827513a6ce14375778e3d39dec3607",
+  "implementation_sha256": {
+    "competition/gpu_grounding_corpus.py": "867e322c21f1ada07399e6d5675a84a81b8cbeea056d67f6b0752bd8e8a6852c",
+    "competition/test_gpu_grounding_corpus.py": "d5f6fb9e09ac676eb2c9bc8486c9cee42ba711826102a38a175a81e4ea7294ed",
+    "competition/modal_grounding_data.py": "03a96788145fc9f2b03d56cff01e48998238cc24d3fa474ec1f9692e10f8f5ce"
+  },
+  "validation_log_sha256": "cf1762b8e2a5031ac914df2639ffb1c08f7293652d41133713cd892b21083caa",
+  "supervised_examples": 0,
+  "interpretation": "Retained source candidates with duplicate groups and provisional splits; source authenticity, relevance, rights and labels still require review"
+}

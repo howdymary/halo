@@ -1,0 +1,32 @@
+All checks passed!
+test_api_adapters_retain_real_record_and_content_pointers (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_api_adapters_retain_real_record_and_content_pointers) ... ok
+test_broad_context_and_snippets_remain_unqualified_without_contract_identity (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_broad_context_and_snippets_remain_unqualified_without_contract_identity) ... ok
+test_canonical_urls_preserve_identity_parameters_and_reject_private_hosts (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_canonical_urls_preserve_identity_parameters_and_reject_private_hosts) ... ok
+test_cli_outputs_only_metadata_hashes_and_optional_x_ids_and_refuses_rewrite (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_cli_outputs_only_metadata_hashes_and_optional_x_ids_and_refuses_rewrite) ... ok
+test_conflicting_publication_fields_are_not_silently_selected (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_conflicting_publication_fields_are_not_silently_selected) ... ok
+test_date_only_cached_and_future_times_do_not_become_historical_availability (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_date_only_cached_and_future_times_do_not_become_historical_availability) ... ok
+test_deeply_nested_json_is_audited_without_losing_adjacent_file (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_deeply_nested_json_is_audited_without_losing_adjacent_file) ... ERROR
+test_full_body_is_preferred_to_search_snippet_in_same_source_cluster (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_full_body_is_preferred_to_search_snippet_in_same_source_cluster) ... ok
+test_malformed_records_unicode_and_json_are_audited_without_losing_other_files (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_malformed_records_unicode_and_json_are_audited_without_losing_other_files) ... ok
+test_near_duplicate_chain_is_transitive_before_split_assignment (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_near_duplicate_chain_is_transitive_before_split_assignment) ... ok
+test_nested_provider_failures_are_audited_without_error_message_exports (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_nested_provider_failures_are_audited_without_error_message_exports) ... ok
+test_observation_clock_is_current_even_with_historical_collector_metadata (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_observation_clock_is_current_even_with_historical_collector_metadata) ... ok
+test_same_status_and_normalized_content_deduplicate_without_deleting_rows (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_same_status_and_normalized_content_deduplicate_without_deleting_rows) ... ok
+test_scrape_body_is_hashed_recoverable_and_never_exported (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_scrape_body_is_hashed_recoverable_and_never_exported) ... ok
+test_short_post_title_equal_to_body_is_not_exported_as_metadata (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_short_post_title_equal_to_body_is_not_exported_as_metadata) ... ok
+test_source_event_family_relations_form_connected_components (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_source_event_family_relations_form_connected_components) ... ok
+test_x_v2_users_and_reference_tweets_remain_in_one_split (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_x_v2_users_and_reference_tweets_remain_in_one_split) ... ok
+
+======================================================================
+ERROR: test_deeply_nested_json_is_audited_without_losing_adjacent_file (competition.test_gpu_grounding_corpus.GpuGroundingCorpusTests.test_deeply_nested_json_is_audited_without_losing_adjacent_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/competition/test_gpu_grounding_corpus.py", line 301, in test_deeply_nested_json_is_audited_without_losing_adjacent_file
+    self.assertEqual(output["coverage"]["record_kinds"]["input_error"], 1)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'input_error'
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.024s
+
+FAILED (errors=1)
