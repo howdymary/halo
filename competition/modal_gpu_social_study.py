@@ -25,6 +25,9 @@ CONFIG = "/workspace/competition/gpu_social_study_config.json"
 PROVIDER_WORKER = "halo-gpu-provider-history-v3"
 PROVIDER_DISPATCH_START = datetime(2026, 12, 8, tzinfo=UTC)
 PROVIDER_DISPATCH_END = datetime(2027, 8, 14, tzinfo=UTC)
+NATIVE_ASK_WORKER = "halo-gpu-native-ask-monitor-v1"
+NATIVE_ASK_DISPATCH_START = datetime(2026, 12, 8, tzinfo=UTC)
+NATIVE_ASK_DISPATCH_END = datetime(2027, 2, 10, tzinfo=UTC)
 
 
 def _run_job(action: str, arguments: list[str] | None = None, payload: dict | None = None) -> dict:
@@ -80,12 +83,17 @@ def resolve_scheduled_action(now: datetime) -> tuple[str, str] | None:
     slot = 10 if now.minute < 20 else 30
     if (now.hour, slot) == (17, 10) and PROVIDER_DISPATCH_START <= now < PROVIDER_DISPATCH_END:
         return "provider_history", "capture"
+    if NATIVE_ASK_DISPATCH_START <= now < NATIVE_ASK_DISPATCH_END:
+        native_action = {(0, 30): "settle", (19, 30): "issue"}.get((now.hour, slot))
+        if native_action:
+            return "native_ask", native_action
     action = {(0, 10): "settle", (17, 30): "collect", (19, 10): "issue"}.get((now.hour, slot))
     return ("index", action) if action else None
 
 
 @app.function(
-    image=image, cpu=0.125, memory=256, timeout=1200, max_containers=1,
+    image=image, cpu=(0.125, 0.125), memory=(256, 256), timeout=1200,
+    startup_timeout=60, scaledown_window=60, max_containers=1,
     schedule=modal.Cron("10,30 0,17,19 * * *"),
 )
 def scheduled_tick() -> dict:
@@ -97,6 +105,8 @@ def scheduled_tick() -> dict:
     owner, action = route
     if owner == "provider_history":
         return modal.Function.from_name(PROVIDER_WORKER, "run").remote(action, "all")
+    if owner == "native_ask":
+        return modal.Function.from_name(NATIVE_ASK_WORKER, "run").remote(action)
     return command.remote(action)
 
 

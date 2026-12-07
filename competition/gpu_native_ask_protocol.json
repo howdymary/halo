@@ -1,0 +1,78 @@
+{
+  "schema_version": "gpu-native-ask-protocol-v1",
+  "monitor_id": "native-ask-monitor-v1",
+  "cohort_sha256": "b995a769fd238541aec37fcbec17d6497cd7bc8a6461485b5f44f9d4c3c7ac5b",
+  "purpose": "private_operational_literal_advertised_ask_monitor_only",
+  "history_schema_version": "gpu-provider-history-v3",
+  "source_version": "provider-direct-quotes-v2",
+  "origin_start": "2026-12-08",
+  "origin_end": "2027-01-31",
+  "horizon_days": 7,
+  "quote_window_utc": [
+    "17:00",
+    "19:00"
+  ],
+  "cutoff_utc": "19:00",
+  "issue_slot_utc": [
+    "19:30",
+    "19:35"
+  ],
+  "issuance_deadline_utc": "20:00",
+  "settlement_slot_utc": [
+    "00:30",
+    "00:35"
+  ],
+  "final_analysis_after": "2027-02-09T00:00:00+00:00",
+  "stop_utc": "2027-02-10T00:00:00+00:00",
+  "private_internal_monitoring_allowed": true,
+  "numerical_model_fit_allowed": false,
+  "raw_source_lm_training_allowed": false,
+  "public_history_redistribution_allowed": false,
+  "old_panel_qualification_granted": false,
+  "unknown_terms": [
+    "tax_basis",
+    "exact_OS_image_license_scope",
+    "host_tenancy"
+  ],
+  "price_interpretation": "Provider-reported advertised field, not executable all-in contract or realized transaction.",
+  "NQ": {
+    "requested_method": "ridge-residual-v1",
+    "min_history_days": 56,
+    "min_purged_fit_pairs": 32,
+    "calibration_pairs": 8,
+    "executed_algorithm": "P",
+    "reason": "Numerical-fit use scope unreviewed; 55-origin pilot cannot meet 56 in-window history days; no numerical fitting implemented."
+  },
+  "source_documentation": [
+    {
+      "url": "https://docs.lium.io/developers/public-nodes-feed",
+      "retained_body_sha256": "1f086db83286ee46de6f9e48b7c26a5bf76c47ec4f01b34448e02fe9715c27cd"
+    },
+    {
+      "url": "https://docs.lium.io/developers/pricing-feed",
+      "retained_body_sha256": "2d2c8cba3364df050ad4eb54da0640884000ebb9a46e207f13f720c351305085"
+    }
+  ],
+  "qualification_review_sha256": "acecd08287fc41133a2d254d0af896a610d0bb9466b376b5a1f391d5c6340018",
+  "resource_policy": {
+    "reserved_usd": "2",
+    "max_invocations": 140,
+    "worker_cpu": 1,
+    "worker_memory_mib": 2048,
+    "worker_timeout_seconds": 120,
+    "aggregate_equivalent_billable_seconds_per_invocation": 600,
+    "cpu_usd_per_core_second": "0.0000131",
+    "memory_usd_per_gib_second": "0.00000222",
+    "storage_usd_per_gib_month_ceiling": "0.15",
+    "max_stored_bytes": 81788928,
+    "max_bytes_per_action": 524288,
+    "max_input_file_bytes": 16777216,
+    "archive_administration_usd": "0.20",
+    "retention": "Private budget covers incremental monitor artifacts through Feb10 2027 plus one bounded export allowance. No automatic deletion; later retained storage requires a separate budget decision."
+  },
+  "claims": {
+    "forecast_skill_supported": false,
+    "social_value_supported": false,
+    "posttraining_forecast_value_supported": false
+  }
+}

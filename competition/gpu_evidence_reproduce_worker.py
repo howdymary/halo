@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import shutil
 import subprocess
 from datetime import UTC, datetime
@@ -30,6 +31,14 @@ def sha(path):
         for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def nvidia_query_device_id(torch_uuid):
+    """Torch may omit the GPU prefix required by nvidia-smi's UUID selector."""
+    value = str(torch_uuid)
+    if re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", value):
+        return "GPU-" + value
+    return value  # already-prefixed GPU-/MIG- IDs retain their exact identity
 
 
 def preflight_problems(facts):
@@ -134,7 +143,8 @@ def saved_resource_preflight(cache, output):
         "--format=csv,noheader,nounits",
     ]
     if facts.get("cuda_device_uuid"):
-        query.append("--id=" + facts["cuda_device_uuid"])
+        facts["nvidia_smi_query_device_id"] = nvidia_query_device_id(facts["cuda_device_uuid"])
+        query.append("--id=" + facts["nvidia_smi_query_device_id"])
     try:
         result = subprocess.run(query, capture_output=True, text=True, timeout=15)
         rows = list(csv.reader(io.StringIO(result.stdout.strip()))) if result.stdout.strip() else []

@@ -57,6 +57,51 @@ class PublicReproductionTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 self.assertTrue(worker.preflight_problems({**healthy, **changes}))
 
+    def test_cuda_uuid_query_matches_assigned_device_for_bare_gpu_and_mig_forms(self):
+        bare = "0307fbef-eb19-f91d-d585-603cc6703c32"
+        original_read = Path.read_text
+
+        def read(path, *args, **kwargs):
+            if str(path) == "/proc/meminfo":
+                return "MemAvailable: 134217728 kB\n"
+            if str(path) == "/sys/fs/cgroup/memory.max":
+                return "max\n"
+            return original_read(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, raw in enumerate((bare, "GPU-" + bare, "MIG-" + bare)):
+                expected = "GPU-" + bare if index == 0 else raw
+                with self.subTest(raw=raw):
+                    with (
+                        patch.object(Path, "read_text", read),
+                        patch.object(
+                            worker.shutil,
+                            "disk_usage",
+                            return_value=SimpleNamespace(total=500 * worker.GIB, free=80 * worker.GIB),
+                        ),
+                        patch.object(worker.torch.cuda, "is_available", return_value=True),
+                        patch.object(worker.torch.cuda, "device_count", return_value=1),
+                        patch.object(worker.torch.cuda, "get_device_name", return_value="NVIDIA H200"),
+                        patch.object(
+                            worker.torch.cuda, "mem_get_info", return_value=(130 * worker.GIB, 141 * worker.GIB)
+                        ),
+                        patch.object(
+                            worker.torch.cuda, "get_device_properties", return_value=SimpleNamespace(uuid=raw)
+                        ),
+                        patch.object(
+                            worker.subprocess,
+                            "run",
+                            return_value=SimpleNamespace(returncode=0, stdout="NVIDIA H200, 141000, 130000, 35, 0\n"),
+                        ) as query,
+                    ):
+                        path = worker.saved_resource_preflight(root / "cache", root / ("result" + str(index)))
+                    facts = json.loads(path.read_text())
+                    self.assertEqual(facts["status"], "passed")
+                    self.assertEqual(facts["cuda_device_uuid"], raw)
+                    self.assertEqual(facts["nvidia_smi_query_device_id"], expected)
+                    self.assertIn("--id=" + expected, query.call_args.args[0])
+
     def test_failed_preflight_is_saved_and_prevents_any_snapshot_download(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
