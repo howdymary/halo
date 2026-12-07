@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "exact_template_keys_and_types": true,
+  "extra_values_all_strings": true,
+  "track": "ft-gpt-oss",
+  "model": "openai/gpt-oss-20b",
+  "result_fields_null": true,
+  "final_review": false,
+  "manifest_sha256": "bfc1974f74cfe746fba42e8ecb855391e9031fe723fbf16b1651d072efc4fcdd",
+  "official_template_sha256": "eaee044aaf372b52b2940e9efd102bc85b938d3990d34f681ea9cb4661a28262",
+  "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+}

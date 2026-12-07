@@ -1,9 +1,12 @@
 # GPU price and evidence coverage
 
+Updated December 7, 2026 UTC.
+
 The initial audit found 489,641 price candidates and three qualified archived
 evidence records, but no verified historical seven-day forecasting joins.
-Collection and the reference pilot are implemented; no model improvement has
-been measured.
+Collection and reference monitoring are deployed. A separate owned-fixture Halo
+development comparison measured improved grounding; that is not a result on
+natural posts or future prices. The registered three-seed test is underway.
 
 | Retained input | Audit result |
 |---|---|
@@ -22,6 +25,20 @@ public availability. The remaining objects also need independent availability
 proof before use in a historical forecast. Archived page capture dates and
 announced effective dates remain separate; a future price column cannot become
 the observed price on its earlier page-capture date.
+
+The bounded December 7 follow-up found stronger upload evidence for two exact
+October 1/8 S3 objects: direct Amazon S3 HEAD and conditional GET agree, their
+standard Last-Modified times are on those days, and retained SHA256 values bind
+the bytes. The objects contain 1,416 matched native offer identities and 331
+recorded price changes. The independent calendar-origin count is one despite
+the many matched contracts. The collector changes from version 0.1.31
+to 0.1.32 across the pair. An upload timestamp does not establish when an ACL
+first allowed public access; historical public availability remains unverified.
+
+The strict qualified historical forecast/social join count therefore stays zero.
+GitHub Actions metadata bound collector code rather than price bytes; its
+artifacts were unavailable. The reviewed HF upload script retained no independent
+commit/LFS receipt. These failed routes are retained without promoting labels.
 
 The private audit contains immutable raw inputs, normalized candidates,
 contract/date coverage, gap rows and a hash manifest. Its 750 artifacts occupy
@@ -46,6 +63,14 @@ and capture provenance stay private. High engagement prioritizes review; future
 paired forecasts must establish any predictive value. Daily intake now keeps
 two broad and two engagement-filtered searches as separate strata.
 
+The separate December 7 daily batch retained 60 returned records and 54 distinct
+IDs over four calls: broad controls and engagement-filtered strata remain
+labeled. Its independently filtered high-engagement search returned 20 records;
+the official-provider high-engagement query returned none. Actual interval and
+counter checks found no violations in retained posts. Missing edit-history
+metadata still prevents a historical body-version claim. These counts are not
+added to the larger feed total without deduplication.
+
 ## Prospective operation
 
 The deployed Modal app `halo-gpu-social-study` captures prices and news metadata
@@ -60,6 +85,43 @@ Azure, with 55 daily origins from December 8 through January 31. Its first
 seven-day target could mature on December 16 UTC if the required captures and
 issuance succeed. Reference code and numerical settings are frozen; missing
 history uses a flagged fallback. This pilot permits no confirmatory claim.
+
+Direct provider intake remains separate from that locked index pilot. The
+December 7 native capture contains 357 candidates: 42 Azure meters, three AWS
+rows and 312 Lium offers. Of these, 277 pass initial native-quote filters; none
+qualifies for the original strict forecast panel. AWS's compact response omits
+unit and tenancy fields. Lium advertises USD/GPU-hour, so its minimum rentable
+allocation is not a price divisor. The reviewed Azure eight-A100-80GB SKU is
+ND96amsr_A100_v4; a similarly named legacy SKU is not substituted.
+
+The locked `halo-gpu-provider-history-v3` worker uses the existing project's
+17:10 UTC tick from December 8. It preserves exact responses and hashes, has
+create-only daily reservations, no retries/backfill and a separate $8 cap.
+Its source lock is
+`384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524`.
+The abandoned v2 worker collected nothing after the workspace's scheduled
+function quota rejected its deployment. Reusing an idle tick preserved all
+three original index actions and the existing recorded state.
+
+A separately locked advertised-ask monitor follows six fixed US secure Lium
+A100/H100-80GB offer IDs and one Azure meter control. Metadata selected the
+cohort before future prices were available. It issues persistence forecasts at
+19:30 UTC for December 8–January 31 origins and settles at 00:30 UTC after each
+target day ends. Its lock is
+`ac1c29ce787a8aacee3638c61d25e644c62dc276845e1db6b1475aad45d7a9b5`.
+There are currently zero issued forecasts and matured targets. The earliest
+seven-day settlement is December 16 UTC, after the competition deadline.
+
+This target is a provider-reported advertised field, not an executable all-in
+contract or transaction. Unknown tax, OS and tenancy terms stay explicit;
+unavailable, changed-identity or late quotes remain missing. Numerical fitting,
+raw-source LM training and public history redistribution are not enabled.
+The requested numerical method is explicitly unfit and falls back to
+persistence; it is not a second independent model. The monitor has a $2 cap;
+the shared fixed-resource clock has a separately reserved $6. The existing daily
+intake heartbeat is configured to archive independent Modal event timestamps
+and function-call IDs. Its read-only empty-log smoke check passed before the
+first origin. Client issue times alone are not historical-vintage proof.
 
 The draft main study proposes 26 weekly origins from February 7 through August
 1, with analysis no earlier than August 10. Before registration it requires
@@ -76,15 +138,21 @@ by backdating observation times.
 
 ## Verification and limits
 
-The required Halo image passed Ruff and all 196 tests. The feed also passed
+The pinned Halo image passed the latest 334 integrated project tests, plus
+15 scoped reproduction/transfer checks after the delivery-only GPU UUID fix.
+Ruff passed. The unmodified upstream convention suite recorded 763 passes,
+three failures and four skips: a CPU BF16 gradient-cosine threshold, Gloo stall
+timing and missing gVisor `/proc/self/clear_refs`. The project does not report
+that suite as green. The feed also passed
 browser checks for filtering all posts, author search, pagination and narrow
 layout. Raw source retrieval does not establish source truth or reuse rights.
-Protected existing outcome panels were not changed. No public release or new
-training result is claimed.
+Protected existing outcome panels were not changed. No public release, natural
+source reliability or forecasting improvement is claimed.
 
 The Firecrawl lifetime limit is 6,000 gross credits, including a conservative
-175-credit initial debit. The prospective ledger confirms 20 credits spent,
-zero open holds, and 5,805 credits remaining under its 5,825-credit cap. Daily
-spending is capped at 40. Refunds do not expand these limits. Modal and Firecrawl
-are the substantive platforms used in this phase; the track remains ft-hf on
-Qwen/Qwen3.5-4B.
+175-credit initial debit. The latest reviewed prospective ledger records 26
+gross credits and 5,799 remaining under its 5,825-credit cap; account balance is
+separate. Daily spending is capped at 40. Refunds do not expand these limits.
+Modal and Firecrawl are substantive partner platforms. The actual primary
+track is ft-gpt-oss on openai/gpt-oss-20b; prior Qwen engineering is retained
+separately.

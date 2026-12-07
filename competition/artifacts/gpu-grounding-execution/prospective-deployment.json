@@ -1,0 +1,86 @@
+{
+  "recorded_at_utc": "2026-12-07T11:46:51.273Z",
+  "source_commit": "1c83f09cdf23343e8d1013a8607f42b6fd5b64b2",
+  "provider_history": {
+    "app": "halo-gpu-provider-history-v3",
+    "root": "/mnt/halo/provider-history-v3",
+    "status": "locked",
+    "lock_sha256": "384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524",
+    "history_lock_sha256": "384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524",
+    "attempt_days": [],
+    "reserved_days": 0,
+    "day_bytes_reserved": 0,
+    "day_cost_upper_bounds_reserved_usd": "0",
+    "provider_reserved_usd": "8",
+    "contingency_remaining_after_reservation_usd": "17",
+    "invoice_cost_usd": null,
+    "no_retry_or_backfill": true,
+    "qualification_status": "quarantined_candidates_only"
+  },
+  "native_ask": {
+    "app": "halo-gpu-native-ask-monitor-v1",
+    "root": "/mnt/halo/native-ask-monitor-v1",
+    "status": "locked",
+    "groups": [
+      {
+        "group": "lium_primary",
+        "unit": "USD/GPU-hour",
+        "fixed_identity_count": 6,
+        "full_origin_identity_denominator": 330,
+        "emitted": 0,
+        "matured_targets_recorded": 0,
+        "paired_available_targets": 0,
+        "missing_truth": 0,
+        "mean_pinball": null,
+        "NQ_fitted_forecasts": 0,
+        "score_scope": "Conditional on paired observed origins and targets."
+      },
+      {
+        "group": "azure_list_control",
+        "unit": "USD/VM-meter-hour",
+        "fixed_identity_count": 1,
+        "full_origin_identity_denominator": 55,
+        "emitted": 0,
+        "matured_targets_recorded": 0,
+        "paired_available_targets": 0,
+        "missing_truth": 0,
+        "mean_pinball": null,
+        "NQ_fitted_forecasts": 0,
+        "score_scope": "Conditional on paired observed origins and targets."
+      }
+    ],
+    "monitor_lock_sha256": "ac1c29ce787a8aacee3638c61d25e644c62dc276845e1db6b1475aad45d7a9b5",
+    "action_reservations": 0,
+    "stored_bytes": 14145,
+    "cost_proof": {
+      "compute_upper_usd": "1.47336000",
+      "storage_upper_usd": "0.02666015625",
+      "total_upper_usd": "1.70002015625",
+      "reserved_usd": "2",
+      "invoice_usd": null
+    },
+    "retention": "Private budget covers incremental monitor artifacts through Feb10 2027 plus one bounded export allowance. No automatic deletion; later retained storage requires a separate budget decision.",
+    "no_automatic_deletion": true,
+    "social_or_trained_forecast_superiority_supported": false
+  },
+  "clock_probe": {
+    "status": "unused_schedule_slot",
+    "checked_at": "2026-12-07T11:32:52.776628+00:00"
+  },
+  "original_index_state_preserved": true,
+  "deployment_status_receipt_sha256": "50a2c5ee72b6b15f41ae9d5eaa646dd12c2a059dcf8c79ea81643cd8a4d0a464",
+  "preservation_check_sha256": "43e2f8597417c9fd46328aa82a2068e1d06b8b2018c79ff032910f66a68ec4e8",
+  "server_log_export_smoke": {
+    "recorded_at_utc": "2026-12-07T11:33:45.051Z",
+    "command": "modal app logs halo-gpu-native-ask-monitor-v1 --since 2d --until 2026-12-07T11:40:00Z --tail 10000 --timestamps --show-function-call-id --search native_ask_",
+    "exit_code": 0,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "Read-only export smoke check. Empty successful output expected before first origin; the requested upper limit does not certify future events.",
+    "forecasts_issued": 0,
+    "new_provider_HTTP_requests": 0
+  },
+  "scope": "Operational deployment/status only; no forecast outcome or social-signal value established"
+}

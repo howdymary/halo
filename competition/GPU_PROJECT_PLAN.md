@@ -2,9 +2,10 @@
 
 Updated December 7, 2026 Pacific. Research plan for
 `halo-social-forecast-v1`. The [machine-readable plan](gpu_research_plan.json)
-records sizes, budgets and decision gates. Dataset construction and runtime
-checks have started; the main grounding comparison remains unrun. The collection and reference-forecast
-protocol remains the operational record.
+records sizes, budgets and decision gates. The full development comparison
+completed, and the frozen three-seed final comparison is running. Separate
+provider history and advertised-ask monitoring are locked and deployed. The
+collection and reference-forecast protocol remains the operational record.
 
 The project asks whether post-training helps a model interpret GPU market
 evidence, and whether social information subsequently improves seven-day price
@@ -69,8 +70,9 @@ capture time. Natural-source training and final evaluation labels and reuse
 decisions remain incomplete. No historical engagement benefit is established.
 
 Implemented assets include immutable intake and audit records, a deployed
-collection/reference-forecast pipeline, bounded X ingestion, and 279 passing
-project tests in the pinned Halo image after the native-mask correction. The earlier five-step Qwen H100
+collection/reference-forecast pipeline, bounded X ingestion, and 334 passing
+integrated project tests in the pinned Halo image. Another 15 scoped checks
+passed after the delivery-only GPU UUID correction. The earlier five-step Qwen H100
 smoke comparison did not improve its one development forecast comparison.
 Both candidate runtime gates completed two SFT steps and fresh-process reloads.
 The registered one-pass GPT-OSS development comparison improved balanced
@@ -79,6 +81,14 @@ presentations. Its general diagnostic moved from 20/24 to 21/24. Recipe A
 cleared the predeclared gates; candidate B was not run. The final three-seed
 comparison is frozen and underway. These results do not establish forecasting
 skill or performance on natural X/news.
+
+The first final pair, canonical seed17, completed with balanced grounded
+success 0.7791666666666667 to 0.9541666666666666. This is an interim result;
+the headline awaits all three registered seeds. Supplied-citation exactness
+declined from 1.0 to 0.99375. Generated tokens increased from 23,092 to 49,952,
+and the 480-request evaluation wall time increased from 575.025 to 1,721.508
+seconds. Accuracy, citation regressions and serving cost belong in the same
+report. The small generic diagnostic was 20/24 to 21/24.
 
 Authenticated Tinker sampling completed the 96-completion development screen
 without optimizer updates. Native Halo load/train/save/reload gates passed for
@@ -395,6 +405,32 @@ The baseline-only operational pilot has eight AWS/Azure on-demand contracts,
 UTC analysis gate. It verifies collection and scoring. Stable rate cards are an
 operational control and may provide little room to beat persistence.
 
+The original pilot remains unchanged. A separate native provider-history worker
+is deployed on the shared clock's previously idle 17:10 UTC tick, starting
+December 8. Its immutable source lock is
+`384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524`.
+It has an $8 reserve, bounded daily capture and no retries or backfill. The
+original index snapshot is stale and has no currently qualified price records.
+
+The separate advertised-ask monitor follows six fixed US secure Lium
+A100/H100-80GB offers and one Azure meter control. Its lock is
+`ac1c29ce787a8aacee3638c61d25e644c62dc276845e1db6b1475aad45d7a9b5`.
+It issues persistence forecasts at 19:30 UTC for December 8–January 31 origins,
+using that day's 17:00–19:00 quotes, and settles after the target day ends at
+00:30 UTC. The first possible seven-day settlement is December 16 UTC. No
+forecast or target has yet been recorded. The only executed algorithm is
+persistence; the numerical arm is explicitly unfit and falls back to it.
+
+This monitor targets literal provider-reported asks. Tax, OS and tenancy terms
+remain unknown; its observations do not qualify the old exact-contract panel.
+Missing or changed-identity offers remain gaps. Raw-source LM training and
+public history redistribution are not enabled. Durable issuance receipts and
+hash events support later vintage audits; the daily intake heartbeat is
+configured to archive independently timestamped Modal logs and call IDs.
+The monitor has a $2 reserve, with another $6 for the fixed-resource shared
+clock. Deployment and an actual 256MiB unused-slot clock probe passed while
+preserving the original index state.
+
 The main model comparison remains:
 
 | | Price history | Same price history plus X/news |
@@ -455,6 +491,20 @@ launch every stage. Use measured training and generation throughput to reserve
 the complete run, evaluation, CPU/RAM/storage and contingency cost first.
 Each GPU job uses one H200. Two independently capped development jobs may overlap
 after their costs are reserved; the final seed pairs run sequentially.
+
+The current primary/development/auxiliary reservations total $83.95 within the
+$100 primary-work ceiling. They include all three primary pairs, fixed final
+controls, owned-format transfer, clean reproduction and the retained
+pre-response UUID failure and a $3 fresh portable-training-command check. A separate $3 from the conditional replication
+allocation bounds one Mini adapter-only engineering reload at 2,048 tokens on
+the same two old training-case prompts. It changes no primary selection and
+cannot establish held-out Mini quality. No further Mini run follows from that
+gate alone. Reservations and modeled costs remain separate from invoices.
+
+The unmodified upstream convention suite recorded 763 passes, three failures
+and four skips. The unresolved checks concern a CPU BF16 routing-gradient
+cosine threshold, Gloo stall timing and gVisor's missing
+`/proc/self/clear_refs`. They remain disclosed validation limits.
 
 | Allocation | Proposed cap | Purpose |
 |---|---:|---|

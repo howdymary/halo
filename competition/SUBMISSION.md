@@ -1,4 +1,4 @@
-# Grounded GPU market evidence with prospective forecasting
+# GPU rental fact grounding and abstention with GPT-OSS
 
 ## Track
 
@@ -31,7 +31,9 @@ study crosses base/trained models with price-only/social inputs using matched
 supervision and frozen evidence. Historical vintage, exact contract identity,
 quote units, data rights and model-weight timing limit retrospective claims.
 Direct provider captures are separate from the locked operational pilot.
-Seven-day prospective outcomes mature after the competition deadline.
+Separate provider history and fixed-offer advertised-ask persistence monitoring
+are locked and deployed. Seven-day prospective outcomes mature after the
+competition deadline; no forecasting or social-input gain is established.
 
 ## Reproduction and reused work
 

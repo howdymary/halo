@@ -16,7 +16,7 @@
     "forecast_primary": "Prospective seven-day predictive improvement from social inputs and forecast post-training in matched arms.",
     "causal_market_impact_claim": false,
     "model_quality_gain_measured": true,
-    "model_quality_gain_scope": "One full development comparison only; final and natural-source/forecast claims remain pending",
+    "model_quality_gain_scope": "Measured development and explicitly interim canonical17 test pair. Registered three-seed final estimate, natural-source reliability and forecasting remain pending.",
     "final_quality_gain_measured": false
   },
   "models": [
@@ -99,9 +99,9 @@
     "optimizer_steps": 0,
     "tool_calls": 0,
     "automatic_paid_retries": false,
-    "status": "cases_require_review_and_run_registration",
+    "status": "hosted_96_completion_screen_completed_no_optimizer_updates",
     "api_metadata_access_verified": true,
-    "actual_model_generation_tested_for_this_study": false,
+    "actual_model_generation_tested_for_this_study": true,
     "scope": "Development only; provider groups share one index snapshot and are not independent natural-source replications."
   },
   "interventions": {
@@ -129,7 +129,7 @@
     "unit_rule": "The retained index price is already USD/GPU-hour. min_gpus is minimum contract allocation. Divide by GPU count only for an explicit per-instance quote."
   },
   "controlled_benchmark": {
-    "status": "v2_fixtures_built_under_review_not_locked",
+    "status": "v2_frozen_final_three_seed_comparison_in_progress",
     "source_type": "Owned fictional scenario/fact graphs, clearly marked as fixtures.",
     "scenario_families": 120,
     "questions_per_family": 4,
@@ -167,7 +167,9 @@
     ],
     "shared_index_body_final_natural_holdout": false,
     "test_family_and_template_overlap_rule": "Group shared facts, bodies, events and near-duplicate generated cases before lock. Universal schemas/framing may be shared; disclose repeated question templates and the actual generalization axis.",
-    "test_lock": "After development precision/cost review, before training and any final-test score inspection."
+    "test_lock": "After development precision/cost review, before training and any final-test score inspection.",
+    "actual_training_rows": 720,
+    "augmentation_performed": false
   },
   "natural_source_validation": {
     "status": "provenance_rights_and_labels_pending",
@@ -213,7 +215,7 @@
       "statistical_unit": "scenario/source family; average cue variants and cases before paired family inference",
       "training_seed_variation_reported_separately": true,
       "proposed_practical_delta": 0.05,
-      "delta_status": "Confirm on development precision review before training/test use; no guaranteed power.",
+      "delta_status": "Frozen at0.05 before final-test responses; family-bootstrap interval conditional on the fixed17/29/43 checkpoints; no guaranteed power.",
       "confidence_level": 0.95,
       "diagnostics": [
         "false abstention",
@@ -239,7 +241,13 @@
       "primary_scoring_policy": "Valid schema, decision, requested value and required evidence support; exact reason subtype and missing-field labels are strict-record diagnostics.",
       "absence_citation_policy": "Empty citations permitted for pure absence; every supplied quote must be literal; temporal unavailability and conflict require their specific proof.",
       "evaluation_schema": "gpu-grounding-evaluation-v3",
-      "metric_refinement": "Metadata rules refined on development only, before SFT and final-test use; retain v2 scores separately."
+      "metric_refinement": "Metadata rules refined on development only, before SFT and final-test use; retain v2 scores separately.",
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 20261207,
+        "unit": "40 scenario families",
+        "training_seeds_resampled": false
+      }
     },
     "E1b": {
       "required": false,
@@ -302,9 +310,9 @@
       "reset_sinks": false,
       "train_sinks": false,
       "packing": false,
-      "attention": "validate eager or flex_attention on Hopper",
+      "attention": "eager_validated_in_native_gate_development_and_completed_seed17",
       "sft_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
-      "native_harmony_final_channel_and_loss_mask_verified": false,
+      "native_harmony_final_channel_and_loss_mask_verified": true,
       "native_harmony_final_channel_and_loss_mask_verification_required": true
     },
     "mini_online_adapter_sync_ready": false,
@@ -325,7 +333,10 @@
     "max_gpus_per_job": 1,
     "max_concurrent_development_gpu_jobs": 2,
     "final_seed_jobs_sequential": true,
-    "development_overlap_reason": "Measured native throughput and independently capped jobs permit one additional development comparator without enlarging the200USDModal envelope."
+    "development_overlap_reason": "One separately reserved auxiliary GPU may overlap the sequential primary jobs; scientific protocols and source hashes remain fixed.",
+    "max_concurrent_auxiliary_gpu_jobs": 1,
+    "max_concurrent_total_gpu_jobs": 2,
+    "primary_seed_pairs_remain_sequential": true
   },
   "operating_gates": {
     "proposed_min_valid_development_fraction": 0.95,
@@ -391,7 +402,7 @@
   },
   "budget_proposal": {
     "currency": "USD",
-    "status": "ceilings_not_cost_predictions_or_jobs_launched",
+    "status": "Authorized ceilings with actual launches and separately recorded reservations; modeled bounds are not invoices",
     "modal": {
       "runtime_gates": 15,
       "primary_sft_and_evaluation": 100,
@@ -453,7 +464,9 @@
     "old_protected_panels_unchanged": true,
     "deployment_or_schedules_changed_by_plan": false,
     "final_review": false,
-    "public_publication_performed": false
+    "public_publication_performed": false,
+    "deployment_or_schedules_changed_by_execution": true,
+    "existing_index_clock_actions_and_config_preserved": true
   },
   "provenance": {
     "repo_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
@@ -464,5 +477,186 @@
       "https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/agent-docs/models/gpt-oss.md"
     ],
     "credit_api_evidence_is_private_account_metadata_not_a_public_dataset": true
+  },
+  "observed_at_utc": "2026-12-07T11:46:51.272Z",
+  "execution_development_controls": {
+    "rules": 1,
+    "always_abstain": 0.5,
+    "first_record": 0.1,
+    "two_shot": 0.5916666666666667,
+    "scope": "Controlled development grammar only. SFT tests learned behavior despite the rules ceiling; deployment need does not establish an LLM advantage."
+  },
+  "prospective_provider_history": {
+    "status": "locked_deployed",
+    "lock_sha256": "384ad7597cc385140861f85f521bf0fe9a7864528789f1a3da6e31fb6446c524",
+    "first_day": "2026-12-08",
+    "last_capture_day": "2027-08-12",
+    "retirement_day": "2027-08-13",
+    "retirement_route_kept_until": "2027-08-14",
+    "dispatch_utc": "17:10",
+    "max_http_per_day": 4,
+    "retries": false,
+    "backfill": false,
+    "storage_cap_gib": 10,
+    "qualification": "quarantined_candidates_only",
+    "captured_days": 0,
+    "reserved_usd": 8,
+    "invoice_usd": null
+  },
+  "native_ask_monitor": {
+    "status": "locked_deployed",
+    "lock_sha256": "ac1c29ce787a8aacee3638c61d25e644c62dc276845e1db6b1475aad45d7a9b5",
+    "lium_fixed_nodes": 6,
+    "azure_separate_meter_controls": 1,
+    "origin_start": "2026-12-08",
+    "origin_end": "2027-01-31",
+    "origins": 55,
+    "horizon_days": 7,
+    "quote_window_utc": [
+      "17:00",
+      "19:00"
+    ],
+    "issuance_slot_utc": [
+      "19:30",
+      "19:35"
+    ],
+    "issuance_deadline_utc": "20:00",
+    "first_target_date": "2026-12-15",
+    "first_settlement_utc": "2026-12-16T00:30:00Z",
+    "analysis_after_utc": "2027-02-09T00:00:00Z",
+    "stop_utc": "2027-02-10T00:00:00Z",
+    "method": "P persistence",
+    "NQ_trained": false,
+    "NQ_actual_algorithm": "P",
+    "social_features": [],
+    "lium_unit": "USD/GPU-hour",
+    "azure_unit": "USD/VM-meter-hour",
+    "unresolved_terms": [
+      "tax_basis",
+      "exact_OS_image_license_scope",
+      "host_tenancy"
+    ],
+    "transactions_or_all_in_prices": false,
+    "issued_forecasts": 0,
+    "matured_targets": 0,
+    "missing_truth_policy": "Missing, no replacement/zero/forward fill/late vintage.",
+    "commit_receipt_required": true,
+    "server_log_hash_anchoring": true,
+    "server_log_archiving_heartbeat": "Updated byroot through2027-02-10; no future anchor events exist yet.",
+    "reserved_usd": 2,
+    "modeled_upper_usd": 1.70002015625,
+    "invoice_usd": null
+  },
+  "shared_clock": {
+    "original_index_routes_preserved": true,
+    "provider_tick_added": "17:10",
+    "native_settle_tick_added": "00:30",
+    "native_issue_tick_added": "19:30",
+    "fixed_cpu": 0.125,
+    "fixed_ram_mib": 256,
+    "unused_slot_runtime_probe": "passed"
+  },
+  "validation": {
+    "project_all_suite": {
+      "tests_passed": 334,
+      "source_scope": "Before UUID worker delta"
+    },
+    "uuid_scoped": {
+      "tests_passed": 15,
+      "includes_new_UUID_fixture": true
+    },
+    "native_scoped": {
+      "tests_passed": 27
+    },
+    "core_gpu_grounding_unchanged_since": "858f830a",
+    "upstream_conventions": {
+      "passed": 763,
+      "failed": 3,
+      "skipped": 4,
+      "subtests_passed": 4176,
+      "source_unmodified": true,
+      "all_green": false,
+      "failures": [
+        "CPU BF16 GPT-OSS routing gradient cosine below0.9999",
+        "Gloo stall timing discrepancy",
+        "gVisor missing/proc/self/clear_refs"
+      ]
+    }
+  },
+  "budget_execution": {
+    "primary_and_auxiliary_reserved_usd": 83.95,
+    "conditional_mini_engineering_reload_reserved_usd": 3,
+    "conditional_replication_ceiling_usd": 60,
+    "provider_history_reserved_usd": 8,
+    "native_ask_reserved_usd": 2,
+    "shared_dispatcher_reserved_usd": 6,
+    "invoice_usd": null,
+    "source_receipt": "auxiliary-execution-reservation.json and independent provider/native/clock cost proofs",
+    "account_balances_not_freshly_reverified": true,
+    "portable_training_command_validation_reserved_usd": 3
+  },
+  "historical_audit": {
+    "strict_public_vintage_forecast_social_joins": 0,
+    "s3_upload_clock_seven_day_origin_candidates": 1,
+    "matched_native_offer_identities": 1416,
+    "recorded_price_changes": 331,
+    "collector_version_confound": true,
+    "historical_public_access_verified": false
+  },
+  "interim_final_seed17": {
+    "final_claim": false,
+    "base_success": 0.7791666666666667,
+    "sft_success": 0.9541666666666666,
+    "paired_delta": 0.175,
+    "base_all_citations_exact_rate": 1,
+    "sft_all_citations_exact_rate": 0.99375,
+    "base_required_proof_coverage_rate": 0.7791666666666667,
+    "sft_required_proof_coverage_rate": 0.9541666666666667,
+    "base_unsupported_assertion_rate": 0.10416666666666667,
+    "sft_unsupported_assertion_rate": 0.01875,
+    "base_false_abstention_rate": 0.06666666666666667,
+    "sft_false_abstention_rate": 0,
+    "base_invalid_schema_rate": 0.004166666666666667,
+    "sft_invalid_schema_rate": 0,
+    "base_generic_correct": 20,
+    "sft_generic_correct": 21,
+    "generic_tasks": 24,
+    "base_generated_tokens": 23092,
+    "sft_generated_tokens": 49952,
+    "base_median_generation_seconds": 0.9641716595000105,
+    "sft_median_generation_seconds": 4.880530007499942,
+    "base_eval_wall_seconds_including_load": 575.024983685,
+    "sft_eval_wall_seconds_including_load": 1721.507687169,
+    "paired_job_wall_seconds": 2620.2201018789997,
+    "training_seconds": 179.93001514000002,
+    "negative_tradeoffs": [
+      "All-supplied-citations-exact rate decreased0.625percentage points.",
+      "Generatedtokens increased about2.16times.",
+      "Evaluation walltime increased about2.99times."
+    ],
+    "inference_caps_equal_actual_usage_equal": false,
+    "headline_eligible_alone": false
+  },
+  "pending_auxiliary_mini": {
+    "purpose": "Resolve engineering ambiguity from the512-token cap on two existing training-case prompts; not held-out quality or model ranking",
+    "max_generated_tokens": 2048,
+    "per_request_seconds": 450,
+    "optimizer_updates": 0,
+    "adapter": "Existing compact two-step adapter",
+    "max_new_gpu_jobs": 1,
+    "reserved_usd": 3,
+    "status": "queued_after_clean_reproduction_subject_to_source_review",
+    "changes_primary_selection": false
+  },
+  "execution_seed_status": {
+    "17": "completed",
+    "29": "completed",
+    "43": "running"
+  },
+  "portable_training_command": {
+    "path": "competition/run_gpu_evidence_training.sh",
+    "preparation": "720-row mask audit and frozen-A configuration equivalence passed; path/seed failures rejected",
+    "gpu_validation": "queued",
+    "scope": "Training reproduction only; no new experimentalrepeat or final quality score"
   }
 }

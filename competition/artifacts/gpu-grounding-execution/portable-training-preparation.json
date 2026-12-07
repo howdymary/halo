@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "output": "/mnt/halo/portable-training-validation/1796644444602315027",
+  "optimizer_updates": 0,
+  "script_sha256": "2db00560af13b00cf808a2fc95af62783ef7e22887034210efb64ee6f4b04083",
+  "rejected_inputs": [
+    "inside-checkout",
+    "existing-output",
+    "unregistered-seed"
+  ],
+  "training_rows": 720,
+  "recipe_equivalent_to_frozen_A": true,
+  "preparation": {
+    "schema_version": "gpu-evidence-portable-training-v1",
+    "dataset_seed": 17,
+    "optimizer_seed": 17,
+    "rows": 720,
+    "train_sha256": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "recipe_source_sha256": "8d0a5e4b82b54f07dc9090808f07c036977c86457c585b9c9ec799c2b4e128a6",
+    "resolved_config_sha256": "5613275217a4cbb9381f6145bd441cf68bca0ca78af3f5dea2f4308e5d53081d",
+    "template_sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+    "audit_rows": 720,
+    "full_rows_fit_without_truncation": true,
+    "all_prompt_tokens_excluded_from_supervision": true,
+    "training_entrypoint": "scripts/training/sft.py",
+    "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "report_to": "none",
+    "training_completed": false
+  },
+  "subsequent_delivery_review": {
+    "prepare_path_unchanged": true,
+    "latest_script_sha256": "7c14271b884b52178e1491b306ba1ce81f9b78e465ee1a41093e4a39cffb3248",
+    "additional_gpu_branch": "Require90GiBfreeVRAM in addition to saved H200/ECC/disk/RAM preflight; actual full GPU validation pending"
+  }
+}
