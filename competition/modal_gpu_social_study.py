@@ -22,6 +22,9 @@ image = (
 volume = modal.Volume.from_name("halo-competition-howdymary", version=2)
 ROOT = "/mnt/halo/social-forecast"
 CONFIG = "/workspace/competition/gpu_social_study_config.json"
+PROVIDER_WORKER = "halo-gpu-provider-history-v3"
+PROVIDER_DISPATCH_START = datetime(2026, 12, 8, tzinfo=UTC)
+PROVIDER_DISPATCH_END = datetime(2027, 8, 14, tzinfo=UTC)
 
 
 def _run_job(action: str, arguments: list[str] | None = None, payload: dict | None = None) -> dict:
@@ -73,16 +76,28 @@ def _run_job(action: str, arguments: list[str] | None = None, payload: dict | No
         volume.commit()
 
 
+def resolve_scheduled_action(now: datetime) -> tuple[str, str] | None:
+    slot = 10 if now.minute < 20 else 30
+    if (now.hour, slot) == (17, 10) and PROVIDER_DISPATCH_START <= now < PROVIDER_DISPATCH_END:
+        return "provider_history", "capture"
+    action = {(0, 10): "settle", (17, 30): "collect", (19, 10): "issue"}.get((now.hour, slot))
+    return ("index", action) if action else None
+
+
 @app.function(
     image=image, cpu=0.125, memory=256, timeout=1200, max_containers=1,
     schedule=modal.Cron("10,30 0,17,19 * * *"),
 )
 def scheduled_tick() -> dict:
-    # One workspace schedule serves three distinct UTC slots; the other three ticks do no work.
+    # The provider worker uses a formerly idle tick and its own locked source root.
     now = datetime.now(UTC)
-    slot = 10 if now.minute < 20 else 30
-    action = {(0, 10): "settle", (17, 30): "collect", (19, 10): "issue"}.get((now.hour, slot))
-    return command.remote(action) if action else {"status": "unused_schedule_slot", "checked_at": now.isoformat()}
+    route = resolve_scheduled_action(now)
+    if route is None:
+        return {"status": "unused_schedule_slot", "checked_at": now.isoformat()}
+    owner, action = route
+    if owner == "provider_history":
+        return modal.Function.from_name(PROVIDER_WORKER, "run").remote(action, "all")
+    return command.remote(action)
 
 
 @app.function(image=image, cpu=1, memory=4096, timeout=420, max_containers=1, volumes={"/mnt/halo": volume})

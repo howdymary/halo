@@ -1,4 +1,4 @@
-"""Separate bounded provider history; deployment is a deliberate operator step."""
+"""Bounded provider worker called by the project dispatcher; no separate schedule."""
 
 import hashlib
 import json
@@ -11,11 +11,11 @@ from pathlib import Path
 
 import modal
 
-APP_NAME = "halo-gpu-provider-history-v2"
+APP_NAME = "halo-gpu-provider-history-v3"
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 ROOT = "/mnt/halo/provider-quotes"  # existing manual captures stay separate
-HISTORY_ROOT = "/mnt/halo/provider-history-v2"
-DAY_CLAIMS = "halo-gpu-provider-history-v2-day-claims"
+HISTORY_ROOT = "/mnt/halo/provider-history-v3"
+DAY_CLAIMS = "halo-gpu-provider-history-v3-day-claims"
 STOP = datetime(2027, 8, 13, tzinfo=UTC)
 app = modal.App(APP_NAME)
 repo = Path(__file__).resolve().parents[1]
@@ -135,7 +135,6 @@ def _retire() -> dict:
     max_containers=1,
     nonpreemptible=False,
     scaledown_window=60,
-    schedule=modal.Cron("35 17 * * *", timezone="UTC"),
     volumes={"/mnt/halo": volume},
 )
 def run(action: str = "capture", providers: str = "both") -> dict:

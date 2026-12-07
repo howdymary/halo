@@ -16,13 +16,15 @@ GIB = 1024**3
 START = datetime(2026, 12, 8, tzinfo=UTC)
 STOP = datetime(2027, 8, 13, tzinfo=UTC)
 POLICY = {
-    "schema_version": "gpu-provider-history-v2",
-    "app": "halo-gpu-provider-history-v2",
-    "capture_cron_utc": "35 17 * * *",
+    "schema_version": "gpu-provider-history-v3",
+    "app": "halo-gpu-provider-history-v3",
+    "capture_dispatch_cron_utc": "10 17 * * *",
+    "dispatcher": "halo-gpu-social-study.scheduled_tick",
+    "worker_has_own_schedule": False,
     "start_utc": START.isoformat(),
     "stop_utc": STOP.isoformat(),
-    "retirement": "The first daily 17:35 UTC tick at or after stop_utc stops this independent app without making provider HTTP requests.",
-    "slot_start_utc": "17:35:00",
+    "retirement": "The first daily 17:10 UTC tick at or after stop_utc stops this independent app without making provider HTTP requests.",
+    "slot_start_utc": "17:10:00",
     "slot_seconds": 180,
     "max_days": 250,
     "max_provider_http_requests": 4,
@@ -195,7 +197,7 @@ def due_day(root: Path, *, now: datetime | None = None) -> dict:
     now = _utc(now)
     if not START <= now < STOP:
         return {"status": "outside_capture_window"}
-    if not time(17, 35) <= now.time() < time(17, 38):
+    if not time(17, 10) <= now.time() < time(17, 13):
         return {"status": "outside_daily_slot_no_backfill"}
     load_lock(root)
     day = now.date().isoformat()
@@ -277,7 +279,7 @@ def collect_day(
 ) -> dict:
     now = _utc(now)
     load_lock(root)
-    if not START <= now < STOP or now.date().isoformat() != day or not time(17, 35) <= now.time() < time(17, 38):
+    if not START <= now < STOP or now.date().isoformat() != day or not time(17, 10) <= now.time() < time(17, 13):
         raise ValueError("Collection cannot retry or backfill outside the current reserved slot")
     directory = root / "days" / day
     reservation = directory / "reservation.json"

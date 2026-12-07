@@ -13,7 +13,7 @@ from competition import gpu_provider_quotes as quotes
 from competition.test_gpu_provider_quotes import aws_payload, azure_item, lium_payload, response
 
 INITIALIZE = datetime(2026, 12, 7, 12, tzinfo=UTC)
-CAPTURE = datetime(2026, 12, 8, 17, 35, 15, tzinfo=UTC)
+CAPTURE = datetime(2026, 12, 8, 17, 10, 15, tzinfo=UTC)
 
 
 class ProviderHistoryTests(unittest.TestCase):
