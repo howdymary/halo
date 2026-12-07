@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-12-07T08:50:34.471Z",
+  "source": "https://modal.com/pricing",
+  "scope": "Published preemptible Function list rates; no region selection or non-preemptible multiplier.",
+  "usd_per_second": {
+    "h200_sxm": 0.001386,
+    "cpu_per_physical_core": 0.0000131,
+    "memory_per_gib": 0.00000222
+  },
+  "resource_bound": {
+    "h200": 1,
+    "physical_cpu_request": 4,
+    "physical_cpu_limit": 20,
+    "memory_request_and_limit_gib": 128
+  },
+  "maximum_compute_usd_hour": 6.955776,
+  "reserved_compute_usd_hour": 7,
+  "includes_invoice_reconciliation": false,
+  "account_invoice_charge_usd": null,
+  "source_basis": "Live Firecrawl fetch with maxAge=0, HTTP200, 2026-12-07.",
+  "volume_pricing": {
+    "usd_per_gib_month": 0.09,
+    "included_gib_month": 1024
+  },
+  "network_egress_usd_gib": 0.04
+}

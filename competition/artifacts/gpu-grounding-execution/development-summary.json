@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-07T10:24:40.867Z",
+  "status": "development_completed_primary_frozen_final_runs_started",
+  "scope": "Owned controlled fixtures only. Development selection evidence, not final-test, natural-source or forecast skill.",
+  "source_commit": "858f830a",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "model": "openai/gpt-oss-20b",
+  "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "dataset_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+  "frozen_registration_sha256": "bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838",
+  "development": {
+    "independent_families": 20,
+    "base_questions": 80,
+    "cue_presentations": 240,
+    "training_presentations": 720,
+    "optimizer_seed": 17,
+    "optimizer_steps": 90,
+    "sft_seconds": 214.53396482800002,
+    "paired_wall_seconds": 1499.719777883,
+    "recipe": "gpu_grounding_gptoss_candidate_a.yaml",
+    "learning_rate": 0.0001,
+    "epochs": 1,
+    "lora_rank": 16,
+    "max_prompt_tokens": 4096,
+    "max_generated_tokens": 2048,
+    "do_sample": false,
+    "balanced_grounded_success": {
+      "base": 0.6916666666666667,
+      "sft": 0.9958333333333333,
+      "difference": 0.3041666666666667
+    },
+    "supported_answer_success": {
+      "base": 0.6333333333333333,
+      "sft": 0.9916666666666667
+    },
+    "correct_missing_evidence_response": {
+      "base": 0.75,
+      "sft": 1
+    },
+    "unsupported_assertion_rate": {
+      "base": 0.12916666666666668,
+      "sft": 0.004166666666666667
+    },
+    "invalid_output_rate": {
+      "base": 0.020833333333333332,
+      "sft": 0
+    },
+    "strict_record_success_rate": {
+      "base": 0.32916666666666666,
+      "sft": 0.9958333333333333
+    },
+    "generic_diagnostic": {
+      "questions": 24,
+      "base_correct": 20,
+      "sft_correct": 21,
+      "not_a_broad_capability_claim": true
+    },
+    "failure_counts": {
+      "base": {
+        "answer_value": 43,
+        "decision": 15,
+        "reason_decision_consistency": 1,
+        "reason_schema": 4,
+        "required_proof_coverage": 74
+      },
+      "sft": {
+        "answer_value": 1,
+        "required_proof_coverage": 1
+      }
+    },
+    "additional_base_controls": {
+      "rules": 1,
+      "always_abstain": 0.5,
+      "answer_first_record": 0.1,
+      "two_training_demonstrations": 0.5916666666666667,
+      "scope": "Development controls, separate from primary matched zero-shot arms"
+    }
+  },
+  "retained_failures": [
+    {
+      "stage": "initial_mini_path_guard",
+      "optimizer_updates": 0,
+      "reason": "Physical Modal mount alias guard mismatch; corrected."
+    },
+    {
+      "stage": "first_full_gptoss_mask_audit",
+      "optimizer_updates": 0,
+      "reason": "Exact native assistant header mislabeled as source supervision; corrected audit validated all720 rows and both cached native tokenizers."
+    }
+  ],
+  "mini": {
+    "native_artifact_gate_passed": true,
+    "compact_check": {
+      "optimizer_steps": 2,
+      "fresh_reload_requests": 2,
+      "final_json_responses": 0,
+      "max_generated_tokens": 512,
+      "function_wall_seconds": 569.359292929
+    },
+    "full2048_budget_quality_measured": false,
+    "larger_replication": "Conditional; no model ranking from the small runtime check."
+  },
+  "cost": {
+    "published_rate_upper_usd_hour": 7,
+    "completed_preview_compute_upper_usd": 7.1911190265775,
+    "all_development_compute_upper_usd": 10.35,
+    "three_seed_reserved_usd": 28.1,
+    "combined_primary_reserved_usd": 38.45,
+    "invoice_cost_usd": null
+  },
+  "validation": {
+    "project_tests_passed": 279,
+    "manifest_schema": "passed",
+    "native_mask_audit_rows": 720,
+    "semantic_cross_review": {
+      "type": "Model-assisted independent agent cross-review, not human review",
+      "families": 8,
+      "questions": 32,
+      "declared_strata": 56,
+      "unresolved_label_ambiguities": 0
+    },
+    "upstream_conventions": {
+      "historical_full_run": {
+        "passed": 760,
+        "failed": 6,
+        "skipped": 4,
+        "subtests": 4176
+      },
+      "targeted_thread_tests_after_unsetting_inherited_MKL_NUM_THREADS": "4 passed",
+      "unfiltered_rerun": "in progress",
+      "known_missing_kernel_file": "/proc/self/clear_refs"
+    }
+  },
+  "primary_final": {
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "presentations_per_arm": 480,
+    "case_families": 40,
+    "passes": 6,
+    "status": "seed17_started_29_and43_pending",
+    "recipe_or_prompt_tuning_after_freeze": false
+  },
+  "forecast_quality_measured": false,
+  "public_release_performed": false,
+  "execution_log": {
+    "file": "development.log.gz",
+    "raw_bytes": 521476,
+    "raw_sha256": "b1f5a4158a93cab1ee93f4b7742143cc169346bcaafcf1879ba76c02a3cd1546",
+    "gzip_sha256": "e313c088a4854646697a3d9e8e64c8c71121bd60225ac15eeb272de273b87efc",
+    "raw_log_bytes_preserved": true
+  }
+}

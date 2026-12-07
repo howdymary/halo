@@ -34,7 +34,7 @@ partner_tracks: ["modal", "firecrawl"]
 title: "Evidence-grounded GPU rental forecasting and social posts"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Train GPT-OSS with Halo to extract supported GPU rental facts, reject unsupported claims and resist engagement cues. The primary controlled study uses held-out fact families and matched base/SFT comparisons; an independent prospective price/social study tests later seven-day forecasting. Native runtime gates passed; full SFT quality and final repeated comparisons remain pending."
+description: "Train GPT-OSS with Halo to extract supported GPU rental facts, reject unsupported claims and resist engagement cues. The primary controlled study uses held-out fact families and matched base/SFT comparisons; an independent prospective price/social study tests later seven-day forecasting. Native runtime gates and a one-pass development comparison completed; final repeated comparisons and forecast improvements remain pending."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,7 +55,7 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: ""       # ONE command that reproduces your result
-  config: "competition/gpu_grounding_gptoss_candidate_a.yaml" # development candidate; final selection and public rerun pending
+  config: "competition/gpu_grounding_gptoss_candidate_a.yaml" # selected development recipe; final public rerun pending
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # native GPT-OSS train/save/reload gate hardware
   minutes: null     # how long the command takes on that hardware
@@ -105,7 +105,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/gpu_grounding_gptoss_candidate_a.yaml"
-  command: "" # populated from the completed selected Halo training attempt
+  command: "python scripts/training/sft.py /mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17/resolved.yaml"
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/gpu_grounding_data.py"
   generated_with: ["OpenAI Codex: GPT-6 (generator and owned prose authoring; no API teacher completions)"]    # models that generated the data, each as "<service>: <model>"
@@ -167,7 +167,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Work in progress on the GPT-OSS primary entry. Earlier Qwen H100 smoke did not improve seven-day pinball and remains retained as prior engineering evidence. Two-step GPT-OSS and Mini Halo gates passed. The first full GPT-OSS development attempt stopped before optimization on an audit false positive; corrected real-tokenizer tests passed. No full SFT or forecast quality gain is reported. Final repeated comparisons and public artifacts pending."
+notes: "Work in progress on the GPT-OSS primary entry. Earlier Qwen H100 smoke did not improve seven-day pinball and remains retained as prior engineering evidence. Two-step GPT-OSS and Mini Halo gates passed. The first full GPT-OSS development attempt stopped before optimization on an audit false positive; corrected real-tokenizer tests passed. A full one-pass SFT development improvement is recorded separately. Final repeated comparisons, forecast gains and public artifacts remain pending."
 limitations: "Controlled owned fixtures do not establish natural-source reliability, learned necessity beyond rules, real social-signal value or forecasting improvement. The deterministic message-only parser solved the controlled development set. Current direct provider captures are separately quarantined pending qualification; historical vintage and reuse-rights gaps remain. Prospective seven-day outcomes mature after the competition deadline. Final publication and repeated quality comparisons remain pending."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -190,7 +190,9 @@ extra:
   grounding_corpus: "competition/artifacts/gpu-grounding-preparation.json"
   grounding_source_catalog: "competition/gpu_grounding_sources.json"
   grounding_model_plan: "competition/gpu_grounding_model_plan.json"
-  grounding_stage: "Owned controlled-v2 dataset:720 training presentations;240 development and480 held-out test presentations. Both native two-step gates passed; full selected SFT comparison pending. Rules solved240 development cases; unseen-format secondary validation is separate."
+  development_quality: "Development only: grounded success 0.6916666666666667 base vs 0.9958333333333333 SFT; 20 families, 240 cue presentations; generic diagnostic 20/24 vs 21/24; no final or forecast headline."
+  grounding_execution_summary: "competition/artifacts/gpu-grounding-execution/development-summary.json"
+  grounding_stage: "Owned controlled-v2 dataset: 720 training presentations, 240 development and 480 held-out test presentations. Full GPT-OSS development SFT completed; recipe A frozen and final seed 17 started. Rules solved 240 development cases; unseen-format secondary validation is separate."
   partner_credit_status: "White Circle USD 500 promo activated; Baseten dashboard confirmed USD 100 Model APIs and USD 100 Sandboxes. Neither is claimed as substantive project use. Tinker access funded by Iterate, not Halo."
   forecast_project_plan: "competition/GPU_SOCIAL_FORECAST_PLAN.md"
   forecast_source_intake: "competition/gpu_forecast_intake_plan.json"

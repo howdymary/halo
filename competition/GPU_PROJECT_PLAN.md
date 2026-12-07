@@ -73,7 +73,12 @@ collection/reference-forecast pipeline, bounded X ingestion, and 279 passing
 project tests in the pinned Halo image after the native-mask correction. The earlier five-step Qwen H100
 smoke comparison did not improve its one development forecast comparison.
 Both candidate runtime gates completed two SFT steps and fresh-process reloads.
-The main quality comparison remains pending; these previews establish artifact use.
+The registered one-pass GPT-OSS development comparison improved balanced
+grounded success from 0.6917 to 0.9958 over 20 families and 240 cue
+presentations. Its general diagnostic moved from 20/24 to 21/24. Recipe A
+cleared the predeclared gates; candidate B was not run. The final three-seed
+comparison is frozen and underway. These results do not establish forecasting
+skill or performance on natural X/news.
 
 Authenticated Tinker sampling completed the 96-completion development screen
 without optimizer updates. Native Halo load/train/save/reload gates passed for
@@ -81,6 +86,10 @@ both candidates. The first full development attempt stopped before optimization
 when an audit mistook native assistant-header labels for source labels. A cached
 tokenizer diagnostic verified all 720 rows; the corrected audit preserves prompt
 masking and permits only the declared assistant header adjacent to the answer.
+A subsequent Mini compact-mode gate also saved and reloaded its adapter, but
+both reloaded requests exhausted the 512-token allowance without final JSON.
+This does not measure Mini at the full 2,048-token study allowance. Its larger
+replication stays conditional on a usable, measured inference path.
 
 ## Data architecture and collection priorities
 

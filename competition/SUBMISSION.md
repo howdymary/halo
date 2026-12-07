@@ -12,13 +12,16 @@
 Halo LoRA SFT targets supported GPU rental facts, exact evidence quotes,
 appropriate abstention and resistance to likes-only cues. Owned controlled
 fixtures split by fact family; repeated question templates are disclosed.
-Development selects at most two recipes before three fresh matched base/SFT
-seed comparisons on held-out families. An owned unseen-format secondary set
+Recipe A cleared the predeclared development gates; candidate B was not run.
+Three fresh matched base/SFT seed comparisons use held-out families. A separate
+owned set of unseen source formats
 assesses transfer separately from natural X/news reliability.
 
 Both GPT-OSS and Inkling-2-Mini native two-step train/save/reload gates passed.
-No full SFT quality gain is reported. The message-only rules parser solves the
-controlled development set, so a learned gain would establish learned behavior,
+The first full SFT development comparison improved grounding and cleared the
+small general regression gate; final repeated evaluation is running. The
+message-only rules parser solves the controlled development set, so a gain
+would establish learned behavior,
 not superiority to rules or natural-source competence. The earlier Qwen H100
 forecast smoke did not improve seven-day pinball and is retained separately.
 

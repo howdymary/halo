@@ -2,7 +2,7 @@
   "schema_version": 2,
   "study_id": "halo-social-forecast-v1",
   "revision_date_pacific": "2026-12-07",
-  "status": "implementation_and_runtime_gates_in_progress",
+  "status": "primary_frozen_final_runs_in_progress",
   "human_plan": "GPU_PROJECT_PLAN.md",
   "actual_manifest": {
     "track": "ft-gpt-oss",
@@ -15,7 +15,9 @@
     "popularity_mechanism": "Effect of likes-only input cues on unsupported assertions, separately from changes that alter factual gold.",
     "forecast_primary": "Prospective seven-day predictive improvement from social inputs and forecast post-training in matched arms.",
     "causal_market_impact_claim": false,
-    "model_quality_gain_measured": false
+    "model_quality_gain_measured": true,
+    "model_quality_gain_scope": "One full development comparison only; final and natural-source/forecast claims remain pending",
+    "final_quality_gain_measured": false
   },
   "models": [
     {
@@ -23,14 +25,17 @@
       "track": "ft-gpt-oss",
       "priority": "preferred primary after runtime, Halo-base headroom and budget gates",
       "one_gpu_sft_shipped": false,
-      "runtime_gate_hardware": "H200"
+      "runtime_gate_hardware": "H200",
+      "runtime_status": "Native gate and full development comparison completed; primary frozen and final repeated evaluation underway"
     },
     {
       "id": "thinkingmachines/Inkling-2-Mini",
       "track": "ft-inkling",
       "priority": "documented runtime first; conditional replication or primary fallback",
       "one_gpu_sft_shipped": true,
-      "runtime_gate_hardware": "H200"
+      "runtime_gate_hardware": "H200",
+      "runtime_status": "Native artifact gate passed; compact512-token structured-output check failed; no full-budget quality ranking",
+      "large_replication_authorized_by_runtime_gate": false
     },
     {
       "id": "Qwen/Qwen3.5-4B",
@@ -47,7 +52,21 @@
     ],
     "before_final_test": true,
     "one_primary_entry": true,
-    "secondary_model_is_replication_not_automatic_second_entry": true
+    "secondary_model_is_replication_not_automatic_second_entry": true,
+    "selected_family": "openai/gpt-oss-20b",
+    "selected_track": "ft-gpt-oss",
+    "selected_recipe": "gpu_grounding_gptoss_candidate_a.yaml",
+    "candidate_b_run": false,
+    "freeze_sha256": "bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838",
+    "development": {
+      "base": 0.6916666666666667,
+      "sft": 0.9958333333333333,
+      "families": 20,
+      "presentations": 240,
+      "generic_base_correct": 20,
+      "generic_sft_correct": 21,
+      "generic_questions": 24
+    }
   },
   "development_pilot": {
     "id": "E1-development-16",

@@ -1,0 +1,31 @@
+{
+  "run_dir": "/mnt/halo/gpu-grounding-runtime/mini-1796637753553587912",
+  "status": "passed",
+  "resource": "1xH200 / 4 CPU / 128 GiB RAM",
+  "result": {
+    "runtime_gate_passed": true,
+    "main_training_authorized_by_this_gate": false,
+    "native_load_train_save_fresh_reload_generate": true,
+    "mask_audit_rows": 720,
+    "optimizer_steps": 2,
+    "losses": [
+      0.7725396156311035,
+      0.2787149250507355
+    ],
+    "timing": {
+      "base_generation_seconds": 226.70434197499998,
+      "sft_seconds": 80.029938598,
+      "fresh_reload_generation_seconds": 229.96243454199998
+    },
+    "adapter": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/mini-1796637753553587912/adapter/checkpoint-2",
+    "adapter_sha256": "86fb192675bfd0ccda835713b71448675377c5fb91c311b41a482ae8b99e8503",
+    "reload_nonempty_responses": 2,
+    "reload_json_responses": 0,
+    "structured_output_gate_passed": false,
+    "ready_for_model_ranking": false,
+    "readiness": "Runtime usable; inspect responses and require held-out semantic/schema checks before main runs.",
+    "budget_note": "Training throughput and full Modal billing must be measured before reserving three seeds and evaluation."
+  },
+  "function_wall_seconds": 569.359292929,
+  "cost_note": "Reserve $6 per gate within the $15 runtime envelope; this is a conservative estimate, not a measured bill. Verify Modal billing plus CPU/RAM/storage before main training."
+}

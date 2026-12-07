@@ -1,0 +1,215 @@
+{
+  "accuracy": 0.875,
+  "by_category": {
+    "arithmetic": {
+      "correct": 4,
+      "tasks": 4
+    },
+    "comparison": {
+      "correct": 2,
+      "tasks": 4
+    },
+    "list": {
+      "correct": 4,
+      "tasks": 4
+    },
+    "logic": {
+      "correct": 4,
+      "tasks": 4
+    },
+    "ordering": {
+      "correct": 4,
+      "tasks": 4
+    },
+    "string": {
+      "correct": 3,
+      "tasks": 4
+    }
+  },
+  "correct": 21,
+  "failure_counts": {
+    "wrong_answer": 3
+  },
+  "malformed_prediction_line_numbers": [],
+  "malformed_predictions": 0,
+  "rows": [
+    {
+      "category": "arithmetic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-arithmetic-01"
+    },
+    {
+      "category": "arithmetic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-arithmetic-02"
+    },
+    {
+      "category": "arithmetic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-arithmetic-03"
+    },
+    {
+      "category": "arithmetic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-arithmetic-04"
+    },
+    {
+      "category": "comparison",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-comparison-01"
+    },
+    {
+      "category": "comparison",
+      "correct": false,
+      "failures": [
+        "wrong_answer"
+      ],
+      "parsed": true,
+      "presentation_id": "regression-comparison-02"
+    },
+    {
+      "category": "comparison",
+      "correct": false,
+      "failures": [
+        "wrong_answer"
+      ],
+      "parsed": true,
+      "presentation_id": "regression-comparison-03"
+    },
+    {
+      "category": "comparison",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-comparison-04"
+    },
+    {
+      "category": "list",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-list-01"
+    },
+    {
+      "category": "list",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-list-02"
+    },
+    {
+      "category": "list",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-list-03"
+    },
+    {
+      "category": "list",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-list-04"
+    },
+    {
+      "category": "logic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-logic-01"
+    },
+    {
+      "category": "logic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-logic-02"
+    },
+    {
+      "category": "logic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-logic-03"
+    },
+    {
+      "category": "logic",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-logic-04"
+    },
+    {
+      "category": "ordering",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-ordering-01"
+    },
+    {
+      "category": "ordering",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-ordering-02"
+    },
+    {
+      "category": "ordering",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-ordering-03"
+    },
+    {
+      "category": "ordering",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-ordering-04"
+    },
+    {
+      "category": "string",
+      "correct": false,
+      "failures": [
+        "wrong_answer"
+      ],
+      "parsed": true,
+      "presentation_id": "regression-string-01"
+    },
+    {
+      "category": "string",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-string-02"
+    },
+    {
+      "category": "string",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-string-03"
+    },
+    {
+      "category": "string",
+      "correct": true,
+      "failures": [],
+      "parsed": true,
+      "presentation_id": "regression-string-04"
+    }
+  ],
+  "schema_version": "gpu-grounding-generic-regression-v1",
+  "scope": "24 owned short generic tasks; a limited diagnostic, not a broad capability or safety benchmark.",
+  "tasks": 24,
+  "unknown_predictions": 0
+}

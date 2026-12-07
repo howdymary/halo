@@ -1,0 +1,18 @@
+{
+  "attempt_dir": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17",
+  "base": {
+    "regression": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17/base-regression/metrics.json",
+    "study": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17/base-study/metrics.json"
+  },
+  "candidate": "a",
+  "limit": 240,
+  "phase": "development",
+  "seed": 17,
+  "sft": {
+    "regression": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17/sft-regression/metrics.json",
+    "study": "/mnt/halo/gpu-grounding-runtime/registrations/1796637142894312484/attempts/development-a-240-seed17/sft-study/metrics.json"
+  },
+  "sft_seconds": 214.53396482800002,
+  "status": "completed",
+  "wall_seconds": 1499.719777883
+}
