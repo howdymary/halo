@@ -821,7 +821,7 @@
     "inference_caveat": "SFT outputs use approximately twice the generated tokens and about three times the native inference wall time; unmerged adapter serving."
   },
   "release": {
-    "status": "private_execution_complete_final_release_checks",
+    "status": "private_execution_complete_pending_participant_public_release",
     "public_publishing_completed": false,
     "public_artifact_destinations_proposed_only": true,
     "final_review": false,
@@ -862,16 +862,21 @@
         "fresh six-pass clean evaluation exact score/family-record agreement",
         "Mini2048-token training-case artifact reload",
         "corrected fresh-cache90-step public training command with original seed17 byte equality",
-        "independent offline review-pending reader-to-signal bridge;19 targeted official-image CPU tests and Ruff"
+        "independent offline review-pending reader-to-signal bridge;19 targeted official-image CPU tests and Ruff",
+        "combined cold retention audit and final private source/artifact checks",
+        "current model/data cards, report, release protocol and owned bundles staged privately"
       ],
-      "in_progress": [
-        "combined retained storage audit and final release packaging"
-      ],
+      "in_progress": [],
       "queued": [],
       "future": [
         "prospective origins from Dec8 UTC",
         "first possible seven-day outcome after Dec16 UTC",
         "larger readiness-gated forecasting study"
+      ],
+      "remaining_release": [
+        "Hugging Face authentication/write capability",
+        "participant publication/license/X/final_review instruction",
+        "actual public artifact transport, URLs and immutable revisions"
       ]
     }
   ],
@@ -915,7 +920,7 @@
     "lifetime_cap": 6000,
     "docs_accounting": "Two already-incurred documentation calls reconciled with actual operation IDs; no retrospective pre-call reservation claim and no new calls executed under that record."
   },
-  "updated_at": "2026-12-07T15:54:23.956Z",
+  "updated_at": "2026-12-07T15:58:01.214Z",
   "reader_signal_bridge": {
     "status": "implemented_independently_reviewed_official_CPU_validated",
     "module": "competition/gpu_reader_signal_bridge.py",
