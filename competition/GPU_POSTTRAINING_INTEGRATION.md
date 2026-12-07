@@ -35,8 +35,11 @@ Offline GRPO consumes pre-scored completions and avoids the serving bridge.
 For online or environmental RL, first demonstrate compatible model construction,
 save/reload, matching train/serve templates, generation, and first-weight-push
 parity. Do not assume the existing SFT adapter can continue directly online.
-Keep Qwen3.5 as the first controlled model; a GPT-OSS Code Contests recipe
-demonstrates a different model/task setup.
+Keep Qwen3.5 as the existing control. The updated
+[model-choice assessment](GPU_MODEL_CHOICE_AND_OUTREACH.md) prioritizes GPT-OSS
+as the next candidate for the same GPU evidence task. Reuse the Code Contests
+infrastructure after its runtime gates pass; the domain benchmark needs its
+own environment and labels.
 
 The pinned [online contract](https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/agent-docs/training-methods/grpo/online.md)
 also separates single-turn rollouts from tool-using environmental training.

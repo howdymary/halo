@@ -1,0 +1,22 @@
+{
+  "checked_on_pacific_date": "2026-12-06",
+  "reservation_id": "company-contact-research-20261207",
+  "paid_operations": 4,
+  "confirmed_gross_firecrawl_credits": 6,
+  "reported_refund_credits": 2,
+  "refunds_expand_budget": false,
+  "settlement_status": "completed",
+  "study_total_committed_credits": 201,
+  "published_thinking_machines_email": "tinker@thinkingmachines.ai",
+  "thinking_machines_contact_source": "https://tinker-docs.thinkingmachines.ai/support/",
+  "openai_program_source": "https://openai.com/form/researcher-access-program/",
+  "openai_community_source": "https://developers.openai.com/api/docs/models/gpt-oss-20b",
+  "openai_direct_email_published_on_checked_primary_pages": null,
+  "outreach_status": "drafted_for_review",
+  "request_ids": [
+    "01a24ee6-4bcc-72ec-ba5d-863065600d53",
+    "01a24ee6-49c5-769d-af45-8ebb2db9ccd6",
+    "01a24ee6-b680-75e4-ba47-db7b048f0600",
+    "01a24ee6-b609-7535-b1be-0b05a7f061c3"
+  ]
+}
