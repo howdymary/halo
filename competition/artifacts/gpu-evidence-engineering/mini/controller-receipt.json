@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "output": "/mnt/halo/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/mini-engineering2048",
+  "started_at": "2026-12-07T14:45:28.239572+00:00",
+  "finished_at": "2026-12-07T14:54:13.509051+00:00",
+  "wall_seconds": 525.269487916,
+  "log": "/mnt/halo/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/mini-engineering2048.log",
+  "log_sha256": "d2d08e34a8ab8b1307e7c215f80ff6c7fd6914398b587551a4798d729b3e8e2b",
+  "protocol_sha256": "773f971eb2eb9954787018fe9891bb90b5afe8a7754fff816e05047039da0af2",
+  "model_calls": "up_to_two_adapter_only",
+  "new_training_steps": 0,
+  "held_out_cases_opened": false,
+  "automatic_retry": false,
+  "invoice_cost_usd": null
+}

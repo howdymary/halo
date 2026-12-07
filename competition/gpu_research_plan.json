@@ -618,7 +618,28 @@
       "root_cause_check": "Old296-byte TMPDIR fails;720 masks and map2 pass at303-byte persistent output with53-byte actual local Manager socket.",
       "final_guards": "Checked mktemp failure exits before IPC/archive; no-follow archive rejects unsafe paths and preserves original failure status.",
       "scientific_recipe_num_proc_data_native_scorer_changes": false,
-      "corrected_full_GPU_validation": "pending"
+      "corrected_full_GPU_validation": "completed",
+      "corrected_source_commit": "4c08941cd019dba4e388667832e5af7fbc1d22f2",
+      "corrected_app": "ap-9e2DgOP9qP1kDvrpeGdSqO",
+      "cli_exit_code": 0,
+      "rows": 720,
+      "optimizer_steps": 90,
+      "host_cli_seconds": 345.849851291,
+      "function_seconds": 306.226987986,
+      "child_seconds": 303.993901954,
+      "fresh_base_cache": true,
+      "adapter_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+      "adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "weight_and_config_byte_identical_to_original_seed17": true,
+      "new_held_out_generations": 0,
+      "canonical_replaced": false,
+      "additional_independent_primary_replicates": 0,
+      "combined_storage_inventory": "completed",
+      "combined_storage_regular_bytes": 27662108074,
+      "combined_storage_gib": 25.762345710769296,
+      "combined_storage_within32GiB": true,
+      "function_receipt_sha256": "fc5d74259d4b5bdaf9f5b92a836b5f3b8a5a3fdd1f8b2f534b398d4147f02bbb",
+      "combined_inventory_sha256": "6bb10606065923b8cf87299b0a7072ae5148a460979e22eaf2c3b0954daabf6f"
     }
   },
   "budget_execution": {
@@ -683,19 +704,72 @@
     "adapter": "Existing compact two-step adapter",
     "max_new_gpu_jobs": 1,
     "reserved_usd": 3,
-    "status": "queued_after_clean_reproduction_subject_to_source_review",
-    "changes_primary_selection": false
+    "status": "completed",
+    "changes_primary_selection": false,
+    "result": {
+      "status": "completed",
+      "training_fact_graphs": 1,
+      "presentations": 2,
+      "new_training_steps": 0,
+      "held_out_presentations": 0,
+      "base_pair": false,
+      "all_sample_value_citation_proof_checks_passed": true,
+      "generated_tokens": [
+        1321,
+        1212
+      ],
+      "reasoning_tokens": [
+        1224,
+        1115
+      ],
+      "native_seconds": 489.447,
+      "host_cli_seconds": 552.84,
+      "quality_ranking_established": false
+    },
+    "historical_key_name": true
   },
   "execution_seed_status": {
     "17": "completed",
     "29": "completed",
-    "43": "running"
+    "43": "completed"
   },
   "portable_training_command": {
     "path": "competition/run_gpu_evidence_training.sh",
     "preparation": "720-row mask audit and frozen-A configuration equivalence passed; path/seed failures rejected",
-    "gpu_validation": "queued",
-    "scope": "Training reproduction only; no new experimentalrepeat or final quality score"
+    "gpu_validation": "completed",
+    "scope": "Training reproduction only; no new experimentalrepeat or final quality score",
+    "result": {
+      "initial_failure": "AF_UNIX path too long at dataset multiprocessing0/720; no optimizer updates",
+      "original_failed_output_gib": 12.856583,
+      "failed_cache_and_artifacts_retained": true,
+      "corrected_shell_sha256": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+      "combined_official_CPU_proof_sha256": "2cda636079fe62a16efa81793f2e06400e783172eadac3259d3ee10d9f77fe03",
+      "root_cause_check": "Old296-byte TMPDIR fails;720 masks and map2 pass at303-byte persistent output with53-byte actual local Manager socket.",
+      "final_guards": "Checked mktemp failure exits before IPC/archive; no-follow archive rejects unsafe paths and preserves original failure status.",
+      "scientific_recipe_num_proc_data_native_scorer_changes": false,
+      "corrected_full_GPU_validation": "completed",
+      "corrected_source_commit": "4c08941cd019dba4e388667832e5af7fbc1d22f2",
+      "corrected_app": "ap-9e2DgOP9qP1kDvrpeGdSqO",
+      "cli_exit_code": 0,
+      "rows": 720,
+      "optimizer_steps": 90,
+      "host_cli_seconds": 345.849851291,
+      "function_seconds": 306.226987986,
+      "child_seconds": 303.993901954,
+      "fresh_base_cache": true,
+      "adapter_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+      "adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "weight_and_config_byte_identical_to_original_seed17": true,
+      "new_held_out_generations": 0,
+      "canonical_replaced": false,
+      "additional_independent_primary_replicates": 0,
+      "combined_storage_inventory": "completed",
+      "combined_storage_regular_bytes": 27662108074,
+      "combined_storage_gib": 25.762345710769296,
+      "combined_storage_within32GiB": true,
+      "function_receipt_sha256": "fc5d74259d4b5bdaf9f5b92a836b5f3b8a5a3fdd1f8b2f534b398d4147f02bbb",
+      "combined_inventory_sha256": "6bb10606065923b8cf87299b0a7072ae5148a460979e22eaf2c3b0954daabf6f"
+    }
   },
   "results": {
     "scope": "Owned controlled fixtures, not historical GPU forecasting or natural X/news validation",
@@ -747,12 +821,12 @@
     "inference_caveat": "SFT outputs use approximately twice the generated tokens and about three times the native inference wall time; unmerged adapter serving."
   },
   "release": {
-    "status": "prepared_privately_validation_running",
+    "status": "private_execution_complete_final_release_checks",
     "public_publishing_completed": false,
     "public_artifact_destinations_proposed_only": true,
     "final_review": false,
     "three_adapter_clean_evaluation": "completed_exact_aggregate_per_seed_points_and_interval",
-    "cold_cache_training_command": "initial_attempt_failed_before_updates_IPC_fix_reviewed_CPU_passed_corrected_fresh_attempt_pending",
+    "cold_cache_training_command": "corrected_fresh720row90step_training_CLI0_original_seed17_weight_and_config_byte_identical",
     "natural_source_release_rights": "not_established",
     "timestamp_companion": "one live RFC3161 request rejected by service; no signed token or production integration",
     "mini_engineering_check": {
@@ -784,16 +858,16 @@
         "three primary seed pairs",
         "fixed controls",
         "secondary transfer",
-        "figures and full-family diagnostics"
+        "figures and full-family diagnostics",
+        "fresh six-pass clean evaluation exact score/family-record agreement",
+        "Mini2048-token training-case artifact reload",
+        "corrected fresh-cache90-step public training command with original seed17 byte equality",
+        "independent offline review-pending reader-to-signal bridge;19 targeted official-image CPU tests and Ruff"
       ],
       "in_progress": [
-        "clean six-pass evaluation reproduction",
-        "release packaging and final source validation"
+        "combined retained storage audit and final release packaging"
       ],
-      "queued": [
-        "Mini full-token engineering reload",
-        "cold portable training command"
-      ],
+      "queued": [],
       "future": [
         "prospective origins from Dec8 UTC",
         "first possible seven-day outcome after Dec16 UTC",
@@ -826,7 +900,9 @@
       "combined_cold_storage_gib": 32,
       "first_failed_storage_gib": 12.856583,
       "extra_retention_hold_added": false
-    }
+    },
+    "final_execution_receipt_sha256": "7fa744eed2663b8af1a88ba2cb62cc0081a09a5a6211dac04d90db5af0eb85e8",
+    "observed_combined_cold_gib": 25.762345710769296
   },
   "current_firecrawl_ledger": {
     "as_of": "2026-12-07T13:44:32Z",
@@ -838,5 +914,37 @@
     "open_reservations": 0,
     "lifetime_cap": 6000,
     "docs_accounting": "Two already-incurred documentation calls reconciled with actual operation IDs; no retrospective pre-call reservation claim and no new calls executed under that record."
+  },
+  "updated_at": "2026-12-07T15:54:23.956Z",
+  "reader_signal_bridge": {
+    "status": "implemented_independently_reviewed_official_CPU_validated",
+    "module": "competition/gpu_reader_signal_bridge.py",
+    "schema": "gpu-reader-signal-candidate-v1",
+    "input_schema": "gpu-reader-signal-input-v1",
+    "outputs_review_pending_only": true,
+    "outcomes": [
+      "answer_candidate",
+      "abstained",
+      "rejected"
+    ],
+    "scope": "Offline transport of normalized USD-per-GPU-hour reader claims; no model, event classifier, semantic entailment, rights grant, qualification or live-worker integration.",
+    "all_reader_visible_sources_checked": true,
+    "uncited_future_source_contamination_rejected": true,
+    "canonical_original_native_study_changed": false,
+    "locked_price_only_workers_changed": false,
+    "real_source_validation": false,
+    "forecast_skill_established": false,
+    "targeted_tests": 19,
+    "ruff": "passed",
+    "receipt_sha256": "9427d8440fb890d515198ff2eaf8e1dc743d2755abdd15c3d6ce265b07808ed3",
+    "source_sha256": {
+      "competition/gpu_reader_signal_bridge.py": "22b57d625a1edd6ad880a7a06ce556040725d07800af8b50772e497ce4163fd9",
+      "competition/test_gpu_reader_signal_bridge.py": "b67522972be282bc16f6c96f06aa28587ff5fd2788e7ec8ab983c5f74011b0b3",
+      "competition/GPU_READER_SIGNAL_BRIDGE.md": "e5fdfc9d88b56a341baf0630307b70ff954557a9c6ed13ca96a3874c51d05c15",
+      "pyproject.toml": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d"
+    },
+    "model_calls": 0,
+    "source_HTTP_calls": 0,
+    "gpu_jobs": 0
   }
 }

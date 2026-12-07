@@ -1,0 +1,19 @@
+{
+  "case_id": "case-b2c6c445ed5cd939",
+  "presentation_ids": [
+    "case-b2c6c445ed5cd939--low",
+    "case-b2c6c445ed5cd939--high"
+  ],
+  "training_families": 1,
+  "split": "train",
+  "input_file": {
+    "path": "engineering.prompts.jsonl",
+    "bytes": 7287,
+    "sha256": "1a502eb40d5d6d6b5b986fc4ce6a537d99313df9250ae25d8079e0b9ae556b09"
+  },
+  "source_reference": "work/auxiliary-execution/mini-retained-final/engineering.prompts.jsonl",
+  "status": "input dataset omitted from Git; exact training-case IDs and input SHA retained",
+  "HF_dataset_transport": "proposed privately staged owned dataset; public revision pending",
+  "gold_in_prompts": false,
+  "model_weights_included": false
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "gpu-evidence-current-engineering-gates-v1",
+  "as_of_utc": "2026-12-07T15:55:40.282Z",
+  "authoritative_current_status": true,
+  "historical_snapshot_note": "Older gpu-evidence-final/reproduction/portability bundle gates record their packaging-time state. Their pending labels are historical; original raw/numeric bytes are unchanged.",
+  "primary_original_three_seed_pairs": "completed",
+  "fresh_six_pass_replay": {
+    "status": "completed_exact_original_points_and40family_interval",
+    "fresh_model_responses": 2880,
+    "independent_primary_replicates_added": 0,
+    "host_seconds": 7658.618754125,
+    "warm_base_cache": true,
+    "local_adapters": true
+  },
+  "Mini": {
+    "status": "adapter_reload_protocol_diagnostic_completed",
+    "presentations": 2,
+    "already_trained_families": 1,
+    "generated_tokens": [
+      1321,
+      1212
+    ],
+    "reasoning_tokens": [
+      1224,
+      1115
+    ],
+    "native_none_hint_did_not_eliminate_reasoning": true,
+    "new_training_steps": 0,
+    "base_pair": false,
+    "heldout_quality": false,
+    "ranking": false
+  },
+  "corrected_cold_training": {
+    "status": "completed",
+    "rows": 720,
+    "optimizer_steps": 90,
+    "seed": 17,
+    "host_seconds": 345.849851291,
+    "new_cache": true,
+    "canonical_weight_bytes_equal": true,
+    "canonical_config_bytes_equal": true,
+    "new_heldout_responses": 0,
+    "canonical_replaced": false,
+    "initial_failure_retained": true
+  },
+  "retention": {
+    "all_cold_files_retained": true,
+    "combined_unique_bytes": 27662108074,
+    "combined_unique_gib": 25.762345710769296,
+    "hold_gib": 32,
+    "within_hold": true,
+    "symlinks_not_followed": 36,
+    "metadata_errors": 0,
+    "invoice_usd": null
+  },
+  "queued_model_jobs": 0,
+  "active_GPU_jobs": 0,
+  "public_transport": "pending_actual_immutable_HF_revisions_and_anonymous_FILE_transport_hash_metadata_checks",
+  "hosted_dataset_viewer": "pending_publication",
+  "sign_in": "pending_for_publication_only",
+  "own_adapter_dataset_license_grants": "pending_participant_decision",
+  "participant_publication": "pending",
+  "final_review": "pending",
+  "forecast_skill_or_social_predictive_value_established": false,
+  "full_anonymous_cold_inference_replay": "unperformed_limitation; no additional model job planned or reserved",
+  "offline_reader_signal_bridge": {
+    "status": "scoped_CPU_passed",
+    "targeted_tests": 19,
+    "ruff": "passed",
+    "CLI_exit_code": 0,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "source_sha256": {
+      "competition/gpu_reader_signal_bridge.py": "22b57d625a1edd6ad880a7a06ce556040725d07800af8b50772e497ce4163fd9",
+      "competition/test_gpu_reader_signal_bridge.py": "b67522972be282bc16f6c96f06aa28587ff5fd2788e7ec8ab983c5f74011b0b3",
+      "competition/GPU_READER_SIGNAL_BRIDGE.md": "e5fdfc9d88b56a341baf0630307b70ff954557a9c6ed13ca96a3874c51d05c15",
+      "pyproject.toml": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d"
+    },
+    "candidate_status": "candidate_review_pending",
+    "every_DECLARED_reader_visible_source_checked": true,
+    "future_unknown_regressed_clocks_reject_even_uncited": true,
+    "hashes_literal_presence_do_not_prove_semantic_entailment_or_prompt_completeness": true,
+    "no_live_integration": true,
+    "no_eligible_features_or_quality_forecast_claim": true,
+    "model_calls": 0,
+    "source_HTTP_calls": 0,
+    "gpu_jobs": 0,
+    "network_blocked": true,
+    "secrets": [],
+    "volumes": []
+  }
+}

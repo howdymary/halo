@@ -1,0 +1,49 @@
+{
+  "schema_version": "mini-engineering-retained-download-v1",
+  "downloaded_at": "2026-12-07T14:56:31.650Z",
+  "remote": "gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/mini-engineering2048",
+  "files": [
+    {
+      "path": "engineering-diagnostics.json",
+      "bytes": 1987,
+      "sha256": "542d532b2343025b88f85528183296a51480c132fbfd1abda4b8aa0411453990"
+    },
+    {
+      "path": "engineering.prompts.jsonl",
+      "bytes": 7287,
+      "sha256": "1a502eb40d5d6d6b5b986fc4ce6a537d99313df9250ae25d8079e0b9ae556b09"
+    },
+    {
+      "path": "inputs-before-responses.json",
+      "bytes": 2316,
+      "sha256": "ff6a398974656bfc83b9a4585e53585c01bc1e695ac399f1be8187eb6d45b726"
+    },
+    {
+      "path": "mini-resource-requirements.json",
+      "bytes": 456,
+      "sha256": "325cbc1de4ebf1a0ee86088a414729a8e5c641127c676244bc0ad465001b4e91"
+    },
+    {
+      "path": "resource-preflight.json",
+      "bytes": 1145,
+      "sha256": "0815df818d4bc305ce61b21952bd93cda888352721a90c01bbad5b7098b8e8c4"
+    },
+    {
+      "path": "native-adapter/evaluation.json",
+      "bytes": 1799,
+      "sha256": "6bae31e75387fa0780c2d3d2a275b7d23e84a9a0881cb3091e9e313a126c484e"
+    },
+    {
+      "path": "native-adapter/predictions.jsonl",
+      "bytes": 32529,
+      "sha256": "f272ae04a4ac0563abbdf23812553d10e4a69939747601e6cd4a0d1b1d2400ea"
+    },
+    {
+      "path": "native-adapter/summary.json",
+      "bytes": 728,
+      "sha256": "2bc79d420ece4bcca0bba76e7c5e13ddad767422d8e782bd501073d08bfbc7f1"
+    }
+  ],
+  "total_bytes": 48247,
+  "scope": "Two exact already-trained cue presentations; engineering only, not held-out quality/model ranking"
+}

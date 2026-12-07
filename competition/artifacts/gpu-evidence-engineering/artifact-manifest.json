@@ -1,0 +1,399 @@
+{
+  "schema_version": "gpu-evidence-engineering-artifact-manifest-v1",
+  "files": [
+    {
+      "target": "mini/engineering-diagnostics.json",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/engineering-diagnostics.json",
+      "original_bytes": 1987,
+      "original_sha256": "542d532b2343025b88f85528183296a51480c132fbfd1abda4b8aa0411453990",
+      "packaged_bytes": 1987,
+      "packaged_sha256": "542d532b2343025b88f85528183296a51480c132fbfd1abda4b8aa0411453990",
+      "compression": "none"
+    },
+    {
+      "target": "mini/inputs-before-responses.json",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/inputs-before-responses.json",
+      "original_bytes": 2316,
+      "original_sha256": "ff6a398974656bfc83b9a4585e53585c01bc1e695ac399f1be8187eb6d45b726",
+      "packaged_bytes": 2316,
+      "packaged_sha256": "ff6a398974656bfc83b9a4585e53585c01bc1e695ac399f1be8187eb6d45b726",
+      "compression": "none"
+    },
+    {
+      "target": "mini/mini-resource-requirements.json",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/mini-resource-requirements.json",
+      "original_bytes": 456,
+      "original_sha256": "325cbc1de4ebf1a0ee86088a414729a8e5c641127c676244bc0ad465001b4e91",
+      "packaged_bytes": 456,
+      "packaged_sha256": "325cbc1de4ebf1a0ee86088a414729a8e5c641127c676244bc0ad465001b4e91",
+      "compression": "none"
+    },
+    {
+      "target": "mini/resource-preflight.json",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/resource-preflight.json",
+      "original_bytes": 1145,
+      "original_sha256": "0815df818d4bc305ce61b21952bd93cda888352721a90c01bbad5b7098b8e8c4",
+      "packaged_bytes": 1145,
+      "packaged_sha256": "0815df818d4bc305ce61b21952bd93cda888352721a90c01bbad5b7098b8e8c4",
+      "compression": "none"
+    },
+    {
+      "target": "mini/native-adapter/evaluation.json",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/native-adapter/evaluation.json",
+      "original_bytes": 1799,
+      "original_sha256": "6bae31e75387fa0780c2d3d2a275b7d23e84a9a0881cb3091e9e313a126c484e",
+      "packaged_bytes": 1799,
+      "packaged_sha256": "6bae31e75387fa0780c2d3d2a275b7d23e84a9a0881cb3091e9e313a126c484e",
+      "compression": "none"
+    },
+    {
+      "target": "mini/native-adapter/predictions.jsonl.gz",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/native-adapter/predictions.jsonl",
+      "original_bytes": 32529,
+      "original_sha256": "f272ae04a4ac0563abbdf23812553d10e4a69939747601e6cd4a0d1b1d2400ea",
+      "packaged_bytes": 5010,
+      "packaged_sha256": "d410b7cb6730bc237998b113a8cdecc9d062703c4daa36db5b1dcc9c9ebe7d20",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "mini/native-adapter/summary.json",
+      "category": "two-trained-cue-engineering-only",
+      "source_reference": "work/auxiliary-execution/mini-retained-final/native-adapter/summary.json",
+      "original_bytes": 728,
+      "original_sha256": "2bc79d420ece4bcca0bba76e7c5e13ddad767422d8e782bd501073d08bfbc7f1",
+      "packaged_bytes": 728,
+      "packaged_sha256": "2bc79d420ece4bcca0bba76e7c5e13ddad767422d8e782bd501073d08bfbc7f1",
+      "compression": "none"
+    },
+    {
+      "target": "cold/mask-audit.json.gz",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/mask-audit.json",
+      "original_bytes": 179604,
+      "original_sha256": "af4c0b376c560d57270de6f9a75ab1107719974faa8e85cf1a97bdfe3eb54ea9",
+      "packaged_bytes": 9130,
+      "packaged_sha256": "0b8f7424b92b3a161cd5679db0fe2b96e70b9a29dc799d6f197a36c67b6568ef",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "cold/preparation.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/preparation.json",
+      "original_bytes": 776,
+      "original_sha256": "f978062c23ccf8efd932017a5e10902dd3717010e060d6bcbac6a068d76f5218",
+      "packaged_bytes": 776,
+      "packaged_sha256": "f978062c23ccf8efd932017a5e10902dd3717010e060d6bcbac6a068d76f5218",
+      "compression": "none"
+    },
+    {
+      "target": "cold/process-temp-archive.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/process-temp-archive.json",
+      "original_bytes": 1205,
+      "original_sha256": "b33496fa55c2af451c84addd42e9bb78691816e569c387fd514e77dab9468e83",
+      "packaged_bytes": 1205,
+      "packaged_sha256": "b33496fa55c2af451c84addd42e9bb78691816e569c387fd514e77dab9468e83",
+      "compression": "none"
+    },
+    {
+      "target": "cold/process-temp-preflight.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/process-temp-preflight.json",
+      "original_bytes": 1783,
+      "original_sha256": "3d861397718fee14146b9728278378e8e0f9849061b2ff8ef64ba91485d89226",
+      "packaged_bytes": 1783,
+      "packaged_sha256": "3d861397718fee14146b9728278378e8e0f9849061b2ff8ef64ba91485d89226",
+      "compression": "none"
+    },
+    {
+      "target": "cold/resolved.yaml",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/resolved.yaml",
+      "original_bytes": 1352,
+      "original_sha256": "ed59c1b1c10654c50f21a821f839049423022d7731c169bdae47705a8b7f9e37",
+      "packaged_bytes": 1352,
+      "packaged_sha256": "ed59c1b1c10654c50f21a821f839049423022d7731c169bdae47705a8b7f9e37",
+      "compression": "none"
+    },
+    {
+      "target": "cold/training-capacity.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/training-capacity.json",
+      "original_bytes": 232,
+      "original_sha256": "8d9bf952389b2ae9a6a0e2b145c2be12ee2865fd9b3eb3213a87cb1227dd0384",
+      "packaged_bytes": 232,
+      "packaged_sha256": "8d9bf952389b2ae9a6a0e2b145c2be12ee2865fd9b3eb3213a87cb1227dd0384",
+      "compression": "none"
+    },
+    {
+      "target": "cold/training-preflight.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/training-preflight.json",
+      "original_bytes": 1249,
+      "original_sha256": "2dea0ac27718a4668679659a0404a5ed6aef5bc990555b7ad21d4cee387da0f4",
+      "packaged_bytes": 1249,
+      "packaged_sha256": "2dea0ac27718a4668679659a0404a5ed6aef5bc990555b7ad21d4cee387da0f4",
+      "compression": "none"
+    },
+    {
+      "target": "cold/training-result.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/training-result.json",
+      "original_bytes": 677,
+      "original_sha256": "bf0a78fb11e08f685e6eeee5031d7072f5520401c9d848e5a889db33801f8d14",
+      "packaged_bytes": 677,
+      "packaged_sha256": "bf0a78fb11e08f685e6eeee5031d7072f5520401c9d848e5a889db33801f8d14",
+      "compression": "none"
+    },
+    {
+      "target": "cold/adapter/checkpoint-90/trainer_state.json.gz",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/adapter/checkpoint-90/trainer_state.json",
+      "original_bytes": 45022,
+      "original_sha256": "64236a9164f40467538b02674fa84e03c11897101ab4c6ae62a65082b3054cf3",
+      "packaged_bytes": 5957,
+      "packaged_sha256": "5e2571e6a8b51160949dc1b7f9bfbfa2ff4588f3691ed399b1cf69818dd5f621",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "cold/adapter/checkpoint-90/adapter_config.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/adapter/checkpoint-90/adapter_config.json",
+      "original_bytes": 1186,
+      "original_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "packaged_bytes": 1186,
+      "packaged_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+      "compression": "none"
+    },
+    {
+      "target": "cold/controller.log.gz",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/controller.log",
+      "original_bytes": 132790,
+      "original_sha256": "b895e712e732e4cc2d92478f4bf547cd5271282699b44af5616e70c5ba9fe95b",
+      "packaged_bytes": 15845,
+      "packaged_sha256": "ed78396bb5ec6348c7f25ed0b0e995d1cf9746fb2a54a83ae093eac6bdde504d",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "cold/controller-receipt.json",
+      "category": "corrected-cold-training-delivery-metadata",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata/controller-receipt.json",
+      "original_bytes": 2626,
+      "original_sha256": "80db9f02704a1628751ba14c751c84233ece596ac39782a81291b2a1a012c497",
+      "packaged_bytes": 2626,
+      "packaged_sha256": "80db9f02704a1628751ba14c751c84233ece596ac39782a81291b2a1a012c497",
+      "compression": "none"
+    },
+    {
+      "target": "mini/function-receipt.json",
+      "category": "actual-Mini-function-completion",
+      "source_reference": "work/auxiliary-execution/mini-engineering-generate-receipt-1796655254748840000.json",
+      "original_bytes": 777,
+      "original_sha256": "c73ac9ae42054f1f3097284964bb1b93c9b59700699b9e9baeec4e5aba2d5abb",
+      "packaged_bytes": 777,
+      "packaged_sha256": "c73ac9ae42054f1f3097284964bb1b93c9b59700699b9e9baeec4e5aba2d5abb",
+      "compression": "none"
+    },
+    {
+      "target": "mini/host-cli-receipt.json",
+      "category": "actual-Mini-host-completion",
+      "source_reference": "work/auxiliary-execution/mini-engineering-generate.log.host-receipt.json",
+      "original_bytes": 469,
+      "original_sha256": "4bdc538c60f72fceaba54c833ac391b339a0a540b5cf658460620a26b231c9ec",
+      "packaged_bytes": 469,
+      "packaged_sha256": "4bdc538c60f72fceaba54c833ac391b339a0a540b5cf658460620a26b231c9ec",
+      "compression": "none"
+    },
+    {
+      "target": "mini/controller.log.gz",
+      "category": "actual-Mini-controller-log",
+      "source_reference": "work/auxiliary-execution/mini-controller-remote.log",
+      "original_bytes": 72186,
+      "original_sha256": "d2d08e34a8ab8b1307e7c215f80ff6c7fd6914398b587551a4798d729b3e8e2b",
+      "packaged_bytes": 5138,
+      "packaged_sha256": "6eb8b9c757a0e73b2863460631bf1a77b6f8cdb30184ae45106896948e8f9b24",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "mini/controller-receipt.json",
+      "category": "actual-Mini-controller-completion",
+      "source_reference": "work/auxiliary-execution/mini-controller-remote-receipt.json",
+      "original_bytes": 777,
+      "original_sha256": "c73ac9ae42054f1f3097284964bb1b93c9b59700699b9e9baeec4e5aba2d5abb",
+      "packaged_bytes": 777,
+      "packaged_sha256": "c73ac9ae42054f1f3097284964bb1b93c9b59700699b9e9baeec4e5aba2d5abb",
+      "compression": "none"
+    },
+    {
+      "target": "cold/function-receipt.json",
+      "category": "actual-corrected-cold-function-completion",
+      "source_reference": "work/auxiliary-execution/training-command-ipcfix-generate-receipt-1796657366557298000.json",
+      "original_bytes": 2668,
+      "original_sha256": "fc5d74259d4b5bdaf9f5b92a836b5f3b8a5a3fdd1f8b2f534b398d4147f02bbb",
+      "packaged_bytes": 2668,
+      "packaged_sha256": "fc5d74259d4b5bdaf9f5b92a836b5f3b8a5a3fdd1f8b2f534b398d4147f02bbb",
+      "compression": "none"
+    },
+    {
+      "target": "cold/host-cli-receipt.json",
+      "category": "actual-corrected-cold-host-completion",
+      "source_reference": "work/auxiliary-execution/training-command-ipcfix-generate.log.host-receipt.json",
+      "original_bytes": 484,
+      "original_sha256": "73524d5bc03dd7602af15e3d95d7531815b60306e77fefa6770b6950e0fa1709",
+      "packaged_bytes": 484,
+      "packaged_sha256": "73524d5bc03dd7602af15e3d95d7531815b60306e77fefa6770b6950e0fa1709",
+      "compression": "none"
+    },
+    {
+      "target": "cold/combined-retention-metadata.json",
+      "category": "metadata-only-no-cache-model-data-copy",
+      "source_reference": "work/auxiliary-execution/combined-cold-output-retention-1796657453371939000.json",
+      "original_bytes": 17322,
+      "original_sha256": "6bb10606065923b8cf87299b0a7072ae5148a460979e22eaf2c3b0954daabf6f",
+      "packaged_bytes": 17322,
+      "packaged_sha256": "6bb10606065923b8cf87299b0a7072ae5148a460979e22eaf2c3b0954daabf6f",
+      "compression": "none"
+    },
+    {
+      "target": "mini/input-references.json",
+      "category": "uncommitted-input-reference",
+      "source_reference": "derived from exact retained input identity and download inventory",
+      "original_bytes": 695,
+      "original_sha256": "85302f2ca72aa1835c5756bfc7b5ad1b7c5c2c9db7236baef97427c44a533caf",
+      "packaged_bytes": 695,
+      "packaged_sha256": "85302f2ca72aa1835c5756bfc7b5ad1b7c5c2c9db7236baef97427c44a533caf",
+      "compression": "none"
+    },
+    {
+      "target": "cold/completion-summary.json",
+      "category": "completion-projection-no-private-control-artifacts",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-completion-proof.json",
+      "original_bytes": 4227,
+      "original_sha256": "0dd97c83d5b42045b18ab0c5b70c23b853a06bdf94c7eecea6067b536e7490bf",
+      "packaged_bytes": 4227,
+      "packaged_sha256": "0dd97c83d5b42045b18ab0c5b70c23b853a06bdf94c7eecea6067b536e7490bf",
+      "compression": "none",
+      "source_original_sha256": "8b8dc89dc3e3778eb005b43af96b599a54bab7356b16d97bd20fea036c956324",
+      "projection": "Excluded private review/protocol/launcher/budget path controls; retained factual delivery/retention fields."
+    },
+    {
+      "target": "mini/download-manifest.json",
+      "category": "download-manifest-projection",
+      "source_reference": "work/auxiliary-execution/mini-retained-final-download.json",
+      "original_bytes": 1686,
+      "original_sha256": "05afada847c537ecd5e398360095e1d2b02f6c6425c9dac3d56c82d3fb508108",
+      "packaged_bytes": 1686,
+      "packaged_sha256": "05afada847c537ecd5e398360095e1d2b02f6c6425c9dac3d56c82d3fb508108",
+      "compression": "none",
+      "projection": "Removed local absolute destination only."
+    },
+    {
+      "target": "cold/download-manifest.json",
+      "category": "download-manifest-projection",
+      "source_reference": "work/auxiliary-execution/cold-ipcfix-retained-metadata-download.json",
+      "original_bytes": 4115,
+      "original_sha256": "53ed9eefd93057728027ca99378bf62a1d2dce77bae78189e82dc0f5c795833e",
+      "packaged_bytes": 4115,
+      "packaged_sha256": "53ed9eefd93057728027ca99378bf62a1d2dce77bae78189e82dc0f5c795833e",
+      "compression": "none",
+      "projection": "Removed local absolute destination only."
+    },
+    {
+      "target": "current-gates.json",
+      "category": "current-status-not-historical-snapshot",
+      "source_reference": "derived only from completed retained engineering evidence",
+      "original_bytes": 3565,
+      "original_sha256": "58bc26634a6876548a6e7fe265e9f315439f42233f7a146ae1eca34350261b8b",
+      "packaged_bytes": 3565,
+      "packaged_sha256": "58bc26634a6876548a6e7fe265e9f315439f42233f7a146ae1eca34350261b8b",
+      "compression": "none"
+    },
+    {
+      "target": "README.md",
+      "category": "bundle-scope",
+      "source_reference": "authored factual engineering scope",
+      "original_bytes": 3927,
+      "original_sha256": "7577596f2ff04de97a17aacaa2f770b1362d173b842a5a9a99975969cd011c77",
+      "packaged_bytes": 3927,
+      "packaged_sha256": "7577596f2ff04de97a17aacaa2f770b1362d173b842a5a9a99975969cd011c77",
+      "compression": "none"
+    },
+    {
+      "target": "reader-bridge/receipt.json",
+      "category": "offline-reader-bridge-targeted-CPU-proof",
+      "source_reference": "work/release-preparation/reader-bridge-validation/receipt.json",
+      "original_bytes": 1732,
+      "original_sha256": "9427d8440fb890d515198ff2eaf8e1dc743d2755abdd15c3d6ce265b07808ed3",
+      "packaged_bytes": 1732,
+      "packaged_sha256": "9427d8440fb890d515198ff2eaf8e1dc743d2755abdd15c3d6ce265b07808ed3",
+      "compression": "none"
+    },
+    {
+      "target": "reader-bridge/completion-summary.json",
+      "category": "offline-reader-bridge-targeted-CPU-proof",
+      "source_reference": "work/release-preparation/reader-bridge-validation/completion-summary.json",
+      "original_bytes": 2399,
+      "original_sha256": "9ccc336d5f6e73d8bcb4e055e53c561dbc23c389244a51d83d1804a3b29be09e",
+      "packaged_bytes": 2399,
+      "packaged_sha256": "9ccc336d5f6e73d8bcb4e055e53c561dbc23c389244a51d83d1804a3b29be09e",
+      "compression": "none"
+    },
+    {
+      "target": "reader-bridge/check-0.log.gz",
+      "category": "offline-reader-bridge-targeted-CPU-proof",
+      "source_reference": "work/release-preparation/reader-bridge-validation/check-0.log",
+      "original_bytes": 19,
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "packaged_bytes": 39,
+      "packaged_sha256": "f3af4d142827f5aad2eb0c72d556d325488a57fb6219aac10afeb51085667d53",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "reader-bridge/check-1.log.gz",
+      "category": "offline-reader-bridge-targeted-CPU-proof",
+      "source_reference": "work/release-preparation/reader-bridge-validation/check-1.log",
+      "original_bytes": 3480,
+      "original_sha256": "f98441567b3bf0ed93cdd58c2cb16942c2a8ffc9de3e463fa73f2b249f09d5b9",
+      "packaged_bytes": 686,
+      "packaged_sha256": "4132c17d90c46af9d8786c5fa0a4dc3e39d06a7f6fa8c00191b9b122eae27bcb",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "reader-bridge/modal-run.log.gz",
+      "category": "offline-reader-bridge-targeted-CPU-proof",
+      "source_reference": "work/release-preparation/reader-bridge-validation/modal-run.log",
+      "original_bytes": 2332,
+      "original_sha256": "1ebe1ba6ee2a5fe4368a80fb86f0846068801e79caf6ea2a68f2255b0b82f89e",
+      "packaged_bytes": 1114,
+      "packaged_sha256": "9826991355fa72d2710cba0d3edb8c503268427b847dd266b82661664abf1acb",
+      "compression": "deterministic-gzip"
+    }
+  ],
+  "Mini_source_inventory_files": 8,
+  "Mini_eligible_export_files": 7,
+  "Mini_input_datasets_omitted": 1,
+  "cold_metadata_export_files": 12,
+  "no_model_weights_cache_or_full_input_gold_corpora": true,
+  "no_private_author_review_prompts_or_approval_files": true,
+  "original_results_replay_portability_unchanged": true,
+  "new_model_calls": 0,
+  "new_runtime_tests": 0,
+  "compression": {
+    "format": "gzip",
+    "level": 9,
+    "mtime": 0,
+    "OS_byte": 255,
+    "original_bytes_roundtrip_verified": true
+  },
+  "current_gates": "current-gates.json",
+  "publication_performed": false,
+  "offline_reader_bridge_targeted_CPU_tests": 19,
+  "offline_reader_bridge_model_or_source_HTTP_calls": 0
+}

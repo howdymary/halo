@@ -34,12 +34,20 @@ forecasting outcomes remain future work. Historical availability, contract
 identity, quote units, reuse rights and pretrained-weight timing constrain
 retrospective evidence.
 
+An independent offline reader-to-signal bridge preserves claim provenance,
+literal quote offsets and typed abstentions/rejections. Its 19 targeted CPU tests
+and Ruff passed in the pinned image. It emits review-pending candidates only;
+it performs no model calls or live-worker integration and establishes no social
+forecasting result.
+
 Training uses `bash competition/run_gpu_evidence_training.sh` with a new
 output under verified persistent scratch and the registered seed. The separate
 clean six-pass evaluation matched the original result in a conservatively
 reported **128 minutes**. The initial cold training wrapper failed before
-updates; its corrected IPC handling passed CPU validation and awaits a fresh
-full run. Public model revisions and the final evaluation command await release.
+updates; its corrected IPC handling passed CPU validation and a fresh full
+720-row, 90-step training run. That run took 345.850 seconds end to end and
+reproduced the original seed-17 weight/configuration bytes. Both cold attempts
+remain retained. Public model revisions and the final evaluation command await release.
 See `GPU_PROJECT_PLAN.md`, `GPU_EVIDENCE_CONTROLS.md` and the retained artifacts.
 
 **Platforms used.** Modal runs Halo training, evaluation, validation, artifacts

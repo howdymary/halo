@@ -1,0 +1,49 @@
+{
+  "schema_version": "gpu-evidence-process-temp-archive-v1",
+  "original_command_exit_code": 0,
+  "local_process_control_temp": "/tmp/halo-ev.dooWVl0l",
+  "strategy": "Copy regular files; retain lstat/symlink metadata; never follow symlinks or copy sockets.",
+  "explicit_deletions": false,
+  "transient_socket_persistence_promised": false,
+  "entries": [
+    {
+      "path": "preflight.sock",
+      "mode": 49645,
+      "size": 0,
+      "mtime_ns": 1796657061767211766,
+      "uid": 0,
+      "gid": 0,
+      "kind": "socket",
+      "copied": false,
+      "reason": "Transient process-control endpoint; metadata only."
+    },
+    {
+      "path": "root",
+      "mode": 16877,
+      "size": 60,
+      "mtime_ns": 1796657205762645748,
+      "uid": 0,
+      "gid": 0,
+      "kind": "directory"
+    },
+    {
+      "path": "root/cutlass_python_cache",
+      "mode": 16877,
+      "size": 40,
+      "mtime_ns": 1796657205762645009,
+      "uid": 0,
+      "gid": 0,
+      "kind": "directory"
+    },
+    {
+      "path": "torchinductor_root",
+      "mode": 16877,
+      "size": 40,
+      "mtime_ns": 1796657071321202045,
+      "uid": 0,
+      "gid": 0,
+      "kind": "directory"
+    }
+  ],
+  "status": "completed"
+}

@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-07T15:25:09.559124+00:00",
+  "physical_cache_path": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache",
+  "requirements": {
+    "cache_free_bytes": 53687091200,
+    "available_RAM_bytes": 68719476736,
+    "free_GPU_bytes": 59055800320,
+    "GPU": "H200",
+    "CUDA_devices": 1
+  },
+  "probe_errors": [
+    "nvidia-smi:ValueError"
+  ],
+  "cache_filesystem_device": 60,
+  "cache_total_bytes": 409600000000,
+  "cache_free_bytes": 409600000000,
+  "host_available_ram_bytes": 132971118592,
+  "effective_available_ram_bytes": 132971118592,
+  "cuda_available": true,
+  "cuda_device_count": 1,
+  "cuda_device_name": "NVIDIA H200",
+  "cuda_free_bytes": 149572157440,
+  "cuda_total_bytes": 150123511808,
+  "cuda_device_uuid": "5654f8b3-3510-c199-5a82-4bc8a6e831d0",
+  "nvidia_smi_query_device_id": "GPU-5654f8b3-3510-c199-5a82-4bc8a6e831d0",
+  "nvidia_smi_returncode": 0,
+  "nvidia_smi_gpu_rows": 1,
+  "nvidia_smi_rows": [
+    [
+      "NVIDIA H200",
+      " 143771",
+      " 142644",
+      " 33.62",
+      " 0"
+    ]
+  ],
+  "nvidia_smi_stderr": "",
+  "uncorrected_volatile_ecc_errors": 0,
+  "problems": [],
+  "status": "passed"
+}

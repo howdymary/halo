@@ -1,0 +1,41 @@
+{
+  "protocol_sha256": "773f971eb2eb9954787018fe9891bb90b5afe8a7754fff816e05047039da0af2",
+  "presentation_ids": [
+    "case-b2c6c445ed5cd939--low",
+    "case-b2c6c445ed5cd939--high"
+  ],
+  "case_id": "case-b2c6c445ed5cd939",
+  "independent_families": 1,
+  "split": "train",
+  "prompt_file_sha256": "1a502eb40d5d6d6b5b986fc4ce6a537d99313df9250ae25d8079e0b9ae556b09",
+  "all_prompt_roles": [
+    [
+      "system",
+      "user"
+    ],
+    [
+      "system",
+      "user"
+    ]
+  ],
+  "gold_in_prompts": false,
+  "new_training_steps": 0,
+  "adapter_original_training_steps": 2,
+  "file_sha256": {
+    "/opt/halo-project/competition/gpu_grounding_native_eval.py": "01d5f93ac18aa9eaaf743767c72842d6eb37ff17b6d58cea7c5876a684908193",
+    "/opt/halo-project/competition/gpu_grounding_native_model.py": "55cad463eb69e430c04dd7e8886c5848fb8894e1e45f750dfe226ca250dd805d",
+    "/opt/halo-project/competition/gpu_grounding_native_protocol.py": "7e361cfaa952103222ade6a99abf5e9dde6802c0fa8db431cb164ba85b70a8d6",
+    "/opt/halo-project/competition/gpu_grounding_eval.py": "b74faafd539c933de9115dcce27c85b103ae892adf4c37d874fa375f9fb3a3ed",
+    "/opt/halo-project/competition/gpu_evidence_reproduce_worker.py": "87531f53f15ee97026721182a6cd03d7c3ef8b971b0b8705a336fe855a11d97c",
+    "/mnt/halo/gpu-grounding-runtime/mini-1796637753553587912/gate-train.jsonl": "fa3e88591d56597af5fd61fb6bd5231d383b80e7e38279692d6828484c2c9cc8",
+    "/mnt/halo/gpu-grounding-runtime/mini-1796637753553587912/resolved.yaml": "bbebf424082327839a44cb0f29a41b6c4ce25b7e9b68e09380259bf47db3a62e",
+    "/mnt/halo/gpu-grounding-runtime/mini-1796637753553587912/adapter/checkpoint-2/adapter_model.safetensors": "86fb192675bfd0ccda835713b71448675377c5fb91c311b41a482ae8b99e8503",
+    "/mnt/halo/gpu-grounding-runtime/mini-1796637753553587912/adapter/checkpoint-2/adapter_config.json": "878cb94d95aedad04868047feb2cb860f87d60421d9f028c4b997a220bc653b0",
+    "/opt/mini-engineering/gold.json": "715eb444909a74a134badec6584cf5a5377472d81a634fbb96e744bf98b1c0e5",
+    "/opt/mini-engineering/runner.py": "420432f98caa5fa8593e92e1c4f9d80ecfb69c4c95b2cda367977042e336bf8b"
+  },
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "model_ranking_authorized": false,
+  "primary_selection_changed": false
+}

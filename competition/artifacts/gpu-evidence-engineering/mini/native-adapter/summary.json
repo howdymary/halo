@@ -1,0 +1,20 @@
+{
+  "requested_rows": 2,
+  "returned_rows": 2,
+  "valid_json_objects": 2,
+  "protocol_valid_rows": 2,
+  "truncated_rows": 0,
+  "error_rows": 0,
+  "generation_seconds_median": 234.039845615,
+  "generated_tokens": 2533,
+  "reasoning_tokens": 2339,
+  "final_tokens": 180,
+  "generation_tokens_per_second": 5.411471694796008,
+  "projected_240_row_compute_usd_from_screen_mean": 109.26195581077,
+  "projection_scope": "Screen mean extrapolation only; task/cue mix and actual bill can differ.",
+  "wall_seconds_including_load": 489.44720125199996,
+  "compute_cost_estimate_usd": 0.9517028913233332,
+  "peak_allocated_gib": 49.75592374801636,
+  "peak_reserved_gib": 51.771484375,
+  "scope": "engineering_training_case_two_cues_2048"
+}

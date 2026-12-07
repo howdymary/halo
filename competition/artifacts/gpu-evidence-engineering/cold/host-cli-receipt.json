@@ -1,0 +1,18 @@
+{
+  "command": [
+    "modal",
+    "run",
+    "modal_training_command_ipcfix.py",
+    "--phase",
+    "generate"
+  ],
+  "host_log_opened_at": "2026-12-07T15:23:43.852Z",
+  "host_cli_closed_at": "2026-12-07T15:29:29.707Z",
+  "host_cli_pid": 3706,
+  "host_wall_seconds": 345.849851291,
+  "cli_exit_code": 0,
+  "signal": null,
+  "log": "training-command-ipcfix-generate.log",
+  "log_sha256": "1585a6f59f9f9652367c7ab89dda83db07d8e827264ec029c4dc06a79030455d",
+  "invoice_cost_usd": null
+}

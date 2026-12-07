@@ -1,0 +1,82 @@
+{
+  "schema_version": "gpu-evidence-ipcfix-small-metadata-export-v2",
+  "downloaded_at": "2026-12-07T15:31:36.588Z",
+  "volume": "halo-competition-howdymary",
+  "root": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2",
+  "files": [
+    {
+      "path": "mask-audit.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/mask-audit.json",
+      "bytes": 179604,
+      "sha256": "af4c0b376c560d57270de6f9a75ab1107719974faa8e85cf1a97bdfe3eb54ea9"
+    },
+    {
+      "path": "preparation.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/preparation.json",
+      "bytes": 776,
+      "sha256": "f978062c23ccf8efd932017a5e10902dd3717010e060d6bcbac6a068d76f5218"
+    },
+    {
+      "path": "process-temp-archive.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/process-temp-archive.json",
+      "bytes": 1205,
+      "sha256": "b33496fa55c2af451c84addd42e9bb78691816e569c387fd514e77dab9468e83"
+    },
+    {
+      "path": "process-temp-preflight.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/process-temp-preflight.json",
+      "bytes": 1783,
+      "sha256": "3d861397718fee14146b9728278378e8e0f9849061b2ff8ef64ba91485d89226"
+    },
+    {
+      "path": "resolved.yaml",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/resolved.yaml",
+      "bytes": 1352,
+      "sha256": "ed59c1b1c10654c50f21a821f839049423022d7731c169bdae47705a8b7f9e37"
+    },
+    {
+      "path": "training-capacity.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/training-capacity.json",
+      "bytes": 232,
+      "sha256": "8d9bf952389b2ae9a6a0e2b145c2be12ee2865fd9b3eb3213a87cb1227dd0384"
+    },
+    {
+      "path": "training-preflight.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/training-preflight.json",
+      "bytes": 1249,
+      "sha256": "2dea0ac27718a4668679659a0404a5ed6aef5bc990555b7ad21d4cee387da0f4"
+    },
+    {
+      "path": "training-result.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/training-result.json",
+      "bytes": 677,
+      "sha256": "bf0a78fb11e08f685e6eeee5031d7072f5520401c9d848e5a889db33801f8d14"
+    },
+    {
+      "path": "adapter/checkpoint-90/trainer_state.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90/trainer_state.json",
+      "bytes": 45022,
+      "sha256": "64236a9164f40467538b02674fa84e03c11897101ab4c6ae62a65082b3054cf3"
+    },
+    {
+      "path": "adapter/checkpoint-90/adapter_config.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90/adapter_config.json",
+      "bytes": 1186,
+      "sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38"
+    },
+    {
+      "path": "controller.log",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2.log",
+      "bytes": 132790,
+      "sha256": "b895e712e732e4cc2d92478f4bf547cd5271282699b44af5616e70c5ba9fe95b"
+    },
+    {
+      "path": "controller-receipt.json",
+      "remote": "portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2.receipt.json",
+      "bytes": 2626,
+      "sha256": "80db9f02704a1628751ba14c751c84233ece596ac39782a81291b2a1a012c497"
+    }
+  ],
+  "total_bytes": 368502,
+  "scope": "Only run/IPC/archive/preflight/checkpoint-state/config metadata and logs; all14GBcoldcache+weights remain intact remotely; no canonical replacement or new held-out responses."
+}

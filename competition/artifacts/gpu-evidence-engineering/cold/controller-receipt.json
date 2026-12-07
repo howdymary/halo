@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "started_at": "2026-12-07T15:24:20.286347+00:00",
+  "output": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2",
+  "command": [
+    "bash",
+    "competition/run_gpu_evidence_training.sh",
+    "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2",
+    "17"
+  ],
+  "source_commit": "4c08941cd019dba4e388667832e5af7fbc1d22f2",
+  "protocol_sha256": "cb285cc55cf58e68df75a1ccaec1987494e760d7e1558dc2955930a1b033aa9c",
+  "root_review_sha256": "47344cbab08254aa4d78a0305d62da706e8f0fe76c68e0b7935d730515ac322e",
+  "budget_reconciliation_sha256": "4ce4628fbeca49fb4387a040fe50f14aeb1a99f90960486cd96043be933b4676",
+  "scope": "One corrected pre-update IPC packaging delivery; not a new quality replicate.",
+  "prior_failure_retained_and_verified": true,
+  "prior_cache_reused": false,
+  "cold_cache_preexisting": false,
+  "shared_cache_reused": false,
+  "cache_and_all_artifacts_retained": true,
+  "new_held_out_responses": 0,
+  "canonical_artifact_replaced": false,
+  "new_independent_scientific_replicate": false,
+  "public_publication_authorized": false,
+  "function_timeout_seconds": 1350,
+  "startup_timeout_seconds": 120,
+  "idle_cap_seconds": 2,
+  "invoice_cost_usd": null,
+  "subprocess_wall_seconds": 303.993901954,
+  "log": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2.log",
+  "log_sha256": "b895e712e732e4cc2d92478f4bf547cd5271282699b44af5616e70c5ba9fe95b",
+  "cache_retention_footprint": {
+    "regular_files": 208,
+    "regular_file_bytes_excluding_symlinks": 13803753645
+  },
+  "training_result": {
+    "schema_version": "gpu-evidence-portable-training-result-v1",
+    "status": "completed",
+    "optimizer_steps": 90,
+    "adapter": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90",
+    "adapter_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+    "adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+    "preparation_sha256": "f978062c23ccf8efd932017a5e10902dd3717010e060d6bcbac6a068d76f5218",
+    "scope": "Training reproduction only; no additional held-out evaluation or model selection."
+  },
+  "canonical_weight_bytes_equal": true,
+  "canonical_config_bytes_equal": true,
+  "finished_at": "2026-12-07T15:29:25.568538+00:00",
+  "function_wall_seconds_before_commit": 305.282232587
+}

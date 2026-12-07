@@ -1,0 +1,55 @@
+{
+  "schema_version": "gpu-reader-signal-bridge-cpu-validation-v1",
+  "status": "passed",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "observed_at": "2026-12-07T15:52:57.903781+00:00",
+  "source_sha256": {
+    "competition/gpu_reader_signal_bridge.py": "22b57d625a1edd6ad880a7a06ce556040725d07800af8b50772e497ce4163fd9",
+    "competition/test_gpu_reader_signal_bridge.py": "b67522972be282bc16f6c96f06aa28587ff5fd2788e7ec8ab983c5f74011b0b3",
+    "competition/GPU_READER_SIGNAL_BRIDGE.md": "e5fdfc9d88b56a341baf0630307b70ff954557a9c6ed13ca96a3874c51d05c15",
+    "pyproject.toml": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d"
+  },
+  "cpu": {
+    "request": 1,
+    "limit": 1
+  },
+  "memory_MiB": {
+    "request": 1024,
+    "limit": 1024
+  },
+  "timeout_seconds": 120,
+  "startup_timeout_seconds": 60,
+  "idle_seconds": 2,
+  "gpu": null,
+  "block_network": true,
+  "model_calls": 0,
+  "source_HTTP_calls": 0,
+  "secrets": [],
+  "volumes": [],
+  "checks": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "competition/gpu_reader_signal_bridge.py",
+        "competition/test_gpu_reader_signal_bridge.py"
+      ],
+      "returncode": 0,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "competition.test_gpu_reader_signal_bridge",
+        "-v"
+      ],
+      "returncode": 0,
+      "log_sha256": "f98441567b3bf0ed93cdd58c2cb16942c2a8ffc9de3e463fa73f2b249f09d5b9"
+    }
+  ],
+  "invoice_usd": null,
+  "planning_cost_upper_bound_usd": 0.00278824,
+  "function_wall_seconds": 0.4128588120000001
+}

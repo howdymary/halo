@@ -1,0 +1,57 @@
+{
+  "schema_version": "gpu-reader-signal-bridge-completion-v1",
+  "observed_at": "2026-12-07T15:53:33.362Z",
+  "status": "scoped_cpu_passed",
+  "cli_exit_code": 0,
+  "app": "https://modal.com/apps/howdymary/main/ap-5VeQVO5yt6qaM39wfF6Il9",
+  "host_session": 56565,
+  "source_sha256": {
+    "competition/gpu_reader_signal_bridge.py": "22b57d625a1edd6ad880a7a06ce556040725d07800af8b50772e497ce4163fd9",
+    "competition/test_gpu_reader_signal_bridge.py": "b67522972be282bc16f6c96f06aa28587ff5fd2788e7ec8ab983c5f74011b0b3",
+    "competition/GPU_READER_SIGNAL_BRIDGE.md": "e5fdfc9d88b56a341baf0630307b70ff954557a9c6ed13ca96a3874c51d05c15",
+    "pyproject.toml": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d"
+  },
+  "commands": [
+    [
+      "ruff",
+      "check",
+      "competition/gpu_reader_signal_bridge.py",
+      "competition/test_gpu_reader_signal_bridge.py"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "competition.test_gpu_reader_signal_bridge",
+      "-v"
+    ]
+  ],
+  "targeted_tests": 19,
+  "ruff": "passed",
+  "function_wall_seconds": 0.4128588120000001,
+  "protected_files_changed_by_this_work": 0,
+  "source_files_added": 3,
+  "model_calls": 0,
+  "source_HTTP_calls": 0,
+  "gpu_jobs": 0,
+  "cost_upper_bound_usd": 0.00278824,
+  "cost_basis": {
+    "assumed_CPU_USD_per_core_second": 0.0000131,
+    "assumed_RAM_USD_per_GiB_second": 0.00000222,
+    "upper_seconds_including_startup_idle": 182,
+    "scope": "One bounded CPU job; modeled allowance within existing miscellaneous5USD, not an invoice; no additional reserve."
+  },
+  "invoice_usd": null,
+  "files_sha256": {
+    "receipt.json": "9427d8440fb890d515198ff2eaf8e1dc743d2755abdd15c3d6ce265b07808ed3",
+    "check-0.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "check-1.log": "f98441567b3bf0ed93cdd58c2cb16942c2a8ffc9de3e463fa73f2b249f09d5b9",
+    "modal-run.log": "1ebe1ba6ee2a5fe4368a80fb86f0846068801e79caf6ea2a68f2255b0b82f89e",
+    "source-preflight.json": "d921b82571f7ce5e3841c2b489982ea3ba629ce19ee4c35bcf9810f12afc6382"
+  },
+  "limitations": [
+    "Offline review-pending candidate transport only; no deployed integration or real-source validation.",
+    "Hash integrity and literal quote presence do not prove source time, truth, rights or semantic entailment.",
+    "No qualification, event classifier, unit conversion or forecasting claim."
+  ]
+}

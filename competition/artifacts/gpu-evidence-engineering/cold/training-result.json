@@ -1,0 +1,10 @@
+{
+  "schema_version": "gpu-evidence-portable-training-result-v1",
+  "status": "completed",
+  "optimizer_steps": 90,
+  "adapter": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90",
+  "adapter_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+  "adapter_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+  "preparation_sha256": "f978062c23ccf8efd932017a5e10902dd3717010e060d6bcbac6a068d76f5218",
+  "scope": "Training reproduction only; no additional held-out evaluation or model selection."
+}

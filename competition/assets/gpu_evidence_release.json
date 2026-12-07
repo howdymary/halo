@@ -1,0 +1,66 @@
+{
+  "schema_version": "gpu-evidence-public-reproduction-v1",
+  "ready_for_public_reproduction": true,
+  "model": "openai/gpt-oss-20b",
+  "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "hardware_preflight": {
+    "required_gpu": "H200",
+    "cuda_device_count": 1,
+    "minimum_cache_free_GiB": 50,
+    "minimum_effective_available_RAM_GiB": 64,
+    "minimum_free_VRAM_GiB": 55,
+    "nvidia_smi_health_and_zero_uncorrected_volatile_ECC_required": true,
+    "saved_before_any_model_snapshot_download": true,
+    "gpu_query_identity": "Retain raw torch UUID and nvidia-smi query ID; prefix a bare GPU UUID with GPU-, preserve existing GPU-/MIG- selectors, and require one healthy queried GPU."
+  },
+  "dataset_seed": 17,
+  "primary_frozen_registration_sha256": "bec2dfca01c3b9119c6324e65240ec5b15393255523fcbcd4304ff8a03419838",
+  "test_prompts_sha256": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+  "test_gold_sha256": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+  "source_sha256": {
+    "competition/gpu_grounding_data.py": "6876b1754b456b2303a56e51154475ba13a1e31608f2f29284afc2965e5acb2e",
+    "competition/gpu_grounding_eval.py": "b74faafd539c933de9115dcce27c85b103ae892adf4c37d874fa375f9fb3a3ed",
+    "competition/gpu_grounding_native_eval.py": "01d5f93ac18aa9eaaf743767c72842d6eb37ff17b6d58cea7c5876a684908193",
+    "competition/gpu_grounding_native_model.py": "55cad463eb69e430c04dd7e8886c5848fb8894e1e45f750dfe226ca250dd805d",
+    "competition/gpu_grounding_native_protocol.py": "7e361cfaa952103222ade6a99abf5e9dde6802c0fa8db431cb164ba85b70a8d6",
+    "competition/gpu_grounding_comparison.py": "2875ccae52b2dd9566c93e729f423ed2f2132738a86dec48d4635d49874c1a9a",
+    "competition/gpu_grounding_registered_run.py": "f7ed9cc644865db73843ed10bd8a95b7006976277765600eb87b5b7c1740fc0c",
+    "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+    "competition/gpu_evidence_reproduce.py": "e3e9d995e905d5244ed2c17f44b79193f0a866e2f33c2cc37adbbedae6c88b62",
+    "competition/gpu_evidence_reproduce_worker.py": "87531f53f15ee97026721182a6cd03d7c3ef8b971b0b8705a336fe855a11d97c"
+  },
+  "adapter_weight_sha256_by_seed": {
+    "17": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+    "29": "2314056c8ca4f722b63b07f5f943fac7f4893f4aa30ebce36684aeee2191e7ee",
+    "43": "aff079c913a8e6b04074746c5e7a2c6955af867cab501de744fbb82bc4da821a"
+  },
+  "status": "Frozen reproduction specification for the completed study; public repository availability and anonymous transport are verified separately after authorized publication.",
+  "scope": "Fresh native code/artifact reproduction of the fixed three-adapter primary statistic with checkpoints17/29/43. No additional independent primary replicate, natural-source validation or forecasting evidence.",
+  "base_license_source": "https://openai.com/index/gpt-oss-model-card/",
+  "base_license_verified_at": "2026-12-07T10:08:54.616Z",
+  "transfer": {
+    "sealed_manifest_sha256": "ba783da0142d9b69be7b9955ebb130fabe4fedf8c85a24922f79f4dc47503f8e",
+    "files": {
+      "transfer.gold.jsonl": "0d936845345da34ecc60192b0d95a1f50f7cb5ce67ad19454dd84a8ea072a2b5",
+      "transfer.prompts.jsonl": "c076522a150aa4d038bebab876bfd649996aed5f25d0a999152d52ffa579eb45"
+    },
+    "source_sha256": {
+      "competition/gpu_evidence_transfer_data.py": "fd6353898f8eaa05761ac378892965907a9431d479ac2a3c7fe914907b2da8b2",
+      "competition/gpu_evidence_transfer_eval.py": "6591abbcdc8c27c46ae7e796860049566104fdbbdb9406455026462ccdfe18ea"
+    },
+    "scope": "Secondary canonical seed17 pair only: 20 fictional factgraph families and 20 new narrative formats; 240 cue presentations. Never use transfer responses for training or model/hyperparameter selection. No natural-source or forecasting claim."
+  },
+  "adapter_config_sha256_by_seed": {
+    "17": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+    "29": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+    "43": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38"
+  },
+  "artifact_preparation_wall_seconds": 1200,
+  "native_cache_policy": "HF_HOME, HF_HUB_CACHE, HUGGINGFACE_HUB_CACHE and TRANSFORMERS_CACHE resolve to the explicit reproduction cache; public downloads use token=False and implicit token lookup is disabled.",
+  "actual_all_three_rehash_receipt_sha256": "94fd4d5a9049ae9170ea210c56a0dad7e1ec47a0817dffc98bbddf6d79afb337",
+  "original_main_dataset_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+  "public_transport": {
+    "status": "not_yet_published",
+    "adapter_references": "Supply actual public owner/repository@immutable40hexrevision for all three seeds; proposed IDs are not revisions."
+  }
+}

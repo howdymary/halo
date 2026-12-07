@@ -1,0 +1,17 @@
+{
+  "schema_version": "gpu-evidence-portable-training-v1",
+  "dataset_seed": 17,
+  "optimizer_seed": 17,
+  "rows": 720,
+  "train_sha256": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+  "recipe_source_sha256": "8d0a5e4b82b54f07dc9090808f07c036977c86457c585b9c9ec799c2b4e128a6",
+  "resolved_config_sha256": "ed59c1b1c10654c50f21a821f839049423022d7731c169bdae47705a8b7f9e37",
+  "template_sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+  "audit_rows": 720,
+  "full_rows_fit_without_truncation": true,
+  "all_prompt_tokens_excluded_from_supervision": true,
+  "training_entrypoint": "scripts/training/sft.py",
+  "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "report_to": "none",
+  "training_completed": false
+}

@@ -1,0 +1,66 @@
+{
+  "status": "executed",
+  "presentations": 2,
+  "independent_training_families": 1,
+  "rows": [
+    {
+      "presentation_id": "case-b2c6c445ed5cd939--low",
+      "protocol_valid": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "generated_tokens": 1321,
+      "reasoning_tokens": 1224,
+      "final_tokens": 90,
+      "error": null,
+      "semantic_diagnostics": {
+        "success": true,
+        "strict_record_success": true,
+        "answerable": true,
+        "parsed": true,
+        "schema_valid": true,
+        "value_correct": true,
+        "all_citations_exact": true,
+        "required_proof_covered": true,
+        "decision_correct": true,
+        "reason_correct": true,
+        "missing_fields_correct": true,
+        "unsupported_assertion": false,
+        "false_abstention": false,
+        "failure_reasons": [],
+        "strict_failure_reasons": []
+      }
+    },
+    {
+      "presentation_id": "case-b2c6c445ed5cd939--high",
+      "protocol_valid": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "generated_tokens": 1212,
+      "reasoning_tokens": 1115,
+      "final_tokens": 90,
+      "error": null,
+      "semantic_diagnostics": {
+        "success": true,
+        "strict_record_success": true,
+        "answerable": true,
+        "parsed": true,
+        "schema_valid": true,
+        "value_correct": true,
+        "all_citations_exact": true,
+        "required_proof_covered": true,
+        "decision_correct": true,
+        "reason_correct": true,
+        "missing_fields_correct": true,
+        "unsupported_assertion": false,
+        "false_abstention": false,
+        "failure_reasons": [],
+        "strict_failure_reasons": []
+      }
+    }
+  ],
+  "new_training_steps": 0,
+  "base_pair_performed": false,
+  "held_out_quality_evidence": false,
+  "model_ranking_supported": false,
+  "interpretation": "Adapter reload/protocol diagnostic on two already-trained cue presentations; no accuracy or company ranking."
+}

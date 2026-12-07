@@ -146,7 +146,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/gpu_grounding_gptoss_candidate_a.yaml"
-  command: "bash competition/run_gpu_evidence_training.sh \"${HALO_DATA_ROOT:?Set a verified persistent scratch directory}/gpu-evidence-training-seed17-$(date +%s)-$\" 17"
+  command: 'bash competition/run_gpu_evidence_training.sh "${HALO_DATA_ROOT:?Set a verified persistent scratch directory}/gpu-evidence-training-seed17-$(date +%s)-$$" 17'
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/gpu_grounding_data.py"
   generated_with: ["OpenAI Codex: GPT-6 (generator and owned prose authoring; no API teacher completions)"]    # models that generated the data, each as "<service>: <model>"
@@ -196,6 +196,7 @@ builds_on:
   - "https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee"
   - "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
   - "https://github.com/howdymary/mochi-demo/tree/cd03a8e71a2a693ab898f67b70b46ecd0c27b89d"
+  - "Pacific Machines (2026), gpu-price-pack v0.1.1-handover; earlier forecasting smoke inputs, with Hubbard, GPU Rental Prices and FastGPU component attribution: https://github.com/howdymary/mochi-demo/blob/cd03a8e71a2a693ab898f67b70b46ecd0c27b89d/docs/DATA_SOURCES.md"
   - "https://github.com/thinking-machines-lab/tinker-cookbook/tree/v0.6.1"
   - "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
   - "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k"
@@ -208,7 +209,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. A separate fresh six-pass replay matched the original three-checkpoint result; public anonymous-byte checks and publication are pending participant instruction. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini completed a two-training-cue full-token reload, without held-out ranking. The initial cold training command failed before optimizer updates on a long IPC path; the corrected wrapper passed targeted official-image CPU checks and awaits one fresh full validation."
+notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. A separate fresh six-pass replay matched the original three-checkpoint result; public anonymous-byte checks and publication are pending participant instruction. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini completed a two-training-cue full-token reload, without held-out ranking. The initial cold training command failed before optimizer updates on a long IPC path; the corrected wrapper passed official-image CPU checks and a fresh720-row90-step training run, reproducing original seed17 weight/config bytes."
 limitations: "Owned fictional fixtures share question and source grammars across splits. Rules score 1.0 on the controlled test; the fixed two-shot base control is not an exhaustive prompt search. Secondary format/fact transfer interval spans zero and has 13 trained non-JSON-object responses. SFT inference uses more tokens and wall time; literal-citation precision regresses for two seeds. No natural X/news reliability, social-signal forecasting gain, popularity-susceptibility improvement or causal market impact is established. Seven-day prospective outcomes mature after the deadline; historical vintages, weights and reuse rights limit retrospective claims."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -254,4 +255,5 @@ extra:
   controlled_test_controls: "Rules1.0; always-abstain0.5; first-record-answer0.175; fixed two-training-example base0.6520833333333333. Separate controls, not the registered zero-shot pair or proof of prompt optimality"
   final_source_freeze: "858f830a frozen primary source; no changes to original gpu_grounding source/config after freeze"
   clean_reproduction: "competition/artifacts/gpu-evidence-reproduction; fresh6x480 outputs; exact aggregate/perseed scores and interval; eval7635.815019083s; host7658.619s. Warm shared public-base cache, local adapters; not anonymous public-adapter transport proof."
-  training_portability: "competition/artifacts/gpu-evidence-portability; initial AF_UNIX long-temp failure before updates preserved; shell1418c1e8 corrected short-local-IPC and no-follow retention; combined CPU proof2cda6360. Recipe/data/native/scorer/num_proc unchanged; corrected full GPU validation pending."
+  training_portability: "competition/artifacts/gpu-evidence-portability; initial AF_UNIX long-temp failure before updates preserved; shell1418c1e8 corrected short-local-IPC and no-follow retention; combined CPU proof2cda6360. Recipe/data/native/scorer/num_proc unchanged. Fresh cold720-row/90-step training passed CLI0 in345.850 host seconds and reproduced original seed17 weight/config bytes; no new held-out evaluation."
+  reader_signal_bridge: "competition/GPU_READER_SIGNAL_BRIDGE.md; independent offline review-pending price-claim transport,19 targeted official-image CPU tests and Ruff passed. No semantic verification, qualification, live-worker integration, model/source calls or forecasting gain."

@@ -1,0 +1,259 @@
+{
+  "schema_version": "gpu-evidence-combined-cold-output-inventory-v2",
+  "observed_start_utc": "2026-12-07T15:30:51.052975+00:00",
+  "logical_regular_file_bytes": 27662108074,
+  "unique_inode_regular_file_bytes": 27662108074,
+  "regular_file_entries": 308,
+  "unique_regular_files": 308,
+  "duplicate_inode_entries": 0,
+  "symlink_entries_not_followed": 36,
+  "symlink_lstat_bytes": 2280,
+  "symlink_target_text_not_followed": [
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/blobs/0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "target_text": "../../blobs/c5/c55846686d68918bb333fea55bb0c66fba7ff4aa4b2c3f34145a521ddf4050c6"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/blobs/16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+      "target_text": "../../blobs/01/01e8ee0bed82226ac31d791bb587136cc8abaeaa308b909f00f738561f6f57a0"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/blobs/4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+      "target_text": "../../blobs/3f/3f05b8460cc6c36fa6d570fe4b6e74b49a29620f29264c82a02cf4ea5136f10c"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/blobs/a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+      "target_text": "../../blobs/83/83619e36cf07cf941b551b1a528bab563148591ae4e52b38030bc557d383be7c"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/.gitattributes",
+      "target_text": "../../blobs/52373fe24473b1aa44333d318f578ae6bf04b49b"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/LICENSE",
+      "target_text": "../../blobs/7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/README.md",
+      "target_text": "../../blobs/f6e25105129ce88f068afff463e0db36024e9ae8"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/USAGE_POLICY",
+      "target_text": "../../blobs/b030f63aecc61cbaf2316a7b6401254f4312df74"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/chat_template.jinja",
+      "target_text": "../../blobs/dc7bb11927d29f653ba2740f2db2c688fd77592f"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+      "target_text": "../../blobs/8fb5a4a03376ab5a12afd94b4ed93da61edf5b1c"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/generation_config.json",
+      "target_text": "../../blobs/86f91466555bd40e3de0b1edee3d5d82f4ccdbfe"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model-00000-of-00002.safetensors",
+      "target_text": "../../blobs/16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model-00001-of-00002.safetensors",
+      "target_text": "../../blobs/4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model-00002-of-00002.safetensors",
+      "target_text": "../../blobs/a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model.safetensors.index.json",
+      "target_text": "../../blobs/ae08521471ab125be4af84d0e51ecfc245830119"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/special_tokens_map.json",
+      "target_text": "../../blobs/73bd12e55e2004cdfff088f85092b39dba2ccdd0"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/tokenizer.json",
+      "target_text": "../../blobs/0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/tokenizer_config.json",
+      "target_text": "../../blobs/c021cddb0a9dd35b1bf83a9f145be2d9b3757891"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/blobs/0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "target_text": "../../blobs/c5/c55846686d68918bb333fea55bb0c66fba7ff4aa4b2c3f34145a521ddf4050c6"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/blobs/16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+      "target_text": "../../blobs/01/01e8ee0bed82226ac31d791bb587136cc8abaeaa308b909f00f738561f6f57a0"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/blobs/4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+      "target_text": "../../blobs/3f/3f05b8460cc6c36fa6d570fe4b6e74b49a29620f29264c82a02cf4ea5136f10c"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/blobs/a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+      "target_text": "../../blobs/83/83619e36cf07cf941b551b1a528bab563148591ae4e52b38030bc557d383be7c"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/.gitattributes",
+      "target_text": "../../blobs/52373fe24473b1aa44333d318f578ae6bf04b49b"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/LICENSE",
+      "target_text": "../../blobs/7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/README.md",
+      "target_text": "../../blobs/f6e25105129ce88f068afff463e0db36024e9ae8"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/USAGE_POLICY",
+      "target_text": "../../blobs/b030f63aecc61cbaf2316a7b6401254f4312df74"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/chat_template.jinja",
+      "target_text": "../../blobs/dc7bb11927d29f653ba2740f2db2c688fd77592f"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+      "target_text": "../../blobs/8fb5a4a03376ab5a12afd94b4ed93da61edf5b1c"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/generation_config.json",
+      "target_text": "../../blobs/86f91466555bd40e3de0b1edee3d5d82f4ccdbfe"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model-00000-of-00002.safetensors",
+      "target_text": "../../blobs/16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model-00001-of-00002.safetensors",
+      "target_text": "../../blobs/4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model-00002-of-00002.safetensors",
+      "target_text": "../../blobs/a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/model.safetensors.index.json",
+      "target_text": "../../blobs/ae08521471ab125be4af84d0e51ecfc245830119"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/special_tokens_map.json",
+      "target_text": "../../blobs/73bd12e55e2004cdfff088f85092b39dba2ccdd0"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/tokenizer.json",
+      "target_text": "../../blobs/0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/tokenizer_config.json",
+      "target_text": "../../blobs/c021cddb0a9dd35b1bf83a9f145be2d9b3757891"
+    }
+  ],
+  "metadata_read_errors": [],
+  "roots": [
+    {
+      "output": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1",
+      "output_directory_exists": true,
+      "logical_regular_file_bytes": 13804650661,
+      "unique_inode_regular_file_bytes": 13804650661,
+      "regular_file_entries": 71,
+      "symlink_lstat_bytes": 1140,
+      "unique_bytes_scope": "Incremental device/inode uniqueness in fixed root order; global total deduplicates both roots."
+    },
+    {
+      "output": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2",
+      "output_directory_exists": true,
+      "logical_regular_file_bytes": 13857457413,
+      "unique_inode_regular_file_bytes": 13857457413,
+      "regular_file_entries": 237,
+      "symlink_lstat_bytes": 1140,
+      "unique_bytes_scope": "Incremental device/inode uniqueness in fixed root order; global total deduplicates both roots."
+    }
+  ],
+  "largest_unique_files": [
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/blobs/3f/3f05b8460cc6c36fa6d570fe4b6e74b49a29620f29264c82a02cf4ea5136f10c",
+      "bytes": 4798702184
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/blobs/3f/3f05b8460cc6c36fa6d570fe4b6e74b49a29620f29264c82a02cf4ea5136f10c",
+      "bytes": 4798702184
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/blobs/01/01e8ee0bed82226ac31d791bb587136cc8abaeaa308b909f00f738561f6f57a0",
+      "bytes": 4792272488
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/blobs/01/01e8ee0bed82226ac31d791bb587136cc8abaeaa308b909f00f738561f6f57a0",
+      "bytes": 4792272488
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/blobs/83/83619e36cf07cf941b551b1a528bab563148591ae4e52b38030bc557d383be7c",
+      "bytes": 4170342232
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/blobs/83/83619e36cf07cf941b551b1a528bab563148591ae4e52b38030bc557d383be7c",
+      "bytes": 4170342232
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/hub/blobs/c5/c55846686d68918bb333fea55bb0c66fba7ff4aa4b2c3f34145a521ddf4050c6",
+      "bytes": 27868174
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90/tokenizer.json",
+      "bytes": 27868174
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub/blobs/c5/c55846686d68918bb333fea55bb0c66fba7ff4aa4b2c3f34145a521ddf4050c6",
+      "bytes": 27868174
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90/adapter_model.safetensors",
+      "bytes": 15951000
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/xet/logs/xet_20261207T152533130+0000_152.log",
+      "bytes": 2987664
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/xet/logs/xet_20261207T145736100+0000_145.log",
+      "bytes": 2986767
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/dataset/train.jsonl",
+      "bytes": 2811564
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/dataset/train.jsonl",
+      "bytes": 2811564
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1/cache/datasets/json/default-1d696189a7cbfff6/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "bytes": 2686920
+    },
+    {
+      "path": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/datasets/json/default-857af5de37cf491d/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "bytes": 2686920
+    }
+  ],
+  "model_calls": 0,
+  "model_content_reads": 0,
+  "mutations_or_volume_commits": 0,
+  "cleanup_authorized": false,
+  "invoice_cost_usd": null,
+  "scope": "Combined old failed and corrected entire outputs plus outside log/receipt siblings; original receipts remain unchanged.",
+  "observed_end_utc": "2026-12-07T15:30:53.212685+00:00",
+  "wall_seconds": 2.1597308820000003,
+  "combined_within32GiB_planning_hold": true,
+  "postrun_gate": "Preserve every file and report root before further discretionary commitments if above32GiB; no deletion.",
+  "limitations": [
+    "No symlink target traversal or file-content reads; only terminal receipt metadata is parsed.",
+    "Logical bytes count regular-file paths; unique bytes deduplicate device/inode within this combined addition.",
+    "Observable bytes do not establish backing-store deduplication, billing allocation or an invoice."
+  ]
+}

@@ -65,15 +65,21 @@ an output inside the checkout, an existing output and an unregistered seed.
 Its resolved configuration equals the frozen candidate A apart from data/output
 relocation. An initial cold command failed before optimizer updates because its
 old long persistent `TMPDIR` exceeded the AF_UNIX path limit. That attempt and
-its cache remain retained. The short-local-IPC correction requires the targeted
-official-image CPU regression and a separate fresh end-to-end validation before
-the corrected full command is called verified.
+its cache remain retained. The short-local-IPC correction passed the targeted
+official-image CPU regression and one fresh cold H200 delivery: all 720 masks,
+90 seed-17 updates and weight/configuration bytes identical to canonical seed17.
+The full host command took 345.850 seconds; its subprocess took 303.994 seconds.
+This measured delivery adds no held-out response or independent scientific
+replicate and does not guarantee another machine's runtime.
 
 This command reproduces training, without opening held-out gold for evaluation
 or adding another independent experimental repeat. Use
 `competition.gpu_evidence_reproduce` for fresh native base/adapter evaluation
-after the completed release protocol binds the exact artifacts. The public
-model/data revisions and final release protocol remain pending.
+with `--release-protocol competition/assets/gpu_evidence_release.json`. The
+protocol binds the exact artifacts; public model/data revisions and anonymous
+file/hash/metadata checks remain pending approved publication. Full anonymous
+cold-inference replay remains an unperformed limitation; no further model job is
+planned or reserved.
 
 The corpus contains no real X/news body, real provider quote or historical
 price label. The learning result concerns controlled GPU evidence grounding

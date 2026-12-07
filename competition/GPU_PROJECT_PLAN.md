@@ -1,8 +1,9 @@
 # GPU evidence grounding and seven-day forecasting
 
 Updated December 7, 2026. The registered GPT-OSS grounding study is complete.
-Its separate six-pass clean reproduction matched the original scores and interval;
-remaining engineering checks and public release are pending.
+Its separate six-pass clean reproduction matched the original scores and interval.
+The corrected fresh-cache training command also completed all 90 steps and
+reproduced the original seed-17 adapter bytes. Public release remains pending.
 The [machine-readable plan](gpu_research_plan.json) records the current state.
 
 The project has two distinct questions. First, does Halo post-training improve
@@ -170,6 +171,21 @@ smoke engineering did not improve its one development forecast comparison.
 
 ## Real data and historical-vintage audit
 
+The separate offline reader-to-signal bridge transports price claims into
+review-pending records, with typed abstentions and rejections. It preserves the
+raw prompt/prediction, model and adapter hashes, collector records, exact quote
+offsets, units, contract identity and declared source clocks. Every declared reader-visible
+source must pass integrity and cutoff checks, including uncited sources. Literal
+quote presence does not establish that the quote supports a model's price claim.
+Unknown rights and semantic support still require independent review.
+
+This new engineering component performs no inference, event classification,
+qualification or forecast issuance. It is separate from the frozen experiment
+and locked price-only workers. It does not turn the trained reader into a social
+forecaster. Its 19 targeted tests and Ruff passed in the pinned official image,
+without GPU or external-source calls. Its interface and limitations are documented in
+[GPU_READER_SIGNAL_BRIDGE.md](GPU_READER_SIGNAL_BRIDGE.md).
+
 The retained audit contains 489,641 price candidates and 2,266 evidence candidates.
 Three archived evidence bodies passed the evidence audit, but strict historical
 price/evidence forecast joins remain zero. Counts are not usable training
@@ -263,7 +279,9 @@ allowance. Mini reserves another $3; provider history, native monitoring and the
 shared clock reserve $16. Known selected retained caches/artifacts total 44.724 GiB;
 nine-month storage at $0.15/GiB-month reserves about $60.38. A separate 32 GiB
 planning hold for the combined failed and corrected cold outputs reserves
-$43.20, subject to actual postrun measurement. The failed optional timestamp prototype holds $1 and has no future
+$43.20. Their completed no-follow inventory measured 25.762 GiB of regular
+files across both outputs and sibling receipts/logs, within that combined hold;
+all failed-run files remain intact. The failed optional timestamp prototype holds $1 and has no future
 service commitment. Together these modeled holds total $191.93 of $200.
 
 These are conservative planning amounts, not invoices, an account-wide storage
@@ -287,7 +305,11 @@ CPU preparation passed. The initial cold command downloaded its public base
 weights, then failed before optimizer updates when a long scratch TMPDIR
 exceeded the Unix-socket path limit. The 12.8566 GiB output remains intact. A
 short-local-IPC fix passed actual Manager/map2, 720-mask and fault-guard checks
-in the official image; one corrected fresh GPU validation remains pending. The exact six-pass
+in the official image. One corrected fresh GPU run then completed all 720 rows
+and 90 optimizer steps, with weights and configuration byte-identical to the
+original seed-17 adapter. Its host command took 345.850 seconds; this is a
+training-portability check, with no new held-out evaluation or primary replicate.
+Both cold outputs remain retained. The exact six-pass
 model evaluation completed from a fresh clean source clone with all three
 adapters, all 480 rows/pass and the frozen native path. All per-seed scores,
 the aggregate and its family interval matched the original result. This replay

@@ -1,0 +1,24 @@
+{
+  "schema_version": "gpu-evidence-short-local-ipc-preflight-v1",
+  "strategy": "Unique real short local /tmp directory for process control; persistent explicit Hugging Face caches.",
+  "local_process_control_temp": "/tmp/halo-ev.dooWVl0l",
+  "local_realpath": "/tmp/halo-ev.dooWVl0l",
+  "local_is_symlink": false,
+  "local_path_bytes": 21,
+  "persistent_run_directory": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2",
+  "persistent_run_directory_bytes": 143,
+  "persistent_cache_paths": {
+    "HF_HOME": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache",
+    "HF_HUB_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub",
+    "HUGGINGFACE_HUB_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub",
+    "TRANSFORMERS_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/hub",
+    "HF_DATASETS_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/cache/datasets"
+  },
+  "manager_transport": "AF_UNIX",
+  "before_dataset_preparation_and_model_weights": true,
+  "manager_address": "/tmp/halo-ev.dooWVl0l/pymp-rykl1ptp/listener-_l047hj2",
+  "manager_address_bytes": 53,
+  "manager_roundtrip": true,
+  "status": "passed",
+  "explicit_socket_roundtrip": true
+}

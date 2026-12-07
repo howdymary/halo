@@ -1,0 +1,97 @@
+{
+  "schema_version": "gpu-evidence-corrected-cold-command-completion-v2",
+  "recorded_at": "2026-12-07T15:33:01.290Z",
+  "scope": "Single separately reviewed pre-update IPC packaging correction. No held-out generation, new scientific replicate, selection or canonical replacement.",
+  "modal_sdk": {
+    "version": "1.6.4",
+    "evidence": "Existing successful modal --version output, tool chunk0a9ac4; no update or new version job."
+  },
+  "source_commit": "4c08941cd019dba4e388667832e5af7fbc1d22f2",
+  "source_script_sha256": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+  "status": "completed",
+  "CLI_exit_code": 0,
+  "started_at": "2026-12-07T15:24:20.286347+00:00",
+  "finished_at": "2026-12-07T15:29:25.568538+00:00",
+  "host_log_opened_at": "2026-12-07T15:23:43.852Z",
+  "host_CLI_closed_at": "2026-12-07T15:29:29.707Z",
+  "host_CLI_wall_seconds": 345.849851291,
+  "function_wall_seconds": 306.226987986,
+  "subprocess_wall_seconds": 303.993901954,
+  "invoice_cost_usd": null,
+  "recipe_and_training_proof": {
+    "optimizer_seed": 17,
+    "dataset_seed": 17,
+    "rows": 720,
+    "train_sha256": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "recipe_source_sha256": "8d0a5e4b82b54f07dc9090808f07c036977c86457c585b9c9ec799c2b4e128a6",
+    "template_sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+    "audit_rows": 720,
+    "full_rows_fit_without_truncation": true,
+    "all_prompt_tokens_excluded_from_supervision": true,
+    "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "optimizer_steps": 90,
+    "max_steps": 90,
+    "epoch": 1,
+    "adapter": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2/adapter/checkpoint-90",
+    "actual_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+    "actual_config_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+    "canonical_weight_bytes_equal": true,
+    "canonical_config_bytes_equal": true,
+    "canonical_artifact_replaced": false,
+    "new_held_out_responses": 0
+  },
+  "IPC": {
+    "status": "passed",
+    "real_short_local_path": true,
+    "local_path_bytes": 21,
+    "persistent_output_path_bytes": 143,
+    "manager_address_bytes": 53,
+    "manager_roundtrip": true,
+    "explicit_socket_roundtrip": true,
+    "before_dataset_preparation_and_model_weights": true
+  },
+  "archive": {
+    "status": "completed",
+    "original_command_exit_code": 0,
+    "entries": 4,
+    "copied_regular_entries": 0,
+    "explicit_deletions": false,
+    "transient_socket_persistence_promised": false
+  },
+  "retention": {
+    "logical_regular_file_bytes": 27662108074,
+    "unique_inode_regular_file_bytes": 27662108074,
+    "combined_unique_gib": 25.762345710769296,
+    "regular_file_entries": 308,
+    "unique_regular_files": 308,
+    "duplicate_inode_entries": 0,
+    "symlink_entries_not_followed": 36,
+    "symlink_lstat_bytes": 2280,
+    "metadata_read_errors": [],
+    "roots": [
+      {
+        "output": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1",
+        "output_directory_exists": true,
+        "logical_regular_file_bytes": 13804650661,
+        "unique_inode_regular_file_bytes": 13804650661,
+        "regular_file_entries": 71,
+        "symlink_lstat_bytes": 1140,
+        "unique_bytes_scope": "Incremental device/inode uniqueness in fixed root order; global total deduplicates both roots."
+      },
+      {
+        "output": "/mnt/halo/portable-training-command/corrected-ipc-preupdate-validation-deliberately-long-output-path-seed17-v2",
+        "output_directory_exists": true,
+        "logical_regular_file_bytes": 13857457413,
+        "unique_inode_regular_file_bytes": 13857457413,
+        "regular_file_entries": 237,
+        "symlink_lstat_bytes": 1140,
+        "unique_bytes_scope": "Incremental device/inode uniqueness in fixed root order; global total deduplicates both roots."
+      }
+    ],
+    "within_combined32GiB": true,
+    "all_files_retained": true
+  },
+  "active_auxiliary_GPUs": 0,
+  "further_GPU_calls_queued": false,
+  "public_publication_authorized": false
+}
