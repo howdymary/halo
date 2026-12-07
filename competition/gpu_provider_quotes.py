@@ -222,27 +222,27 @@ def _decoded_body(body: bytes, encoding: str, *, max_bytes: int = 4_000_000) -> 
     return decoded
 
 
-def retain_response(directory: Path, response: dict) -> tuple[dict, dict | None]:
+def retain_response(directory: Path, response: dict, *, save=_save_once) -> tuple[dict, dict | None]:
     """Bind immutable wire/decoded bodies to the capture receipt before parsing."""
     receipt = {key: value for key, value in response.items() if key != "body"}
     body = response["body"]
     digest = hashlib.sha256(body).hexdigest()
     receipt.update({"body_sha256": digest, "raw_file": "raw/" + digest + ".bin", "wire_bytes": len(body)})
-    _save_once(directory / receipt["raw_file"], body)
+    save(directory / receipt["raw_file"], body)
     parsed = None
     if receipt.get("complete") and receipt.get("http_status") == 200:
         try:
             decoded = _decoded_body(body, receipt.get("headers", {}).get("Content-Encoding", ""))
             decoded_hash = hashlib.sha256(decoded).hexdigest()
             receipt.update({"decoded_body_sha256": decoded_hash, "decoded_file": "decoded/" + decoded_hash + ".json"})
-            _save_once(directory / receipt["decoded_file"], decoded)
+            save(directory / receipt["decoded_file"], decoded)
             parsed = _decode(decoded)
             if not isinstance(parsed, dict):
                 raise ValueError("Provider response must be a JSON object")
         except (ValueError, OSError, EOFError, UnicodeError, RecursionError) as error:
             receipt["parse_error"] = type(error).__name__
             parsed = None
-    _save_once(directory / "receipts" / (_digest(receipt) + ".json"), _encode(receipt) + b"\n")
+    save(directory / "receipts" / (_digest(receipt) + ".json"), _encode(receipt) + b"\n")
     return receipt, parsed
 
 
@@ -607,7 +607,7 @@ def _mark_ambiguous(rows: list[dict]) -> None:
 
 
 def collect_provider_quotes(
-    root: Path, *, providers: str = "both", azure_max_pages: int = 2, fetch=fetch_source
+    root: Path, *, providers: str = "both", azure_max_pages: int = 2, fetch=fetch_source, save=_save_once
 ) -> dict:
     """Capture bounded Azure/AWS/Lium candidates; both retains its Azure/AWS-only meaning."""
     if (
@@ -635,7 +635,7 @@ def collect_provider_quotes(
                 if next_url in seen:
                     raise ValueError("Azure continuation cycle")
                 seen.add(next_url)
-                receipt, payload = retain_response(directory, fetch(next_url))
+                receipt, payload = retain_response(directory, fetch(next_url), save=save)
                 receipts.append(receipt)
                 if payload is None:
                     raise ValueError("Azure response missing or invalid; inspect retained receipt")
@@ -663,7 +663,7 @@ def collect_provider_quotes(
         rows.extend(azure_rows)
     if include_aws:
         try:
-            receipt, payload = retain_response(directory, fetch(AWS_COMPACT_URL))
+            receipt, payload = retain_response(directory, fetch(AWS_COMPACT_URL), save=save)
             receipts.append(receipt)
             if payload is None:
                 raise ValueError("AWS response missing or invalid; inspect retained receipt")
@@ -674,7 +674,7 @@ def collect_provider_quotes(
     if include_lium:
         lium_inventory = {"status": "not_parsed", "captured_node_ids": None}
         try:
-            receipt, payload = retain_response(directory, fetch(LIUM_URL))
+            receipt, payload = retain_response(directory, fetch(LIUM_URL), save=save)
             receipts.append(receipt)
             lium_inventory.update(
                 {
@@ -705,7 +705,7 @@ def collect_provider_quotes(
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
             lium_inventory["status"] = "source_normalization_rejected"
             errors.append({"provider": "lium", "reason": type(error).__name__, "detail": str(error)})
-        _save_once(directory / "lium-source-manifest.json", _encode(lium_inventory) + b"\n")
+        save(directory / "lium-source-manifest.json", _encode(lium_inventory) + b"\n")
     _mark_ambiguous(rows)
     summary = {
         "schema_version": 1,
@@ -733,9 +733,9 @@ def collect_provider_quotes(
         "errors": errors,
         "locked_study_modified": False,
     }
-    _save_once(directory / "quote-candidates.jsonl", b"".join(_encode(row) + b"\n" for row in rows))
-    _save_once(directory / "capture.json", _encode(summary) + b"\n")
-    _save_once(
+    save(directory / "quote-candidates.jsonl", b"".join(_encode(row) + b"\n" for row in rows))
+    save(directory / "capture.json", _encode(summary) + b"\n")
+    save(
         directory / "registration-proposal.json",
         _encode(
             {
