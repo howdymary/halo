@@ -1,0 +1,40 @@
+# Candidate native Halo runtime gate, adapted from the shipped Mini one-GPU SFT recipe.
+# The launcher pins the Hub revision and replaces dataset/output paths before execution.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+dataset: /mnt/halo/grounding-gate/train.jsonl
+conversation_field: messages
+reasoning_effort_field: native_reasoning_effort
+assistant_message_template: "<|message_model|>"
+train_on_completions_only: true
+dataset_num_proc: 2
+packing: true
+max_length: 4096
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: constant
+warmup_steps: 0
+max_steps: 2
+seed: 17
+data_seed: 17
+bf16: true
+output_dir: /mnt/halo/grounding-gate/adapter
+save_strategy: steps
+save_steps: 2
+save_total_limit: 1
+eval_strategy: "no"
+generate_eval_examples: false
+save_only_model: true
+logging_steps: 1
+report_to: none

@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "specification_version": "provider-direct-specs-review-v1",
+  "reviewed_at": "2026-12-07T08:23:05Z",
+  "status": "draft_source_qualification_and_registration_proposal",
+  "approved_for_automatic_qualification": false,
+  "locked_study_modified": false,
+  "review_scope": "Provider-native source and specification evidence, separate from the index-derived locked pilot. Current documents and captures establish no historical availability before actual retention.",
+  "evidence_sources": [
+    {
+      "source_id": "azure-nc-a100",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nca100v4-series",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "50f27c645b1904153af6a1795e5e30fbe5985f188d187025959c74bde63bb6f2",
+      "private_body_path": "work/provider-spec-evidence/azure-nc-a100.body",
+      "quote_spans": [
+        "Nvidia PCIe A100 GPU (80GB)",
+        "Standard\\_NC24ads\\_A100\\_v4 | 1 | 80",
+        "Standard\\_NC48ads\\_A100\\_v4 | 2 | 160",
+        "Standard\\_NC96ads\\_A100\\_v4 | 4 | 320"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "azure-nd-a100-40",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ndasra100v4-series",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "363472931489c2b60c9de44969e4687522863a06177023607dda363d38aae847",
+      "private_body_path": "work/provider-spec-evidence/azure-nd-a100-40.body",
+      "quote_spans": [
+        "eight NVIDIA Ampere A100 40GB Tensor Core GPUs",
+        "Standard\\_ND96asr\\_v4"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "azure-ndm-a100-80",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ndma100v4-series",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "3cb562ce7748c051ea864f99e96c9376ae369036c3967b55fb2612dda6d09942",
+      "private_body_path": "work/provider-spec-evidence/azure-ndm-a100-80.body",
+      "quote_spans": [
+        "eight NVIDIA Ampere A100 80GB Tensor Core GPUs",
+        "Standard\\_ND96amsr\\_A100\\_v4"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "azure-nd-h100",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ndh100v5-series",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "23a01d2e4ba725b69c821162ecff1a3f10fa5b35af43a0d01edd00af5f354d6a",
+      "private_body_path": "work/provider-spec-evidence/azure-nd-h100.body",
+      "quote_spans": [
+        "eight NVIDIA H100 Tensor Core GPUs",
+        "Nvidia H100 GPU (80GB)",
+        "Standard\\_ND96isr\\_H100\\_v5"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "aws-accelerated",
+      "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "cd15806226b3e9004def860d36c735c1121338f779b5ba2cdecd17908c93e130",
+      "private_body_path": "work/provider-spec-evidence/aws-accelerated.body",
+      "quote_spans": [
+        "8 x NVIDIA A100 GPU",
+        "8 x NVIDIA H100 GPU",
+        "320 GiB (8 x 40 GiB)",
+        "640 GiB (8 x 80 GiB)"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "aws-ondemand",
+      "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "aac7e5d9273c74cb5272a220e37db4171e97eacdc43193dc5c937ac753871dd1",
+      "private_body_path": "work/provider-spec-evidence/aws-ondemand.body",
+      "quote_spans": [
+        "Pricing is per instance-hour consumed for each instance"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "aws-default-tenancy",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
+      "retrieved_at": "2026-12-07T08:23:30Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "53dcfe52d2da2b12a2784748e5cb4c7871e100c449eaf42910ea38ea21c2240e",
+      "private_body_path": "work/provider-spec-evidence/aws-default-tenancy.body",
+      "quote_spans": [
+        "By default, EC2 instances run on shared tenancy hardware."
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "aws-tax",
+      "url": "https://aws.amazon.com/ec2/faqs/",
+      "retrieved_at": "2026-12-07T08:23:30Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "c61e78cec6621f73bfb2c8c4b4876e0fb23a9701d3551b2d76137994930a7c20",
+      "private_body_path": "work/provider-spec-evidence/aws-tax.body",
+      "quote_spans": [
+        "our prices are exclusive of applicable taxes and duties"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "azure-retail-api",
+      "url": "https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices",
+      "retrieved_at": "2026-12-07T08:23:30Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "19604959ce47d1e745b605e8082e2a457d94593d58113114dde4a192b547ea7b",
+      "private_body_path": "work/provider-spec-evidence/azure-retail-api.body",
+      "quote_spans": [
+        "How usage is measured for the service"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "lium-nodes-doc",
+      "url": "https://docs.lium.io/developers/public-nodes-feed",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "1f086db83286ee46de6f9e48b7c26a5bf76c47ec4f01b34448e02fe9715c27cd",
+      "private_body_path": "work/provider-spec-evidence/lium-nodes-doc.body",
+      "quote_spans": [
+        "USD per hour",
+        "Smallest order accepted on this node",
+        "VRAM per GPU",
+        "Only `id` and `rent_url` are always set."
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "lium-pricing-doc",
+      "url": "https://docs.lium.io/developers/pricing-feed",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "2d2c8cba3364df050ad4eb54da0640884000ebb9a46e207f13f720c351305085",
+      "private_body_path": "work/provider-spec-evidence/lium-pricing-doc.body",
+      "quote_spans": [
+        "USD per GPU-hour",
+        "no live offer",
+        "build per-model prices from the nodes feed alone"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    },
+    {
+      "source_id": "lium-terms",
+      "url": "https://lium.io/terms",
+      "retrieved_at": "2026-12-07T08:18:10Z",
+      "retrieval_basis": "bounded_https_body_retained",
+      "body_sha256": "14295d751697282af34fb73bbd505a05022e70b26ed34fae6774e3f7409b69c5",
+      "private_body_path": "work/provider-spec-evidence/lium-terms.body",
+      "quote_spans": [
+        "a per-hour price metered per second",
+        "Lium keeps the rights to the Service and its software"
+      ],
+      "review_status": "primary_source_checked_independent_review_pending"
+    }
+  ],
+  "first_capture": {
+    "path": "/mnt/halo/provider-quotes/provider-direct-quotes-v1/capture-20261207T080809913088Z",
+    "http_requests": 2,
+    "candidate_rows": 39,
+    "azure_rows": 36,
+    "aws_rows": 3,
+    "native_on_demand_candidates": 3,
+    "forecast_eligible_rows": 0,
+    "source_hashes": {
+      "azure": "9200be2842c2a6321aaf95c9e8e3454ec0cdc7c38ba0edbf6d88d20334174888",
+      "aws_wire": "01d2b6c83ef84f0e42ce142e50b4f31d71caea1a10403eda01ab1f88cb887cbf",
+      "aws_decoded": "05e2c62e67a2d62c98155407160e593e6f9b9d8d1f2e13830b85957a592386f5"
+    }
+  },
+  "azure_specs": [
+    {
+      "provider": "azure",
+      "arm_sku": "Standard_NC24ads_A100_v4",
+      "region": "eastus",
+      "gpu_count": 1,
+      "gpu_model": "NVIDIA A100 PCIe",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GB_as_documented"
+      },
+      "specification_sources": [
+        "azure-nc-a100"
+      ],
+      "native_price_unit": "1 Hour",
+      "currency": "USD",
+      "unit_basis": "retained_Virtual_Machines_meter_and_exact_ARM_SKU",
+      "tenancy": "not_reported_in_retained_meter",
+      "normalization_rule": "Only a reviewed VM-instance-hour meter may be divided by explicit GPUs per VM.",
+      "forecast_eligible": false,
+      "retained_native_linux_hourly_quote": "3.673",
+      "conditional_usd_per_gpu_hour": "3.673",
+      "native_product_name": "NCads A100 v4 Series Linux"
+    },
+    {
+      "provider": "azure",
+      "arm_sku": "Standard_NC48ads_A100_v4",
+      "region": "eastus",
+      "gpu_count": 2,
+      "gpu_model": "NVIDIA A100 PCIe",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GB_as_documented"
+      },
+      "specification_sources": [
+        "azure-nc-a100"
+      ],
+      "native_price_unit": "1 Hour",
+      "currency": "USD",
+      "unit_basis": "retained_Virtual_Machines_meter_and_exact_ARM_SKU",
+      "tenancy": "not_reported_in_retained_meter",
+      "normalization_rule": "Only a reviewed VM-instance-hour meter may be divided by explicit GPUs per VM.",
+      "forecast_eligible": false,
+      "retained_native_linux_hourly_quote": "7.346",
+      "conditional_usd_per_gpu_hour": "3.673",
+      "native_product_name": "NCads A100 v4 Series Linux"
+    },
+    {
+      "provider": "azure",
+      "arm_sku": "Standard_NC96ads_A100_v4",
+      "region": "eastus",
+      "gpu_count": 4,
+      "gpu_model": "NVIDIA A100 PCIe",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GB_as_documented"
+      },
+      "specification_sources": [
+        "azure-nc-a100"
+      ],
+      "native_price_unit": "1 Hour",
+      "currency": "USD",
+      "unit_basis": "retained_Virtual_Machines_meter_and_exact_ARM_SKU",
+      "tenancy": "not_reported_in_retained_meter",
+      "normalization_rule": "Only a reviewed VM-instance-hour meter may be divided by explicit GPUs per VM.",
+      "forecast_eligible": false,
+      "retained_native_linux_hourly_quote": "14.692",
+      "conditional_usd_per_gpu_hour": "3.673",
+      "native_product_name": "NCads A100 v4 Series Linux"
+    },
+    {
+      "provider": "azure",
+      "arm_sku": "Standard_ND96asr_v4",
+      "region": "eastus",
+      "gpu_count": 8,
+      "gpu_model": "NVIDIA A100 Tensor Core",
+      "memory_per_gpu": {
+        "value": 40,
+        "unit": "GB_as_documented"
+      },
+      "specification_sources": [
+        "azure-nd-a100-40"
+      ],
+      "native_price_unit": "1 Hour",
+      "currency": "USD",
+      "unit_basis": "retained_Virtual_Machines_meter_and_exact_ARM_SKU",
+      "tenancy": "not_reported_in_retained_meter",
+      "normalization_rule": "Only a reviewed VM-instance-hour meter may be divided by explicit GPUs per VM.",
+      "forecast_eligible": false,
+      "native_product_name": "Virtual Machines NDasr A100 v4 Series",
+      "plain_linux_status": "not_explicit_in_product_name",
+      "retain_as_candidate_only": true
+    },
+    {
+      "provider": "azure",
+      "arm_sku": "Standard_ND96amsr_A100_v4",
+      "region": "eastus",
+      "gpu_count": 8,
+      "gpu_model": "NVIDIA A100 Tensor Core",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GB_as_documented"
+      },
+      "specification_sources": [
+        "azure-ndm-a100-80"
+      ],
+      "native_price_unit": "1 Hour",
+      "currency": "USD",
+      "unit_basis": "retained_Virtual_Machines_meter_and_exact_ARM_SKU",
+      "tenancy": "not_reported_in_retained_meter",
+      "normalization_rule": "Only a reviewed VM-instance-hour meter may be divided by explicit GPUs per VM.",
+      "forecast_eligible": false,
+      "capture_status": "new_v2_target_not_in_first_capture",
+      "plain_linux_status": "requires_exact_current_meter_review"
+    },
+    {
+      "provider": "azure",
+      "arm_sku": "Standard_ND96isr_H100_v5",
+      "region": "eastus",
+      "gpu_count": 8,
+      "gpu_model": "NVIDIA H100 Tensor Core",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GB_as_documented"
+      },
+      "specification_sources": [
+        "azure-nd-h100"
+      ],
+      "native_price_unit": "1 Hour",
+      "currency": "USD",
+      "unit_basis": "retained_Virtual_Machines_meter_and_exact_ARM_SKU",
+      "tenancy": "not_reported_in_retained_meter",
+      "normalization_rule": "Only a reviewed VM-instance-hour meter may be divided by explicit GPUs per VM.",
+      "forecast_eligible": false,
+      "native_product_name": "Virtual Machines NDsr H100 v5 Series",
+      "plain_linux_status": "not_explicit_in_product_name",
+      "retain_as_candidate_only": true
+    }
+  ],
+  "azure_legacy_ambiguity": {
+    "arm_sku": "Standard_ND96asr_A100_v4",
+    "status": "quarantine_unresolved_native_meter_alias",
+    "gpu_count": null,
+    "memory_per_gpu": null,
+    "never_assign_80gb_automatically": true,
+    "observed_meter_name": "ND96asrA100v4_NU",
+    "observed_product_name": "Virtual Machines NDasr A100 v4 Series",
+    "observed_base_meter_id": "280e066b-8e9f-5726-b721-1235594b81d3",
+    "observed_base_sku_id": "DZH318Z0DS6T/001T",
+    "observed_base_hourly_quote": "27.197",
+    "comparison_documented_40gb_meter_id": "7ab89625-d53b-5565-b631-34751eef82be",
+    "comparison_documented_40gb_sku_id": "DZH318Z0DS6T/0006",
+    "comparison_quote": "27.197",
+    "conclusion": "Different native meter IDs with similar names/prices do not prove equivalence. The documented80GB SKU contains amsr, not asr; preserve legacy rows without merging or assigning a variant."
+  },
+  "aws_specs": [
+    {
+      "instance": "p4d.24xlarge",
+      "gpu_count": 8,
+      "gpu_model": "NVIDIA A100",
+      "memory_per_gpu": {
+        "value": 40,
+        "unit": "GiB_as_documented"
+      },
+      "marketing_variant": "A100 40GB",
+      "provider": "aws",
+      "region": "us-east-1",
+      "specification_sources": [
+        "aws-accelerated"
+      ],
+      "compact_payload_currency": "USD",
+      "compact_payload_os": "Linux",
+      "compact_payload_preinstalled_software": "NA",
+      "compact_payload_license": "No License required",
+      "compact_payload_billing_unit": null,
+      "compact_payload_tenancy": null,
+      "unit_source": "aws-ondemand",
+      "default_tenancy_source": "aws-default-tenancy",
+      "binding_status": "Generic EC2 hourly/default-shared statements do not yet prove the compact CDN endpoint uses that exact tenancy/unit variant.",
+      "forecast_eligible": false
+    },
+    {
+      "instance": "p4de.24xlarge",
+      "gpu_count": 8,
+      "gpu_model": "NVIDIA A100",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GiB_as_documented"
+      },
+      "marketing_variant": "A100 80GB",
+      "provider": "aws",
+      "region": "us-east-1",
+      "specification_sources": [
+        "aws-accelerated"
+      ],
+      "compact_payload_currency": "USD",
+      "compact_payload_os": "Linux",
+      "compact_payload_preinstalled_software": "NA",
+      "compact_payload_license": "No License required",
+      "compact_payload_billing_unit": null,
+      "compact_payload_tenancy": null,
+      "unit_source": "aws-ondemand",
+      "default_tenancy_source": "aws-default-tenancy",
+      "binding_status": "Generic EC2 hourly/default-shared statements do not yet prove the compact CDN endpoint uses that exact tenancy/unit variant.",
+      "forecast_eligible": false
+    },
+    {
+      "instance": "p5.48xlarge",
+      "gpu_count": 8,
+      "gpu_model": "NVIDIA H100",
+      "memory_per_gpu": {
+        "value": 80,
+        "unit": "GiB_as_documented"
+      },
+      "marketing_variant": "H100 80GB",
+      "provider": "aws",
+      "region": "us-east-1",
+      "specification_sources": [
+        "aws-accelerated"
+      ],
+      "compact_payload_currency": "USD",
+      "compact_payload_os": "Linux",
+      "compact_payload_preinstalled_software": "NA",
+      "compact_payload_license": "No License required",
+      "compact_payload_billing_unit": null,
+      "compact_payload_tenancy": null,
+      "unit_source": "aws-ondemand",
+      "default_tenancy_source": "aws-default-tenancy",
+      "binding_status": "Generic EC2 hourly/default-shared statements do not yet prove the compact CDN endpoint uses that exact tenancy/unit variant.",
+      "forecast_eligible": false
+    }
+  ],
+  "aws_remaining_proof": {
+    "hourly_instance_unit_general_documented": true,
+    "default_shared_tenancy_general_documented": true,
+    "exact_compact_endpoint_binding_verified": false,
+    "pricing_page_html_observation": "Official pricing HTML embeds c0.b0.p.awsstatic.com/#/ec2/on-demand-plan and uses the meteredUnitMaps origin elsewhere, but the inspected body does not identify the compact ec2-ondemand-without-sec-sel route or its tenancy selector.",
+    "next_step": "Retain reviewed widget/config evidence binding this exact compact route to per-instance-hour shared Linux pricing, or use a bounded exact-product official Price List source with explicit terms.",
+    "tax_basis": "AWS FAQ states ordinary prices exclude applicable taxes, subject to stated exceptions; capture jurisdiction-neutral advertised rate, not a customer invoice."
+  },
+  "lium_contract": {
+    "status": "official_public_feed_contract_verified_proposal_only",
+    "endpoint": "https://lium.io/api/public/v1/nodes",
+    "authentication": "none",
+    "price_semantics": "current_advertised_provider_ask_not_realized_transaction",
+    "currency": "USD",
+    "native_unit": "USD/GPU-hour",
+    "unit_sources": [
+      "lium-nodes-doc",
+      "lium-pricing-doc"
+    ],
+    "price_field": "price_per_gpu_hour",
+    "gpu_count_field": "gpu_count",
+    "gpu_memory_field": "gpu_memory_gb",
+    "minimum_allocation_field": "min_rentable_gpu_count",
+    "minimum_allocation_semantics": "minimum_GPU_order_not_a_divisor_of_per_GPU_price",
+    "stable_identity_field": "id",
+    "availability_fields": [
+      "available_now",
+      "available_gpu_count"
+    ],
+    "tier_values": [
+      "secure",
+      "spot"
+    ],
+    "spot_semantics": "provider_may_reclaim_node",
+    "location_fields": [
+      "country_code",
+      "region",
+      "region_name",
+      "city"
+    ],
+    "all_fields_except_id_and_rent_url_optional": true,
+    "generated_at_semantics": "feed_snapshot_build_time",
+    "last_verified_at_semantics": "last_successful_node_validator_pass_not_price_publication_or_quote_history",
+    "access_and_public_listing": {
+      "explicitly_invited": true,
+      "scope": "listing_live_prices_availability_and_rent_links",
+      "source": "lium-nodes-doc"
+    },
+    "rights": {
+      "model_training": null,
+      "full_raw_body_redistribution": null,
+      "factual_public_listing": "documented_for_live_feed",
+      "terms_source": "lium-terms"
+    },
+    "billing_terms": {
+      "metered_per_second": true,
+      "minimum_rental_duration": "none_per_pricing_FAQ",
+      "renter_prepaid_balance_required": true,
+      "no_rental_or_account_creation_authorized_by_this_proposal": true
+    },
+    "excluded_from_price_truth": [
+      "reference_price_when_no_available_offer",
+      "rented_or_unavailable_node_as_rentable_quote",
+      "unknown_availability",
+      "source_stale_or_missing_generated_at",
+      "missing_exact_GPU_variant_memory_tier_location_or_minimum_order"
+    ],
+    "raw_quote_collection_performed_by_this_review": false
+  },
+  "v2_capture_proposal": {
+    "version": "provider-direct-quotes-v2",
+    "preserve_v1_captures": true,
+    "keep_both_meaning": "Azure_and_AWS_only",
+    "new_all_meaning": "Azure_AWS_and_Lium",
+    "max_azure_pages": 2,
+    "max_aws_requests": 1,
+    "max_lium_requests": 1,
+    "max_total_http_requests": 4,
+    "max_wire_bytes_per_response": 4000000,
+    "max_decoded_bytes_per_response": 4000000,
+    "max_lium_nodes": 2000,
+    "overflow_policy": "retain_raw_and_reject_normalization_of_the_entire_source_no_silent_truncation",
+    "lium_max_snapshot_age_seconds": 900,
+    "automatic_retry": false,
+    "gpu_requested": false,
+    "forecast_eligible_rows": 0,
+    "legacy_azure_alias_policy": "capture_separately_with_explicit_quarantine_never_map_to_documented80GB",
+    "registration_required": true
+  },
+  "schedule_proposal": {
+    "status": "not_deployed_pending_root_review",
+    "utc_cron": "35 17 * * *",
+    "timezone": "UTC",
+    "start_at": null,
+    "stop_before": "2027-08-12T00:00:00Z",
+    "purpose": "accumulate_current_provider_native_price_history_for_a_future_separately_registered_study",
+    "no_backfill_or_lock_amendment": true,
+    "max_calls_per_utc_day": 4,
+    "duplicate_day_policy": "one_committed_capture_receipt_per_UTC_day_no_automatic_rerun_of_unresolved_requests",
+    "proposed_runtime": {
+      "cpu": 1,
+      "memory_mib": 4096,
+      "function_timeout_seconds": 240,
+      "subprocess_wall_seconds": 180,
+      "retries": 0
+    },
+    "storage_cap_bytes": 10000000000,
+    "cost_gate": "Review measured CPU/RAM/storage usage and allocate within an explicit durable budget before deployment; no increase to current research envelope is implied.",
+    "source_access_fees": "Unauthenticated public endpoints; Modal compute/storage still costs credits. Firecrawl paid intake remains on its separate ledger.",
+    "stop_on": [
+      "hard_stop_date",
+      "storage_cap",
+      "budget_cap",
+      "source_contract_or_unit_change_unresolved"
+    ],
+    "record_failures_and_missed_days": true
+  },
+  "prospective_statistic_options": {
+    "exact_node_panel": {
+      "definition": "fixed_node_id_plus_model_memory_location_tier_minimum_allocation_identity_current_advertised_ask",
+      "advantage": "within-node price changes",
+      "limitation": "node churn or unavailability causes missing labels; retained rented asks are a separate statistic",
+      "missing_truth_policy": "missing_no_forward_fill_no_zero"
+    },
+    "matched_offer_median": {
+      "definition": "median_of_available_advertised_per_GPU_asks_with_frozen_exact_variant_location_tier_minimum_allocation_and_resource_eligibility",
+      "status": "new_statistic_requires_development_coverage_review_and_future_registration",
+      "minimum_contributing_nodes": "choose_and_lock_on_development_coverage_before_outcomes",
+      "weighting": "one_ask_per_node_not_GPU_count_weighted",
+      "composition": "median changes can reflect entering/leaving nodes; report retained-node overlap and within-node changes separately",
+      "source_missing_policy": "missing_if_no_qualifying_offers_or_frozen_minimum_count_not_met"
+    },
+    "provider_count_note": "AWS, Azure and Lium are three source platforms. Lium contains independent hardware providers whose ownership IDs may not be public; never count every node as an independent provider or market event.",
+    "readiness": "56days eligible history, at least8 registered identities across3 source platforms, observed price variation, cleared rights, frozen artifacts, cutoff/maturity rules and development precision review remain future gates."
+  }
+}

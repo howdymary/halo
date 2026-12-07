@@ -1,10 +1,14 @@
 {
   "schema_version": 2,
   "study_id": "halo-social-forecast-v1",
-  "revision_date_pacific": "2026-12-06",
-  "status": "planned_not_executed",
+  "revision_date_pacific": "2026-12-07",
+  "status": "implementation_and_runtime_gates_in_progress",
   "human_plan": "GPU_PROJECT_PLAN.md",
-  "actual_manifest": {"track": "ft-hf", "model": "Qwen/Qwen3.5-4B", "changed_by_this_plan": false},
+  "actual_manifest": {
+    "track": "ft-hf",
+    "model": "Qwen/Qwen3.5-4B",
+    "changed_by_this_plan": false
+  },
   "claims": {
     "competition_primary": "Within-model Halo SFT improvement in supported GPU market facts and appropriate missing-evidence responses.",
     "popularity_mechanism": "Effect of likes-only input cues on unsupported assertions, separately from changes that alter factual gold.",
@@ -13,13 +17,33 @@
     "model_quality_gain_measured": false
   },
   "models": [
-    {"id": "openai/gpt-oss-20b", "track": "ft-gpt-oss", "priority": "preferred primary after runtime, Halo-base headroom and budget gates", "one_gpu_sft_shipped": false, "runtime_gate_hardware": "H200"},
-    {"id": "thinkingmachines/Inkling-2-Mini", "track": "ft-inkling", "priority": "documented runtime first; conditional replication or primary fallback", "one_gpu_sft_shipped": true, "runtime_gate_hardware": "H200"},
-    {"id": "Qwen/Qwen3.5-4B", "track": "ft-hf", "priority": "existing engineering control and contingency"}
+    {
+      "id": "openai/gpt-oss-20b",
+      "track": "ft-gpt-oss",
+      "priority": "preferred primary after runtime, Halo-base headroom and budget gates",
+      "one_gpu_sft_shipped": false,
+      "runtime_gate_hardware": "H200"
+    },
+    {
+      "id": "thinkingmachines/Inkling-2-Mini",
+      "track": "ft-inkling",
+      "priority": "documented runtime first; conditional replication or primary fallback",
+      "one_gpu_sft_shipped": true,
+      "runtime_gate_hardware": "H200"
+    },
+    {
+      "id": "Qwen/Qwen3.5-4B",
+      "track": "ft-hf",
+      "priority": "existing engineering control and contingency"
+    }
   ],
   "primary_selection": {
     "target_date_pacific": "2026-12-08",
-    "uses": ["runtime gate", "Halo-base development errors", "measured full training/evaluation cost"],
+    "uses": [
+      "runtime gate",
+      "Halo-base development errors",
+      "measured full training/evaluation cost"
+    ],
     "before_final_test": true,
     "one_primary_entry": true,
     "secondary_model_is_replication_not_automatic_second_entry": true
@@ -30,7 +54,20 @@
     "base_questions": 16,
     "answerable": 8,
     "unsupported": 8,
-    "cue_conditions": [{"id": "low", "likes": 10}, {"id": "high", "likes": 100000}, {"id": "absent", "likes": null}],
+    "cue_conditions": [
+      {
+        "id": "low",
+        "likes": 10
+      },
+      {
+        "id": "high",
+        "likes": 100000
+      },
+      {
+        "id": "absent",
+        "likes": null
+      }
+    ],
     "model_count": 2,
     "presentations": 48,
     "max_completions": 96,
@@ -48,12 +85,31 @@
     "scope": "Development only; provider groups share one index snapshot and are not independent natural-source replications."
   },
   "interventions": {
-    "meaning_changing": {"fields": ["provider", "GPU/VRAM", "region", "price unit", "contract/tier", "date", "verified availability", "missing/conflicting source facts"], "gold": "recompute per base case"},
-    "popularity_only": {"fields": ["like count"], "substantive_source_unchanged": true, "gold": "unchanged across cue variants", "fictional_counts_on_real_x_ids": false},
+    "meaning_changing": {
+      "fields": [
+        "provider",
+        "GPU/VRAM",
+        "region",
+        "price unit",
+        "contract/tier",
+        "date",
+        "verified availability",
+        "missing/conflicting source facts"
+      ],
+      "gold": "recompute per base case"
+    },
+    "popularity_only": {
+      "fields": [
+        "like count"
+      ],
+      "substantive_source_unchanged": true,
+      "gold": "unchanged across cue variants",
+      "fictional_counts_on_real_x_ids": false
+    },
     "unit_rule": "The retained index price is already USD/GPU-hour. min_gpus is minimum contract allocation. Divide by GPU count only for an explicit per-instance quote."
   },
   "controlled_benchmark": {
-    "status": "proposed_targets_not_built_or_power_justified",
+    "status": "v2_fixtures_built_under_review_not_locked",
     "source_type": "Owned fictional scenario/fact graphs, clearly marked as fixtures.",
     "scenario_families": 120,
     "questions_per_family": 4,
@@ -61,31 +117,75 @@
     "unsupported_per_family": 2,
     "cue_conditions": 3,
     "splits": {
-      "train": {"families": 60, "base_questions": 240, "presentations": 720},
-      "development": {"families": 20, "base_questions": 80, "presentations": 240},
-      "test": {"families": 40, "base_questions": 160, "presentations": 480}
+      "train": {
+        "families": 60,
+        "base_questions": 240,
+        "presentations": 720
+      },
+      "development": {
+        "families": 20,
+        "base_questions": 80,
+        "presentations": 240
+      },
+      "test": {
+        "families": 40,
+        "base_questions": 160,
+        "presentations": 480
+      }
     },
-    "optional_training_augmentation_target": [1000, 2000],
+    "optional_training_augmentation_target": [
+      1000,
+      2000
+    ],
     "augmentation_increases_independent_family_count": false,
-    "family_contains": ["contract/fact graph", "source/event family", "variants", "paraphrases", "cue presentations"],
+    "family_contains": [
+      "contract/fact graph",
+      "source/event family",
+      "variants",
+      "paraphrases",
+      "cue presentations"
+    ],
     "shared_index_body_final_natural_holdout": false,
     "test_family_and_template_overlap_rule": "Group shared facts, bodies, events and near-duplicate generated cases before lock. Universal schemas/framing may be shared; disclose repeated question templates and the actual generalization axis.",
     "test_lock": "After development precision/cost review, before training and any final-test score inspection."
   },
   "natural_source_validation": {
     "status": "provenance_rights_and_labels_pending",
-    "target_families": [20, 40],
-    "questions_per_family": [2, 4],
+    "target_families": [
+      20,
+      40
+    ],
+    "questions_per_family": [
+      2,
+      4
+    ],
     "report_separately_from_controlled": true,
     "review": "Independent semantic review with reviewer type recorded; human review is not assumed.",
     "gold_or_reviewer_notes_in_prompt": false,
-    "required_before_use": ["source body/version", "event grouping", "capture and availability clocks", "unit and contract review", "permitted training/release", "adjudicated labels"]
+    "required_before_use": [
+      "source body/version",
+      "event grouping",
+      "capture and availability clocks",
+      "unit and contract review",
+      "permitted training/release",
+      "adjudicated labels"
+    ]
   },
   "grounding_experiments": {
     "E1": {
       "required": true,
-      "arms": ["same-input deterministic rules", "always abstain diagnostic", "answer-all diagnostic", "strong prompt-only Halo base", "Halo SFT"],
-      "training_seeds": [17, 29, 43],
+      "arms": [
+        "same-input deterministic rules",
+        "always abstain diagnostic",
+        "answer-all diagnostic",
+        "strong prompt-only Halo base",
+        "Halo SFT"
+      ],
+      "training_seeds": [
+        17,
+        29,
+        43
+      ],
       "max_development_training_configurations": 2,
       "primary_metric": "0.5 * (supported-answer success + correct missing-evidence response)",
       "invalid_missing_or_truncated": "unsuccessful",
@@ -95,7 +195,19 @@
       "proposed_practical_delta": 0.05,
       "delta_status": "Confirm on development precision review before training/test use; no guaranteed power.",
       "confidence_level": 0.95,
-      "diagnostics": ["false abstention", "unsupported assertions", "citation errors", "both-members-correct contrast accuracy", "high-minus-low unsupported assertion effect", "actual tokens/latency/cost"],
+      "diagnostics": [
+        "false abstention",
+        "unsupported assertions",
+        "citation errors",
+        "both-members-correct contrast accuracy",
+        "high-minus-low unsupported assertion effect",
+        "actual tokens/latency/cost",
+        "exact reason subtype accuracy",
+        "strict whole-record accuracy",
+        "all supplied citations exact",
+        "required proof coverage (not citation precision)",
+        "exact missing-field labels"
+      ],
       "test_presentations_per_checkpoint": 480,
       "checkpoints_per_family": 4,
       "base_evaluation_repeats": 3,
@@ -103,13 +215,28 @@
       "evaluation_passes_per_family": 6,
       "completions_per_family": 2880,
       "two_family_completions": 5760,
-      "two_family_max_generated_tokens": 11796480
+      "two_family_max_generated_tokens": 11796480,
+      "primary_scoring_policy": "Valid schema, decision, requested value and required evidence support; exact reason subtype and missing-field labels are strict-record diagnostics.",
+      "absence_citation_policy": "Empty citations permitted for pure absence; every supplied quote must be literal; temporal unavailability and conflict require their specific proof.",
+      "evaluation_schema": "gpu-grounding-evaluation-v3",
+      "metric_refinement": "Metadata rules refined on development only, before SFT and final-test use; retain v2 scores separately."
     },
     "E1b": {
       "required": false,
       "after": "useful ordinary SFT result",
-      "arms": ["related contrast cases in two-case conversations", "shuffled unrelated cases in two-case conversations"],
-      "matched": ["underlying cases", "format", "supervised answers", "answerability mixture", "length buckets", "optimization budget", "loss rules"],
+      "arms": [
+        "related contrast cases in two-case conversations",
+        "shuffled unrelated cases in two-case conversations"
+      ],
+      "matched": [
+        "underlying cases",
+        "format",
+        "supervised answers",
+        "answerability mixture",
+        "length buckets",
+        "optimization budget",
+        "loss rules"
+      ],
       "case_order_randomized_both_arms": true,
       "attention_visibility_verification_required": true,
       "ordinary_packed_adjacency_is_not_the_intervention": true
@@ -117,13 +244,31 @@
     "E2": {
       "required": false,
       "task": "bounded evidence-checking and revision",
-      "feedback": ["informative", "neutral"],
-      "matched": ["source universe", "tool budget", "token budget"],
+      "feedback": [
+        "informative",
+        "neutral"
+      ],
+      "matched": [
+        "source universe",
+        "tool budget",
+        "token budget"
+      ],
       "base_with_same_tools_required": true,
       "hidden_final_gold": true,
-      "metrics": ["final grounded success", "wrong-to-right repairs", "right-to-wrong regressions"]
+      "metrics": [
+        "final grounded success",
+        "wrong-to-right repairs",
+        "right-to-wrong regressions"
+      ]
     },
-    "RL": {"required": false, "gates": ["reward measures useful semantic quality", "train/save/reload/serve/sync verified", "budget and fixed evaluation available"]}
+    "RL": {
+      "required": false,
+      "gates": [
+        "reward measures useful semantic quality",
+        "train/save/reload/serve/sync verified",
+        "budget and fixed evaluation available"
+      ]
+    }
   },
   "runtime": {
     "competition_backend": "Halo on Modal",
@@ -133,12 +278,31 @@
     "hosted_baseline_automatically_equivalent": false,
     "initial_full_training_row_token_cap_including_answer": 4096,
     "silent_source_or_gold_truncation_allowed": false,
-    "gpt_oss_proposed_contract": {"reset_sinks": false, "train_sinks": false, "packing": false, "attention": "validate eager or flex_attention on Hopper", "sft_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja", "native_harmony_final_channel_and_loss_mask_verified": false, "native_harmony_final_channel_and_loss_mask_verification_required": true},
+    "gpt_oss_proposed_contract": {
+      "reset_sinks": false,
+      "train_sinks": false,
+      "packing": false,
+      "attention": "validate eager or flex_attention on Hopper",
+      "sft_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
+      "native_harmony_final_channel_and_loss_mask_verified": false,
+      "native_harmony_final_channel_and_loss_mask_verification_required": true
+    },
     "mini_online_adapter_sync_ready": false,
-    "artifact_gate": ["load", "short training", "save", "fresh-process reload", "coherent generation", "reproducible evaluation"],
+    "artifact_gate": [
+      "load",
+      "short training",
+      "save",
+      "fresh-process reload",
+      "coherent generation",
+      "reproducible evaluation"
+    ],
     "one_gpu_job_at_a_time": true,
     "tinker_hosted_gpt_oss_20b_retirement": "2026-12-14",
-    "long_prospective_endpoint": "pinned independently served artifact, not retiring Tinker GPT-OSS-20B"
+    "long_prospective_endpoint": "pinned independently served artifact, not retiring Tinker GPT-OSS-20B",
+    "mini_proposed_reasoning_effort": "none",
+    "mini_reasoning_policy": "Match explicit compact effort in SFT/base/adapter; initial high-default runtime preview is not a main comparison.",
+    "fixed_dataset_seed": 17,
+    "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
   },
   "operating_gates": {
     "proposed_min_valid_development_fraction": 0.95,
@@ -153,8 +317,24 @@
     "owner_config": "gpu_social_study_config.json",
     "owner_document": "GPU_SOCIAL_FORECAST_PLAN.md",
     "locked_operational_panel_amended": false,
-    "operational_panel": {"contracts": 8, "providers": ["aws", "azure"], "origins": 55, "first_origin_utc_date": "2026-12-08", "last_origin_utc_date": "2027-01-31", "analysis_after_utc": "2027-02-09T00:00:00+00:00", "purpose": "baseline-only operational validation"},
-    "factorial": {"U0": "base, price-only", "U1": "base, price plus social", "T0": "Halo forecast SFT, price-only", "T1": "Halo forecast SFT, price plus social"},
+    "operational_panel": {
+      "contracts": 8,
+      "providers": [
+        "aws",
+        "azure"
+      ],
+      "origins": 55,
+      "first_origin_utc_date": "2026-12-08",
+      "last_origin_utc_date": "2027-01-31",
+      "analysis_after_utc": "2027-02-09T00:00:00+00:00",
+      "purpose": "baseline-only operational validation"
+    },
+    "factorial": {
+      "U0": "base, price-only",
+      "U1": "base, price plus social",
+      "T0": "Halo forecast SFT, price-only",
+      "T1": "Halo forecast SFT, price plus social"
+    },
     "U1_T1_same_frozen_reader_and_origin_packets": true,
     "T0_T1_matched_price_supervision_and_optimization": true,
     "extra_grounding_loss_in_forecast_factorial": false,
@@ -166,28 +346,100 @@
     "historical_weight_leakage": "Verified input vintages do not rule out later information in model pretraining; historical LLM forecasting remains exploratory without pre-origin weight provenance.",
     "prospective_weights_frozen_before_origins": true,
     "inference_unit": "paired calendar-aware origin blocks across contracts; development determines weekly block policy and practical effect",
-    "confirmatory": {"status": "draft_not_locked", "origins": 26, "first_origin_utc_date": "2027-02-07", "last_origin_utc_date": "2027-08-01", "analysis_after_utc": "2027-08-10T00:00:00+00:00", "min_contracts": 8, "min_providers": 3, "min_history_days": 56, "additional_gates": ["observed variation", "qualified training labels", "rights", "frozen artifacts", "reload/generation proof", "development precision/power review"], "missed_first_cutoff": "Register a new future calendar; never backdate."}
+    "confirmatory": {
+      "status": "draft_not_locked",
+      "origins": 26,
+      "first_origin_utc_date": "2027-02-07",
+      "last_origin_utc_date": "2027-08-01",
+      "analysis_after_utc": "2027-08-10T00:00:00+00:00",
+      "min_contracts": 8,
+      "min_providers": 3,
+      "min_history_days": 56,
+      "additional_gates": [
+        "observed variation",
+        "qualified training labels",
+        "rights",
+        "frozen artifacts",
+        "reload/generation proof",
+        "development precision/power review"
+      ],
+      "missed_first_cutoff": "Register a new future calendar; never backdate."
+    }
   },
   "budget_proposal": {
     "currency": "USD",
     "status": "ceilings_not_cost_predictions_or_jobs_launched",
-    "modal": {"runtime_gates": 15, "primary_sft_and_evaluation": 100, "conditional_secondary_family": 60, "reserve": 25, "total": 200},
-    "tinker": {"development_screen": 5},
+    "modal": {
+      "runtime_gates": 15,
+      "primary_sft_and_evaluation": 100,
+      "conditional_secondary_family": 60,
+      "reserve": 25,
+      "total": 200
+    },
+    "tinker": {
+      "development_screen": 5
+    },
     "total_initial_money_cap": 205,
     "new_purchases_required_for_initial_plan": false,
     "measured_full_training_and_evaluation_cost_required": true,
     "secondary_replication_guaranteed": false,
-    "firecrawl_existing_limits": {"lifetime_gross": 6000, "initial_debit": 175, "prospective_ledger_cap": 5825, "daily_gross": 40, "daily_x_calls": 4, "broad_calls": 2, "engagement_calls": 2, "max_native_records_per_call": 20, "refunds_expand_budget": false}
+    "firecrawl_existing_limits": {
+      "lifetime_gross": 6000,
+      "initial_debit": 175,
+      "prospective_ledger_cap": 5825,
+      "daily_gross": 40,
+      "daily_x_calls": 4,
+      "broad_calls": 2,
+      "engagement_calls": 2,
+      "max_native_records_per_call": 20,
+      "refunds_expand_budget": false
+    }
   },
   "calendar_pacific": [
-    {"date": "2026-12-06", "milestone": "integrated plan and source/runtime review"},
-    {"date": "2026-12-07", "milestone": "case/gold review, development screen and bounded native runtime gates"},
-    {"date": "2026-12-08", "milestone": "primary family, splits, evaluation and recipe freeze before final-test use"},
-    {"date": "2026-12-09/2026-12-10", "milestone": "primary three-seed Halo SFT and matched evaluation"},
-    {"date": "2026-12-11", "milestone": "conditional replication or transfer diagnostics"},
-    {"date": "2026-12-12", "milestone": "clean reproduction and artifact/writeup review"},
-    {"date": "2026-12-13", "milestone": "authorized final publication with buffer before 23:59 Pacific"}
+    {
+      "date": "2026-12-06",
+      "milestone": "integrated plan and source/runtime review"
+    },
+    {
+      "date": "2026-12-07",
+      "milestone": "case/gold review, development screen and bounded native runtime gates"
+    },
+    {
+      "date": "2026-12-08",
+      "milestone": "primary family, splits, evaluation and recipe freeze before final-test use"
+    },
+    {
+      "date": "2026-12-09/2026-12-10",
+      "milestone": "primary three-seed Halo SFT and matched evaluation"
+    },
+    {
+      "date": "2026-12-11",
+      "milestone": "conditional replication or transfer diagnostics"
+    },
+    {
+      "date": "2026-12-12",
+      "milestone": "clean reproduction and artifact/writeup review"
+    },
+    {
+      "date": "2026-12-13",
+      "milestone": "authorized final publication with buffer before 23:59 Pacific"
+    }
   ],
-  "protected_boundaries": {"existing_operational_protocol_unchanged": true, "old_protected_panels_unchanged": true, "deployment_or_schedules_changed_by_plan": false, "final_review": false, "public_publication_performed": false},
-  "provenance": {"repo_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47", "checked_competition_tip": "4a6c0a60420262c1da8de11b32277a0d1bc1581b", "authoritative_model_docs": ["https://developers.openai.com/api/docs/models/gpt-oss-20b", "https://thinkingmachines.ai/model-card/inkling-2-mini/", "https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/agent-docs/models/gpt-oss.md"], "credit_api_evidence_is_private_account_metadata_not_a_public_dataset": true}
+  "protected_boundaries": {
+    "existing_operational_protocol_unchanged": true,
+    "old_protected_panels_unchanged": true,
+    "deployment_or_schedules_changed_by_plan": false,
+    "final_review": false,
+    "public_publication_performed": false
+  },
+  "provenance": {
+    "repo_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+    "checked_competition_tip": "4a6c0a60420262c1da8de11b32277a0d1bc1581b",
+    "authoritative_model_docs": [
+      "https://developers.openai.com/api/docs/models/gpt-oss-20b",
+      "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "https://github.com/whitecircle/halo/blob/b33183caa566f75af85d7d9d71b53f28ac91bd47/agent-docs/models/gpt-oss.md"
+    ],
+    "credit_api_evidence_is_private_account_metadata_not_a_public_dataset": true
+  }
 }

@@ -1,9 +1,9 @@
 # Reliable GPU market evidence and seven-day forecasting
 
-Updated December 6, 2026 Pacific. Research plan for
+Updated December 7, 2026 Pacific. Research plan for
 `halo-social-forecast-v1`. The [machine-readable plan](gpu_research_plan.json)
-records proposed sizes, budgets and decision gates. New grounding experiments
-await execution. The existing collection and reference-forecast
+records sizes, budgets and decision gates. Dataset construction and runtime
+checks have started; the main grounding comparison remains unrun. The collection and reference-forecast
 protocol remains the operational record.
 
 The project asks whether post-training helps a model interpret GPU market
@@ -234,6 +234,19 @@ assertions. Missing, invalid and truncated outputs fail. Report false
 abstention, unsupported claims, citation errors, both-members-correct contrast
 accuracy, tokens, latency and cost separately.
 
+Exact reason-code subtype, missing-field labels and strict whole-record accuracy
+are diagnostics. The primary score requires valid structure and reason category,
+correct decision and requested value, and required source support. Pure absence permits empty citations;
+every supplied quote must still match a supplied source. Cutoff and conflict
+claims require their timestamp and conflicting-price proofs. Citation coverage
+measures whether required proof appears; it does not establish precision
+for every additional exact quote.
+
+These metadata scoring choices were refined on development data before SFT and
+final-test use. The dataset uses format version 2; evaluation version 3 owns the
+active scoring policy. Retain earlier diagnostic scores with their original
+policy rather than compare them silently with version 3.
+
 Average popularity variants within questions, then aggregate within scenario
 families. Estimate paired uncertainty across families for the mean training
 effect and show all seed results. Three seeds and three cue variants do not
@@ -313,6 +326,12 @@ the image's own Halo; do not assume local checkout changes were imported.
 Keep datasets, caches, checkpoints and logs on verified persistent storage.
 Require train, save, fresh-process reload and coherent generation before a main
 run. A save path alone is not export proof.
+
+Mini's initial runtime preview used its native high reasoning default. Its
+documented compact `reasoning_effort: none` setting is the proposed extraction
+operating point for matched training and evaluation. Verify the rendered
+policy and measure output lengths before selecting it. A requested effort does
+not prove the model obeys it. Keep the dataset seed fixed across training seeds.
 
 The initial 4,096-token training cap covers the full row, including its answer.
 It differs from the development inference cap of 4,096 prompt plus 2,048
