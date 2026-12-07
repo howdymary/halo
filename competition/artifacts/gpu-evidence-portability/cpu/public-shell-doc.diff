@@ -1,0 +1,236 @@
+diff --git a/competition/GPU_EVIDENCE_TRAINING.md b/competition/GPU_EVIDENCE_TRAINING.md
+index 8ac26c96..d6b64802 100644
+--- a/competition/GPU_EVIDENCE_TRAINING.md
++++ b/competition/GPU_EVIDENCE_TRAINING.md
+@@ -11,7 +11,9 @@ Use a new output directory outside the checkout. Optimizer seeds 17, 29 and 43
+ are supported; the dataset seed stays 17. The command installs nothing,
+ downloads the pinned public GPT-OSS base without implicit authentication,
+ disables remote experiment logging and puts its data, cache and outputs in
+-that directory. The exact image is
++that directory. Process-control temporary files use a separate short local
++`/tmp/halo-ev.XXXXXXXX` directory; it is not a symlink into persistent storage.
++The exact image is
+ `public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5`.
+ 
+ The script rebuilds the owned fictional dataset and verifies the training
+@@ -28,12 +30,30 @@ capacity and ECC health. It requires one healthy H200, 120GiB free cache space,
+ 90GiB effective available host RAM and at least90GiB free GPU memory. The
+ CPU-only preparation path does not run that GPU preflight.
+ 
++Before preparation or model-weight downloads, a separate IPC preflight performs
++an actual `multiprocess.Manager` proxy roundtrip and a local Unix-socket
++request/response. `process-temp-preflight.json` records the short directory,
++actual Manager socket address, persistent cache paths and outcome. The explicit
++HF hub aliases and `HF_DATASETS_CACHE` remain under the persistent output
++directory. Dataset workers still use the unchanged `num_proc=2` recipe. Long
++persistent output paths therefore do not become Unix-socket names.
++
+ `preparation.json` records hashes and the mask audit before optimizer work.
+ `training-result.json` exists only after the complete90-step checkpoint has
+ been verified; it records the actual weight/config hashes. Logs and checkpoint
+ files remain in the output directory. A failed process remains a failed attempt;
+ the command refuses an existing output directory rather than silently resuming.
+ 
++On a normal or catchable failing exit, the command copies remaining regular
++local temporary files into `process-temp-archive/files/` and records lstat
++metadata in `process-temp-archive.json`. Symlink targets and socket/special-file
++metadata are recorded without following symlinks or copying Unix sockets. It
++does not explicitly delete local or persistent paths. Transient IPC sockets are
++not promised persistent contents; kernel termination can prevent an exit trap.
++The archive receipt preserves the original command exit code. A training
++failure retains that code even if archival also fails; archival failure after
++an otherwise successful command returns nonzero and is visible on stderr.
++
+ For a CPU-only preparation and mask audit inside the same image:
+ 
+ ```bash
+@@ -43,7 +63,11 @@ bash competition/run_gpu_evidence_training.sh /scratch/gpu-evidence-prepare17 17
+ The preparation path passed the official-image check, including rejection of
+ an output inside the checkout, an existing output and an unregistered seed.
+ Its resolved configuration equals the frozen candidate A apart from data/output
+-relocation. Fresh end-to-end training-command validation is pending.
++relocation. An initial cold command failed before optimizer updates because its
++old long persistent `TMPDIR` exceeded the AF_UNIX path limit. That attempt and
++its cache remain retained. The short-local-IPC correction requires the targeted
++official-image CPU regression and a separate fresh end-to-end validation before
++the corrected full command is called verified.
+ 
+ This command reproduces training, without opening held-out gold for evaluation
+ or adding another independent experimental repeat. Use
+diff --git a/competition/run_gpu_evidence_training.sh b/competition/run_gpu_evidence_training.sh
+index dd014b05..8491d655 100644
+--- a/competition/run_gpu_evidence_training.sh
++++ b/competition/run_gpu_evidence_training.sh
+@@ -32,13 +32,170 @@ export HUGGINGFACE_HUB_CACHE="$HF_HUB_CACHE"
+ export TRANSFORMERS_CACHE="$HF_HUB_CACHE"
+ export HF_DATASETS_CACHE="$HF_HOME/datasets"
+ export HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+-export TMPDIR="$run_dir/tmp"
++# Process-control sockets need a short local path, independent of persistent mounts.
++process_temp_dir="$(mktemp -d /tmp/halo-ev.XXXXXXXX)"
++export TMPDIR="$process_temp_dir"
++export TEMP="$TMPDIR"
++export TMP="$TMPDIR"
+ export HALO_DATA_ROOT="$run_dir"
+ export CUDA_DEVICE_MAX_CONNECTIONS=1
+ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+ export TOKENIZERS_PARALLELISM=false
+ export WANDB_DISABLED=true
+-mkdir -p -- "$TMPDIR"
++
++archive_process_temp() {
++  local command_status="$1"
++  trap - EXIT
++  set +e
++  python - "$run_dir" "$TMPDIR" "$command_status" <<'PY'
++import hashlib
++import json
++import os
++import stat
++import sys
++from pathlib import Path
++
++root, local, command_status = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
++archive = root / 'process-temp-archive'
++receipt = {
++    'schema_version': 'gpu-evidence-process-temp-archive-v1',
++    'original_command_exit_code': command_status,
++    'local_process_control_temp': str(local),
++    'strategy': 'Copy regular files; retain lstat/symlink metadata; never follow symlinks or copy sockets.',
++    'explicit_deletions': False,
++    'transient_socket_persistence_promised': False,
++    'entries': [],
++}
++
++def retain(directory_fd, relative=Path()):
++    for name in sorted(os.listdir(directory_fd)):
++        path = relative / name
++        info = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
++        item = {
++            'path': str(path), 'mode': info.st_mode, 'size': info.st_size,
++            'mtime_ns': info.st_mtime_ns, 'uid': info.st_uid, 'gid': info.st_gid,
++        }
++        receipt['entries'].append(item)
++        if stat.S_ISDIR(info.st_mode):
++            item['kind'] = 'directory'
++            child_fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory_fd)
++            try:
++                retain(child_fd, path)
++            finally:
++                os.close(child_fd)
++        elif stat.S_ISREG(info.st_mode):
++            item['kind'] = 'regular'
++            destination = archive / 'files' / path
++            destination.parent.mkdir(parents=True, exist_ok=True)
++            source_fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory_fd)
++            digest = hashlib.sha256()
++            with os.fdopen(source_fd, 'rb') as source, destination.open('xb') as target:
++                if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
++                    raise RuntimeError('Temporary file changed type during archival')
++                for chunk in iter(lambda: source.read(1024 * 1024), b''):
++                    target.write(chunk)
++                    digest.update(chunk)
++            os.chmod(destination, stat.S_IMODE(info.st_mode))
++            os.utime(destination, ns=(info.st_atime_ns, info.st_mtime_ns), follow_symlinks=False)
++            item.update(copied=True, sha256=digest.hexdigest())
++        elif stat.S_ISLNK(info.st_mode):
++            item.update(kind='symlink', target=os.readlink(name, dir_fd=directory_fd), copied=False)
++        elif stat.S_ISSOCK(info.st_mode):
++            item.update(kind='socket', copied=False, reason='Transient process-control endpoint; metadata only.')
++        else:
++            item.update(kind='other_special', copied=False, reason='Metadata only; never open special files.')
++
++try:
++    if (
++        not local.is_absolute() or local.is_symlink() or local != local.resolve()
++        or local.parent != Path('/tmp').resolve() or not local.name.startswith('halo-ev.')
++        or len(os.fsencode(local)) > 40
++    ):
++        raise RuntimeError('Refuse to archive any path except the owned real short local /tmp/halo-ev.* directory')
++    local_info = os.lstat(local)
++    if not stat.S_ISDIR(local_info.st_mode) or local_info.st_uid != os.getuid():
++        raise RuntimeError('Process-control temporary directory is not an owned real directory')
++    archive.mkdir()
++    local_fd = os.open(local, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        retain(local_fd)
++    finally:
++        os.close(local_fd)
++    receipt['status'] = 'completed'
++except Exception as error:
++    receipt.update(status='failed', error_type=type(error).__name__, error=str(error))
++    raise
++finally:
++    (root / 'process-temp-archive.json').write_text(json.dumps(receipt, indent=2) + '\n')
++PY
++  local archive_status="$?"
++  if [[ "$archive_status" -ne 0 ]]; then
++    echo "Process-temp archival failed (archive=$archive_status, original command=$command_status)." >&2
++  fi
++  if [[ "$command_status" -ne 0 ]]; then
++    exit "$command_status"
++  fi
++  exit "$archive_status"
++}
++trap 'archive_process_temp "$?"' EXIT
++
++python - "$run_dir" <<'PY'
++import json
++import os
++import socket
++import stat
++import sys
++from pathlib import Path
++
++from multiprocess import Manager
++
++root, local = Path(sys.argv[1]), Path(os.environ['TMPDIR'])
++receipt = {
++    'schema_version': 'gpu-evidence-short-local-ipc-preflight-v1',
++    'strategy': 'Unique real short local /tmp directory for process control; persistent explicit Hugging Face caches.',
++    'local_process_control_temp': str(local),
++    'local_realpath': str(local.resolve()),
++    'local_is_symlink': local.is_symlink(),
++    'local_path_bytes': len(os.fsencode(local)),
++    'persistent_run_directory': str(root),
++    'persistent_run_directory_bytes': len(os.fsencode(root)),
++    'persistent_cache_paths': {key: os.environ[key] for key in (
++        'HF_HOME', 'HF_HUB_CACHE', 'HUGGINGFACE_HUB_CACHE', 'TRANSFORMERS_CACHE', 'HF_DATASETS_CACHE')},
++    'manager_transport': 'AF_UNIX',
++    'before_dataset_preparation_and_model_weights': True,
++}
++try:
++    if local.is_symlink() or local.resolve().parent != Path('/tmp').resolve() or len(os.fsencode(local)) > 40:
++        raise RuntimeError('Process-control temporary directory must be a real short local /tmp directory')
++    with Manager() as manager:
++        shared = manager.dict()
++        shared['roundtrip'] = 'halo-ipc-ok'
++        if shared['roundtrip'] != 'halo-ipc-ok':
++            raise RuntimeError('Manager proxy roundtrip failed')
++        address = manager.address
++        if not isinstance(address, str) or not stat.S_ISSOCK(os.lstat(address).st_mode):
++            raise RuntimeError('Manager did not establish its actual local AF_UNIX socket')
++        receipt.update(manager_address=address, manager_address_bytes=len(os.fsencode(address)), manager_roundtrip=True)
++    address = local / 'preflight.sock'
++    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
++        server.bind(str(address))
++        server.listen(1)
++        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
++            client.connect(str(address))
++            with server.accept()[0] as peer:
++                client.sendall(b'halo-ipc-probe')
++                if peer.recv(64) != b'halo-ipc-probe':
++                    raise RuntimeError('AF_UNIX request roundtrip failed')
++                peer.sendall(b'halo-ipc-ok')
++                if client.recv(64) != b'halo-ipc-ok':
++                    raise RuntimeError('AF_UNIX response roundtrip failed')
++    receipt.update(status='passed', explicit_socket_roundtrip=True)
++except Exception as error:
++    receipt.update(status='failed', error_type=type(error).__name__, error=str(error))
++    raise
++finally:
++    (root / 'process-temp-preflight.json').write_text(json.dumps(receipt, indent=2) + '\n')
++PY
+ 
+ python - "$run_dir" "$2" <<'PY'
+ import hashlib

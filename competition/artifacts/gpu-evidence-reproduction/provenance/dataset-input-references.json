@@ -1,0 +1,34 @@
+{
+  "schema_version": "gpu-evidence-replay-dataset-input-references-v1",
+  "policy": "Link checkpoints and datasets; do not commit them.",
+  "verified_remote_inventory_files": 67,
+  "eligible_archived_runtime_files": 65,
+  "omitted_dataset_inputs": [
+    {
+      "path": "dataset/test.prompts.jsonl",
+      "bytes": 1685342,
+      "sha256": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+      "source_reference": "work/auxiliary-execution/reproduction-retained-final/dataset/test.prompts.jsonl",
+      "status": "not committed; exact data staged for Hugging Face",
+      "staged_release_reference": "work/release-preparation/dataset-main/data/test.prompts.jsonl",
+      "moved_archive_reference": "work/release-preparation/replay-dataset-export-draft/test.prompts.jsonl.gz",
+      "moved_archive_bytes": 26010,
+      "moved_archive_sha256": "3a63d451dbad4724670517efa29fc06f36672c77ba3e0f926429970943e87a58",
+      "publication_performed": false
+    },
+    {
+      "path": "dataset/test.gold.jsonl",
+      "bytes": 495230,
+      "sha256": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+      "source_reference": "work/auxiliary-execution/reproduction-retained-final/dataset/test.gold.jsonl",
+      "status": "not committed; exact data staged for Hugging Face",
+      "staged_release_reference": "work/release-preparation/dataset-main/data/test.gold.jsonl",
+      "moved_archive_reference": "work/release-preparation/replay-dataset-export-draft/test.gold.jsonl.gz",
+      "moved_archive_bytes": 22755,
+      "moved_archive_sha256": "95651656b8b1156897c671a28b2bda91112716866eaef318cf2685e74b361efd",
+      "publication_performed": false
+    }
+  ],
+  "dataset_bytes_committed": false,
+  "publication_performed": false
+}

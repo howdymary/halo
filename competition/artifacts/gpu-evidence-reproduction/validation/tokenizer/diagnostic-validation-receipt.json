@@ -1,0 +1,170 @@
+{
+  "schema_version": "gpu-evidence-private-local-tokenizer-load-v1",
+  "status": "failed",
+  "method": "AutoTokenizer.from_pretrained(local_folder, local_files_only=True)",
+  "offline_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "versions": {
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.1",
+    "huggingface_hub": "1.33.0"
+  },
+  "samples_sha256": "69f393c603709f1b5e523cb4fb0ea3ad6d8d7b3c04950537ffe8ee6151bc3631",
+  "sample_source_files_sha256": {
+    "data/train.jsonl": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "data/train.prompts.jsonl": "5a418555e5e0a68f840ac870812ecf3ce7b9216a445c2aae3842afcff8f4306e"
+  },
+  "sample_scope": "One owned fixture input and its existing supervised target; no model responses.",
+  "validator_source_sha256": "a95a5448be4a5eaa083d8a7ab2c0e65b25badb21216beded43614c09713ad29e",
+  "bundles": [
+    {
+      "seed": 17,
+      "tokenizer_files_sha256": {
+        "chat_template.jinja": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384"
+      },
+      "files_mounted": [
+        "chat_template.jinja",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "tokenization_diagnostic": {
+        "apply_prompt_type": "BatchEncoding",
+        "apply_training_type": "BatchEncoding",
+        "direct_prompt_type": "list",
+        "direct_training_type": "list",
+        "apply_prompt_length": 2,
+        "direct_prompt_length": 838,
+        "apply_training_length": 2,
+        "direct_training_length": 994,
+        "apply_prompt_keys": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "apply_training_keys": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "apply_prompt_first_8": null,
+        "direct_prompt_first_8": [
+          200006,
+          17360,
+          200008,
+          17045,
+          290,
+          17222,
+          106694,
+          4928
+        ]
+      },
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Template tokenization differs from untruncated direct tokenization"
+    },
+    {
+      "seed": 29,
+      "tokenizer_files_sha256": {
+        "chat_template.jinja": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384"
+      },
+      "files_mounted": [
+        "chat_template.jinja",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "tokenization_diagnostic": {
+        "apply_prompt_type": "BatchEncoding",
+        "apply_training_type": "BatchEncoding",
+        "direct_prompt_type": "list",
+        "direct_training_type": "list",
+        "apply_prompt_length": 2,
+        "direct_prompt_length": 838,
+        "apply_training_length": 2,
+        "direct_training_length": 994,
+        "apply_prompt_keys": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "apply_training_keys": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "apply_prompt_first_8": null,
+        "direct_prompt_first_8": [
+          200006,
+          17360,
+          200008,
+          17045,
+          290,
+          17222,
+          106694,
+          4928
+        ]
+      },
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Template tokenization differs from untruncated direct tokenization"
+    },
+    {
+      "seed": 43,
+      "tokenizer_files_sha256": {
+        "chat_template.jinja": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384"
+      },
+      "files_mounted": [
+        "chat_template.jinja",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "tokenization_diagnostic": {
+        "apply_prompt_type": "BatchEncoding",
+        "apply_training_type": "BatchEncoding",
+        "direct_prompt_type": "list",
+        "direct_training_type": "list",
+        "apply_prompt_length": 2,
+        "direct_prompt_length": 838,
+        "apply_training_length": 2,
+        "direct_training_length": 994,
+        "apply_prompt_keys": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "apply_training_keys": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "apply_prompt_first_8": null,
+        "direct_prompt_first_8": [
+          200006,
+          17360,
+          200008,
+          17045,
+          290,
+          17222,
+          106694,
+          4928
+        ]
+      },
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Template tokenization differs from untruncated direct tokenization"
+    }
+  ],
+  "mounted_model_weight_files": 0,
+  "model_loads": 0,
+  "model_generations": 0,
+  "statistical_tests": 0,
+  "new_data_or_metrics": false,
+  "publication_performed": false,
+  "scope_limit": "Local tokenizer/template usability only; no AutoPeft model load, generation equivalence or public Hub-download claim.",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "process_exit_code": 1,
+  "stdout": "{\"status\": \"failed\", \"output\": \"/tmp/tokenizer-check.json\", \"model_loads\": 0}\n",
+  "stderr": ""
+}

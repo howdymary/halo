@@ -1,0 +1,12 @@
+{
+  "base_questions": 160,
+  "dataset_seed": 17,
+  "families": 40,
+  "files": {
+    "test.gold.jsonl": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+    "test.prompts.jsonl": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434"
+  },
+  "presentations": 480,
+  "schema_version": "gpu-evidence-public-test-export-v1",
+  "scope": "Owned controlled scenario generalization with shared question/source grammars, not natural news or forecasting skill."
+}

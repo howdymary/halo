@@ -1,0 +1,24 @@
+{
+  "schema_version": "gpu-evidence-reproduction-export-transport-failure-v1",
+  "recorded_at": "2026-12-07T14:48:20.660Z",
+  "exact_failure_time_not_recorded": true,
+  "source_tool_chunk_id": "50a0b0",
+  "command": [
+    "modal",
+    "volume",
+    "get",
+    "halo-competition-howdymary",
+    "gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/clean-reproduction",
+    "reproduction-retained-final"
+  ],
+  "exit_code": 1,
+  "error_text": "Error: [Errno 21] Is a directory: 'reproduction-retained-final'",
+  "initial_destination_confirmed_empty": true,
+  "empty_directory_observation_tool_chunk": "ac9dd9",
+  "scope": "Export transport only, after all6modelpasses and controller/CLI completed successfully; not an inference failure.",
+  "inference_rerun": false,
+  "model_payloads_modified": false,
+  "deletions": false,
+  "recovery": "Enumerate small immutable output files and download each individually into the empty destination without overwriting; persist local file-size/hash manifest.",
+  "scientific_protocol_unchanged": true
+}

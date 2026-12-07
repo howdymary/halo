@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "output": "/mnt/halo/portable-training-ipc-validation/1796656225833777481",
+  "gpu_requested": false,
+  "model_weight_loads": 0,
+  "model_generations": 0,
+  "optimizer_updates": 0,
+  "source_sha256": {
+    "competition/run_gpu_evidence_training.sh": "5d0df8b3519cdc92bb21ba19c029d4f4e223ad51ed48738080af53a1c5386287",
+    "competition/GPU_EVIDENCE_TRAINING.md": "297194645f326eec8738296d272f9ed232937eeba83e1331838d30659044cc52",
+    "competition/gpu_grounding_gptoss_candidate_a.yaml": "8d0a5e4b82b54f07dc9090808f07c036977c86457c585b9c9ec799c2b4e128a6",
+    "competition/gpu_grounding_data.py": "6876b1754b456b2303a56e51154475ba13a1e31608f2f29284afc2965e5acb2e",
+    "competition/gpu_grounding_eval.py": "b74faafd539c933de9115dcce27c85b103ae892adf4c37d874fa375f9fb3a3ed",
+    "competition/gpu_grounding_native_eval.py": "01d5f93ac18aa9eaaf743767c72842d6eb37ff17b6d58cea7c5876a684908193",
+    "competition/gpu_evidence_reproduce_worker.py": "87531f53f15ee97026721182a6cd03d7c3ef8b971b0b8705a336fe855a11d97c"
+  },
+  "checks": [
+    {
+      "label": "make-lint",
+      "returncode": 0,
+      "log_sha256": "f2e9a7338914cd5d35326321ed7cd52a30671beee557b670052f5c6f9c39f8e3"
+    },
+    {
+      "label": "shell-syntax",
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "old-long-manager",
+      "returncode": 1,
+      "log_sha256": "edfdf2eab4a41fc1a2148ccfe94d822d6c46cfbcad30a8a35faf72736cfbec57"
+    },
+    {
+      "label": "old-long-map2",
+      "returncode": 1,
+      "log_sha256": "27391a0da81a301a16d419db6c270e08d812f82ddb24cdec7bec58fd232a43dc"
+    },
+    {
+      "label": "public-prepare-only",
+      "returncode": 0,
+      "log_sha256": "13306c223d4a0258e080e361c68aca9355d0d9ab866d81b711815d06b2eafd4e"
+    },
+    {
+      "label": "corrected-local-map2",
+      "returncode": 0,
+      "log_sha256": "0d46d728c88b0f51ab8fca446e7ae62bb6de7c6b8127cfa7afe763b253e5a99f"
+    },
+    {
+      "label": "guard-invalid-seed",
+      "returncode": 2,
+      "log_sha256": "3d231c6bfa331c7e66bac8d5fbeba3575c6ccfa7fd45c29ba65bf60b779b5101"
+    },
+    {
+      "label": "guard-existing-output",
+      "returncode": 1,
+      "log_sha256": "ab024979a5ad47e6a3a2e8dccb7b32f05e13494e3d4fbccd120c509132cfad47"
+    },
+    {
+      "label": "guard-output-in-checkout",
+      "returncode": 1,
+      "log_sha256": "ab024979a5ad47e6a3a2e8dccb7b32f05e13494e3d4fbccd120c509132cfad47"
+    },
+    {
+      "label": "archive-success",
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "archive-original-failure",
+      "returncode": 7,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "archive-visible-failure",
+      "returncode": 1,
+      "log_sha256": "c4459f56f1b83ecac0a79d330966946d8cf9473e0e3048316ada658dae31c32a"
+    },
+    {
+      "label": "archive-both-failures",
+      "returncode": 7,
+      "log_sha256": "5124a8a67637f79255eda2bcb0cce8adb7fbd923032d95824617adceb366b610"
+    }
+  ],
+  "old_persistent_temp_realpath": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/old-persistent-temp",
+  "old_persistent_temp_realpath_bytes": 296,
+  "corrected_map2": {
+    "status": "passed",
+    "num_proc": 2,
+    "rows": 8,
+    "cache_reuse": false,
+    "worker_files": [
+      "ipc-worker-186.seen",
+      "ipc-worker-187.seen"
+    ],
+    "cache_files": [
+      {
+        "filename": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/datasets/ipc-map_00000_of_00002.arrow"
+      },
+      {
+        "filename": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/datasets/ipc-map_00001_of_00002.arrow"
+      }
+    ],
+    "TMPDIR": "/tmp/halo-ev.plT5lXk2",
+    "HF_DATASETS_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/datasets"
+  },
+  "public_preparation": {
+    "schema_version": "gpu-evidence-portable-training-v1",
+    "dataset_seed": 17,
+    "optimizer_seed": 17,
+    "rows": 720,
+    "train_sha256": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "recipe_source_sha256": "8d0a5e4b82b54f07dc9090808f07c036977c86457c585b9c9ec799c2b4e128a6",
+    "resolved_config_sha256": "66776e1b66ed6fa4b9b2dc2eb7056f13698a6bf035101e6e93aa0077e4eaaa21",
+    "template_sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+    "audit_rows": 720,
+    "full_rows_fit_without_truncation": true,
+    "all_prompt_tokens_excluded_from_supervision": true,
+    "training_entrypoint": "scripts/training/sft.py",
+    "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "report_to": "none",
+    "training_completed": false
+  },
+  "public_ipc_preflight": {
+    "schema_version": "gpu-evidence-short-local-ipc-preflight-v1",
+    "strategy": "Unique real short local /tmp directory for process control; persistent explicit Hugging Face caches.",
+    "local_process_control_temp": "/tmp/halo-ev.plT5lXk2",
+    "local_realpath": "/tmp/halo-ev.plT5lXk2",
+    "local_is_symlink": false,
+    "local_path_bytes": 21,
+    "persistent_run_directory": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17",
+    "persistent_run_directory_bytes": 303,
+    "persistent_cache_paths": {
+      "HF_HOME": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache",
+      "HF_HUB_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/hub",
+      "HUGGINGFACE_HUB_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/hub",
+      "TRANSFORMERS_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/hub",
+      "HF_DATASETS_CACHE": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/portable-training-ipc-validation/1796656225833777481/persistent-output-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resolved-volume-path-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/corrected-public-prepare17/cache/datasets"
+    },
+    "manager_transport": "AF_UNIX",
+    "before_dataset_preparation_and_model_weights": true,
+    "manager_address": "/tmp/halo-ev.plT5lXk2/pymp-jd5u96_c/listener-eigb0_v6",
+    "manager_address_bytes": 53,
+    "manager_roundtrip": true,
+    "status": "passed",
+    "explicit_socket_roundtrip": true
+  },
+  "public_archive": {
+    "schema_version": "gpu-evidence-process-temp-archive-v1",
+    "original_command_exit_code": 0,
+    "local_process_control_temp": "/tmp/halo-ev.plT5lXk2",
+    "strategy": "Copy regular files; retain lstat/symlink metadata; never follow symlinks or copy sockets.",
+    "explicit_deletions": false,
+    "transient_socket_persistence_promised": false,
+    "entries": [
+      {
+        "path": "preflight.sock",
+        "mode": 49645,
+        "size": 0,
+        "mtime_ns": 1796656235850060150,
+        "uid": 0,
+        "gid": 0,
+        "kind": "socket",
+        "copied": false,
+        "reason": "Transient process-control endpoint; metadata only."
+      },
+      {
+        "path": "torchinductor_root",
+        "mode": 16877,
+        "size": 40,
+        "mtime_ns": 1796656256707043795,
+        "uid": 0,
+        "gid": 0,
+        "kind": "directory"
+      }
+    ],
+    "status": "completed"
+  },
+  "corrected_persistent_output_realpath_bytes": 303,
+  "no_model_weight_files_downloaded": true,
+  "short_ipc_and_persistent_cache_distinguished": true,
+  "archive_guard_cases": 4,
+  "original_failure_codes_preserved": true,
+  "archive_failure_after_success_nonzero": true
+}

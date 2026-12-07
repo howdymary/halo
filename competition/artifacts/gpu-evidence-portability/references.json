@@ -1,0 +1,163 @@
+{
+  "schema_version": "gpu-evidence-portability-reference-v1",
+  "corrected_public_shell_sha256": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+  "corrected_doc_sha256": "297194645f326eec8738296d272f9ed232937eeba83e1331838d30659044cc52",
+  "prior_720mask_shell_sha256": "5d0df8b3519cdc92bb21ba19c029d4f4e223ad51ed48738080af53a1c5386287",
+  "authoritative_individual_CPU_log_references": [
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/make-lint.log",
+      "sha256": "f2e9a7338914cd5d35326321ed7cd52a30671beee557b670052f5c6f9c39f8e3",
+      "returncode": 0
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/shell-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/old-long-manager.log",
+      "sha256": "edfdf2eab4a41fc1a2148ccfe94d822d6c46cfbcad30a8a35faf72736cfbec57",
+      "returncode": 1
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/old-long-map2.log",
+      "sha256": "27391a0da81a301a16d419db6c270e08d812f82ddb24cdec7bec58fd232a43dc",
+      "returncode": 1
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/public-prepare-only.log",
+      "sha256": "13306c223d4a0258e080e361c68aca9355d0d9ab866d81b711815d06b2eafd4e",
+      "returncode": 0
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/corrected-local-map2.log",
+      "sha256": "0d46d728c88b0f51ab8fca446e7ae62bb6de7c6b8127cfa7afe763b253e5a99f",
+      "returncode": 0
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/guard-invalid-seed.log",
+      "sha256": "3d231c6bfa331c7e66bac8d5fbeba3575c6ccfa7fd45c29ba65bf60b779b5101",
+      "returncode": 2
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/guard-existing-output.log",
+      "sha256": "ab024979a5ad47e6a3a2e8dccb7b32f05e13494e3d4fbccd120c509132cfad47",
+      "returncode": 1
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/guard-output-in-checkout.log",
+      "sha256": "ab024979a5ad47e6a3a2e8dccb7b32f05e13494e3d4fbccd120c509132cfad47",
+      "returncode": 1
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/archive-success.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/archive-original-failure.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 7
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/archive-visible-failure.log",
+      "sha256": "c4459f56f1b83ecac0a79d330966946d8cf9473e0e3048316ada658dae31c32a",
+      "returncode": 1
+    },
+    {
+      "phase": "rootcause",
+      "remote": "/mnt/halo/portable-training-ipc-validation/1796656225833777481/archive-both-failures.log",
+      "sha256": "5124a8a67637f79255eda2bcb0cce8adb7fbd923032d95824617adceb366b610",
+      "returncode": 7
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/make-lint.log",
+      "sha256": "642b1cc4c7c578e6b0a9e98d1be540bd8662bbce7da3484889dc911851ac6474",
+      "returncode": 0
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/shell-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/forced-mktemp-failure.log",
+      "sha256": "c6781042d1ceaaec6212dec40eb02aca231b23a18725b2771f79157ba985d5b0",
+      "returncode": 73
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/reject-empty.log",
+      "sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2",
+      "returncode": 1
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/reject-checkout.log",
+      "sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2",
+      "returncode": 1
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/reject-persistent.log",
+      "sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2",
+      "returncode": 1
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/reject-symlink.log",
+      "sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2",
+      "returncode": 1
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/archive-success.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/archive-original-failure.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 7
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/archive-visible-failure.log",
+      "sha256": "3271fca74fe85cad8123720cec39cd4d2f6da537eceff83d2657d5ee80135fb6",
+      "returncode": 1
+    },
+    {
+      "phase": "final-guards",
+      "remote": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725/archive-both-failures.log",
+      "sha256": "565626d1f4b45fb692201a22ea24742f6831e1bfafe1931d627c35b6c506ee46",
+      "returncode": 7
+    }
+  ],
+  "individual_CPU_logs_included": false,
+  "individual_CPU_log_limit": "Individual authoritative logs remain at exact persistent references; they were not locally downloaded. No remote calls were made for packaging.",
+  "mixed_controller_warning": "The stopped startup-failure client wrote closing text into a reused host log path. This mixed text is preserved as transport history only. Runtime status comes from structured phase receipts and their individual authoritative log hashes.",
+  "actual_successful_CPU_cli_exits": {
+    "rootcause_exec90841": 0,
+    "final_guards_exec50799": 0
+  },
+  "corrected_full_GPU_validation": "pending",
+  "model_weights_cache_input_data_included": false,
+  "new_model_calls": 0,
+  "new_tests": 0
+}

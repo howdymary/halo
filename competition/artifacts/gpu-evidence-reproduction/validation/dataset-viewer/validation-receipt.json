@@ -1,0 +1,1042 @@
+{
+  "schema_version": "gpu-evidence-private-dataset-viewer-check-v1",
+  "status": "passed",
+  "parsers": [
+    "huggingface_hub.DatasetCard",
+    "yaml.safe_load"
+  ],
+  "offline_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "versions": {
+    "huggingface_hub": "1.33.0",
+    "datasets": "5.0.1",
+    "pyarrow": "24.0.0",
+    "PyYAML": "6.0.3"
+  },
+  "default_config": "sft",
+  "configs": [
+    {
+      "config_name": "sft",
+      "expected_counts": {
+        "train": 720
+      },
+      "status": "passed",
+      "counts": {
+        "train": 720
+      },
+      "features": {
+        "train": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "cue_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "messages": {
+            "feature": {
+              "content": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "role": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "native_reasoning_effort": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "presentation_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      }
+    },
+    {
+      "config_name": "main_prompts",
+      "expected_counts": {
+        "train": 720,
+        "validation": 240,
+        "test": 480
+      },
+      "status": "passed",
+      "counts": {
+        "train": 720,
+        "validation": 240,
+        "test": 480
+      },
+      "features": {
+        "train": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "cue_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "messages": {
+            "feature": {
+              "content": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "role": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "native_reasoning_effort": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "presentation_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        "validation": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "cue_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "messages": {
+            "feature": {
+              "content": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "role": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "native_reasoning_effort": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "presentation_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        "test": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "cue_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "messages": {
+            "feature": {
+              "content": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "role": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "native_reasoning_effort": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "presentation_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      }
+    },
+    {
+      "config_name": "main_gold",
+      "expected_counts": {
+        "train": 240,
+        "validation": 80,
+        "test": 160
+      },
+      "status": "passed",
+      "counts": {
+        "train": 240,
+        "validation": 80,
+        "test": 160
+      },
+      "features": {
+        "train": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "composition_tags": {
+            "feature": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "_type": "List"
+          },
+          "cutoff_at": {
+            "dtype": "timestamp[s]",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "fixture": {
+            "dtype": "bool",
+            "_type": "Value"
+          },
+          "gold": {
+            "acceptable_citation_sets": {
+              "feature": {
+                "feature": {
+                  "anchors": {
+                    "feature": {
+                      "dtype": "string",
+                      "_type": "Value"
+                    },
+                    "_type": "List"
+                  },
+                  "source_id": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  }
+                },
+                "_type": "List"
+              },
+              "_type": "List"
+            },
+            "answer": {
+              "_type": "Json"
+            },
+            "decision": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "missing_fields": {
+              "feature": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "reason_code": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "required_citations": {
+              "feature": {
+                "anchors": {
+                  "feature": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  },
+                  "_type": "List"
+                },
+                "source_id": {
+                  "dtype": "string",
+                  "_type": "Value"
+                }
+              },
+              "_type": "List"
+            }
+          },
+          "question": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "requested_field": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "review_status": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "schema_version": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "sources": {
+            "feature": {
+              "body": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "contract_type": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "effective_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "first_verified_available_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "fixture": {
+                "dtype": "bool",
+                "_type": "Value"
+              },
+              "gpu": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "gpus_per_instance": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "provider": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "published_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "raw_price_usd": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "raw_unit": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "region": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "sha256": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "source_id": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "style": {
+                "dtype": "int64",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "task_type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        "validation": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "composition_tags": {
+            "feature": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "_type": "List"
+          },
+          "cutoff_at": {
+            "dtype": "timestamp[s]",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "fixture": {
+            "dtype": "bool",
+            "_type": "Value"
+          },
+          "gold": {
+            "acceptable_citation_sets": {
+              "feature": {
+                "feature": {
+                  "anchors": {
+                    "feature": {
+                      "dtype": "string",
+                      "_type": "Value"
+                    },
+                    "_type": "List"
+                  },
+                  "source_id": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  }
+                },
+                "_type": "List"
+              },
+              "_type": "List"
+            },
+            "answer": {
+              "_type": "Json"
+            },
+            "decision": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "missing_fields": {
+              "feature": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "reason_code": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "required_citations": {
+              "feature": {
+                "anchors": {
+                  "feature": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  },
+                  "_type": "List"
+                },
+                "source_id": {
+                  "dtype": "string",
+                  "_type": "Value"
+                }
+              },
+              "_type": "List"
+            }
+          },
+          "question": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "requested_field": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "review_status": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "schema_version": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "sources": {
+            "feature": {
+              "body": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "contract_type": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "effective_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "first_verified_available_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "fixture": {
+                "dtype": "bool",
+                "_type": "Value"
+              },
+              "gpu": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "gpus_per_instance": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "provider": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "published_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "raw_price_usd": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "raw_unit": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "region": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "sha256": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "source_id": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "style": {
+                "dtype": "int64",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "task_type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        "test": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "composition_tags": {
+            "feature": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "_type": "List"
+          },
+          "cutoff_at": {
+            "dtype": "timestamp[s]",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "fixture": {
+            "dtype": "bool",
+            "_type": "Value"
+          },
+          "gold": {
+            "acceptable_citation_sets": {
+              "feature": {
+                "feature": {
+                  "anchors": {
+                    "feature": {
+                      "dtype": "string",
+                      "_type": "Value"
+                    },
+                    "_type": "List"
+                  },
+                  "source_id": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  }
+                },
+                "_type": "List"
+              },
+              "_type": "List"
+            },
+            "answer": {
+              "_type": "Json"
+            },
+            "decision": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "missing_fields": {
+              "feature": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "reason_code": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "required_citations": {
+              "feature": {
+                "anchors": {
+                  "feature": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  },
+                  "_type": "List"
+                },
+                "source_id": {
+                  "dtype": "string",
+                  "_type": "Value"
+                }
+              },
+              "_type": "List"
+            }
+          },
+          "question": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "requested_field": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "review_status": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "schema_version": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "sources": {
+            "feature": {
+              "body": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "contract_type": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "effective_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "first_verified_available_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "fixture": {
+                "dtype": "bool",
+                "_type": "Value"
+              },
+              "gpu": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "gpus_per_instance": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "provider": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "published_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "raw_price_usd": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "raw_unit": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "region": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "sha256": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "source_id": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "style": {
+                "dtype": "int64",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "task_type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      }
+    },
+    {
+      "config_name": "transfer_prompts",
+      "expected_counts": {
+        "test": 240
+      },
+      "status": "passed",
+      "counts": {
+        "test": 240
+      },
+      "features": {
+        "test": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "cue_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "messages": {
+            "feature": {
+              "content": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "role": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "native_reasoning_effort": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "presentation_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      }
+    },
+    {
+      "config_name": "transfer_gold",
+      "expected_counts": {
+        "test": 80
+      },
+      "status": "passed",
+      "counts": {
+        "test": 80
+      },
+      "features": {
+        "test": {
+          "case_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "composition_tags": {
+            "feature": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "_type": "List"
+          },
+          "cutoff_at": {
+            "dtype": "timestamp[s]",
+            "_type": "Value"
+          },
+          "family_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "fixture": {
+            "dtype": "bool",
+            "_type": "Value"
+          },
+          "gold": {
+            "acceptable_citation_sets": {
+              "feature": {
+                "feature": {
+                  "anchors": {
+                    "feature": {
+                      "dtype": "string",
+                      "_type": "Value"
+                    },
+                    "_type": "List"
+                  },
+                  "source_id": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  }
+                },
+                "_type": "List"
+              },
+              "_type": "List"
+            },
+            "answer": {
+              "_type": "Json"
+            },
+            "decision": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "missing_fields": {
+              "feature": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "reason_code": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "required_citations": {
+              "feature": {
+                "anchors": {
+                  "feature": {
+                    "dtype": "string",
+                    "_type": "Value"
+                  },
+                  "_type": "List"
+                },
+                "source_id": {
+                  "dtype": "string",
+                  "_type": "Value"
+                }
+              },
+              "_type": "List"
+            }
+          },
+          "question": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "requested_field": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "review_status": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "schema_version": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "scope": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "source_format_id": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "sources": {
+            "feature": {
+              "body": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "contract_type": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "effective_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "first_verified_available_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "fixture": {
+                "dtype": "bool",
+                "_type": "Value"
+              },
+              "gpu": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "gpus_per_instance": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "provider": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "published_at": {
+                "dtype": "timestamp[s]",
+                "_type": "Value"
+              },
+              "raw_price_usd": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "raw_unit": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "region": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "sha256": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "source_id": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "style": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          },
+          "split": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "task_type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      }
+    }
+  ],
+  "viewer_jsonl_paths": [
+    "data/development.gold.jsonl",
+    "data/development.prompts.jsonl",
+    "data/test.gold.jsonl",
+    "data/test.prompts.jsonl",
+    "data/train.gold.jsonl",
+    "data/train.jsonl",
+    "data/train.prompts.jsonl",
+    "transfer/transfer.gold.jsonl",
+    "transfer/transfer.prompts.jsonl"
+  ],
+  "viewer_jsonl_file_count": 9,
+  "corpus_file_count_including_provenance_manifests": 11,
+  "excluded_provenance_manifests": [
+    "data/manifest.json",
+    "transfer/manifest.json"
+  ],
+  "corpus_sha256_before": {
+    "data/development.gold.jsonl": "2622682b006f2a6605a01ba81fb2725c34d7390167ec469eca78053018c7e249",
+    "data/development.prompts.jsonl": "501a1205d773c06cba8a6ea89b2e55b437a20fd36ff326551d41cb349a739853",
+    "data/manifest.json": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+    "data/test.gold.jsonl": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+    "data/test.prompts.jsonl": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+    "data/train.gold.jsonl": "1d4f9dfef8e66a8ab959e7f8aaf4636e3dab9576daeee0c39cfae45f3e80cb4e",
+    "data/train.jsonl": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "data/train.prompts.jsonl": "5a418555e5e0a68f840ac870812ecf3ce7b9216a445c2aae3842afcff8f4306e",
+    "transfer/manifest.json": "463c88ef71ae2c8287107eab26852beab45ca339434482b25c6bc5da6ee1ab5d",
+    "transfer/transfer.gold.jsonl": "0d936845345da34ecc60192b0d95a1f50f7cb5ce67ad19454dd84a8ea072a2b5",
+    "transfer/transfer.prompts.jsonl": "c076522a150aa4d038bebab876bfd649996aed5f25d0a999152d52ffa579eb45"
+  },
+  "corpus_sha256_after": {
+    "data/development.gold.jsonl": "2622682b006f2a6605a01ba81fb2725c34d7390167ec469eca78053018c7e249",
+    "data/development.prompts.jsonl": "501a1205d773c06cba8a6ea89b2e55b437a20fd36ff326551d41cb349a739853",
+    "data/manifest.json": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+    "data/test.gold.jsonl": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+    "data/test.prompts.jsonl": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+    "data/train.gold.jsonl": "1d4f9dfef8e66a8ab959e7f8aaf4636e3dab9576daeee0c39cfae45f3e80cb4e",
+    "data/train.jsonl": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+    "data/train.prompts.jsonl": "5a418555e5e0a68f840ac870812ecf3ce7b9216a445c2aae3842afcff8f4306e",
+    "transfer/manifest.json": "463c88ef71ae2c8287107eab26852beab45ca339434482b25c6bc5da6ee1ab5d",
+    "transfer/transfer.gold.jsonl": "0d936845345da34ecc60192b0d95a1f50f7cb5ce67ad19454dd84a8ea072a2b5",
+    "transfer/transfer.prompts.jsonl": "c076522a150aa4d038bebab876bfd649996aed5f25d0a999152d52ffa579eb45"
+  },
+  "readme_sha256": "edaa69b81dc5883b40e8e057f7088cb8ec52f30c4c63eed26a5b5c05e520bafd",
+  "draft_card_sha256": "edaa69b81dc5883b40e8e057f7088cb8ec52f30c4c63eed26a5b5c05e520bafd",
+  "validator_source_sha256": "e693a04e5dec5f3ec215170a9b2b1cc2e1c52a7562df8c8b78afcc8958c8d120",
+  "data_bytes_modified": false,
+  "hosted_viewer_verified": false,
+  "publication_performed": false,
+  "model_calls": 0,
+  "statistical_tests": 0,
+  "scope": "Local installed JSON builder compatibility only; no Hub upload, remote download or hosted viewer result.",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "process_exit_code": 0,
+  "stdout": "{\"status\": \"passed\", \"output\": \"/tmp/dataset-viewer-check.json\", \"model_calls\": 0, \"statistical_tests\": 0}\n",
+  "stderr": "\nGenerating train split: 0 examples [00:00, ? examples/s]\nGenerating train split: 720 examples [00:00, 53497.83 examples/s]\n\nGenerating train split: 0 examples [00:00, ? examples/s]\nGenerating train split: 720 examples [00:00, 81716.06 examples/s]\n\nGenerating validation split: 0 examples [00:00, ? examples/s]\nGenerating validation split: 240 examples [00:00, 63421.94 examples/s]\n\nGenerating test split: 0 examples [00:00, ? examples/s]\nGenerating test split: 480 examples [00:00, 82548.11 examples/s]\n\nGenerating train split: 0 examples [00:00, ? examples/s]\nGenerating train split: 240 examples [00:00, 10041.33 examples/s]\n\nGenerating validation split: 0 examples [00:00, ? examples/s]\nGenerating validation split: 80 examples [00:00, 8364.98 examples/s]\n\nGenerating test split: 0 examples [00:00, ? examples/s]\nGenerating test split: 160 examples [00:00, 11475.72 examples/s]\n\nGenerating test split: 0 examples [00:00, ? examples/s]\nGenerating test split: 240 examples [00:00, 40404.31 examples/s]\n\nGenerating test split: 0 examples [00:00, ? examples/s]\nGenerating test split: 80 examples [00:00, 4904.61 examples/s]\n",
+  "document_configuration_sources": [
+    {
+      "url": "https://huggingface.co/docs/hub/datasets-manual-configuration",
+      "scrape_id": "01a250bb-19ae-7739-b288-4ee65d231d4a",
+      "reported_credits_used": 1,
+      "source_cached_at_utc": "2026-12-06T11:27:58.455Z"
+    },
+    {
+      "url": "https://huggingface.co/docs/hub/datasets-data-files-configuration",
+      "scrape_id": "01a250bb-199d-718b-860c-a8b8a66254ab",
+      "reported_credits_used": 1,
+      "source_cached_at_utc": "2026-12-06T18:32:54.862Z"
+    }
+  ],
+  "documentation_accounting_receipt_sha256": "5ef90e003309546f1ca1e6878be993177cbe0710c7042b913e891b7d9cd25eeb",
+  "modal_wrapper_source_sha256": "e525c8256fc3868adcdcfdd3c822a00126fe183d63254be5dac3df0303bdc7d5",
+  "process_log_sha256": "63c6c9f726dc77d1bb4959735e4f95237d98d483408b4ad5d78a8edb39338a56"
+}

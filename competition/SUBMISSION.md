@@ -34,9 +34,12 @@ forecasting outcomes remain future work. Historical availability, contract
 identity, quote units, reuse rights and pretrained-weight timing constrain
 retrospective evidence.
 
-Training: `bash competition/run_gpu_evidence_training.sh /tmp/gpu-evidence-training-seed17 17`.
-The final token-free evaluation command, measured rerun duration and public
-destinations remain pending the running clean reproduction and publication.
+Training uses `bash competition/run_gpu_evidence_training.sh` with a new
+output under verified persistent scratch and the registered seed. The separate
+clean six-pass evaluation matched the original result in a conservatively
+reported **128 minutes**. The initial cold training wrapper failed before
+updates; its corrected IPC handling passed CPU validation and awaits a fresh
+full run. Public model revisions and the final evaluation command await release.
 See `GPU_PROJECT_PLAN.md`, `GPU_EVIDENCE_CONTROLS.md` and the retained artifacts.
 
 **Platforms used.** Modal runs Halo training, evaluation, validation, artifacts

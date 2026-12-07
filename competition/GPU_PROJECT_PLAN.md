@@ -1,7 +1,8 @@
 # GPU evidence grounding and seven-day forecasting
 
 Updated December 7, 2026. The registered GPT-OSS grounding study is complete.
-Its six-pass clean reproduction is running; public release remains pending.
+Its separate six-pass clean reproduction matched the original scores and interval;
+remaining engineering checks and public release are pending.
 The [machine-readable plan](gpu_research_plan.json) records the current state.
 
 The project has two distinct questions. First, does Halo post-training improve
@@ -157,9 +158,11 @@ No test-based retuning, best-seed selection or favorable retry was used.
 
 Both GPT-OSS and Inkling-2-Mini completed native Halo two-step artifact gates.
 Mini's compact 512-token check exhausted its allowance on two training-case cues
-without final JSON. A separate 2048-token adapter-only engineering reload is
-queued with a longer 450-second request allowance. It has no base pair, new
-training, held-out quality claim or effect on primary selection. A full native
+without final JSON. A separate 2048-token adapter-only reload completed both
+correctly with a 450-second request allowance. They used 1321/1212 generated
+tokens, including 1224/1115 reasoning tokens despite the native none hint.
+This checks one already-trained fact graph and two cues. It adds no base pair,
+new training, held-out quality claim or effect on primary selection. A full native
 Mini ranking has not been run. The 96-completion Tinker screen is separately
 hosted development evidence, funded by Iterate. Its GPT-OSS
 endpoint retires December 14 and is not a long-study dependency. Prior Qwen
@@ -254,14 +257,14 @@ freezes matter even when historical inputs have timestamps.
 
 The envelope remains $200 Modal plus $5 Tinker. Existing account credits exceed
 this experiment's envelope; that does not enlarge it. A conservative completed-run
-reconciliation retains $67.35 for development, primary/auxiliary compute, the
+reconciliation retains $68.35 for development, primary/auxiliary compute, the
 six-pass reproduction, cold training check and miscellaneous CPU/storage/network
 allowance. Mini reserves another $3; provider history, native monitoring and the
 shared clock reserve $16. Known selected retained caches/artifacts total 44.724 GiB;
 nine-month storage at $0.15/GiB-month reserves about $60.38. A separate 32 GiB
-planning hold for the new cold cache reserves $43.20, subject to actual postrun
-measurement. The failed optional timestamp prototype holds $1 and has no future
-service commitment. Together these modeled holds total $190.93 of $200.
+planning hold for the combined failed and corrected cold outputs reserves
+$43.20, subject to actual postrun measurement. The failed optional timestamp prototype holds $1 and has no future
+service commitment. Together these modeled holds total $191.93 of $200.
 
 These are conservative planning amounts, not invoices, an account-wide storage
 audit or freshly verified balances. The storage inventory excludes unlisted old
@@ -272,17 +275,25 @@ work. No cache deletion or purchase is authorized by this plan.
 
 Firecrawl keeps its 6,000-credit gross ceiling, including 175 initially debited
 and a 5,825-credit prospective ledger with 40/day. The latest reviewed prospective
-ledger records 26 gross credits and 5,799 remaining. Refunds never expand limits;
+ledger records 28 gross credits and 5,797 remaining. Two documentation-read
+charges were reconciled afterward with their actual operation IDs; that record
+is accounting, not a pre-call reservation. Refunds never expand limits;
 unknown charges remain held. Existing credits have dated expiry evidence beyond
 the study horizon, and the daily intake checks the actual balance before calls.
 
 The portable training command rebuilds exact data, audits masks and resolves
 candidate A with pinned revision and relocated output paths. Its official-image
-CPU preparation passed; end-to-end GPU validation is queued. The exact six-pass
-model evaluation runs from a fresh clean source clone with all three adapters,
-all 480 rows/pass and the frozen native path. It is currently running with a
-warm public-base cache and local adapters. Actual runtime and later anonymous
-public adapter-byte checks will be reported, without a short-runtime claim.
+CPU preparation passed. The initial cold command downloaded its public base
+weights, then failed before optimizer updates when a long scratch TMPDIR
+exceeded the Unix-socket path limit. The 12.8566 GiB output remains intact. A
+short-local-IPC fix passed actual Manager/map2, 720-mask and fault-guard checks
+in the official image; one corrected fresh GPU validation remains pending. The exact six-pass
+model evaluation completed from a fresh clean source clone with all three
+adapters, all 480 rows/pass and the frozen native path. All per-seed scores,
+the aggregate and its family interval matched the original result. This replay
+used a warm public-base cache and local adapters: 7635.815 seconds for evaluation,
+7658.619 seconds for the host command, about 127.64 minutes. It adds no independent
+primary replicates. Anonymous public adapter-byte checks remain pending.
 See [training instructions](GPU_EVIDENCE_TRAINING.md).
 
 Final integrated validation passed all 347 project tests and Ruff in the pinned

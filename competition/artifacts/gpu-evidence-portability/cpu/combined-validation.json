@@ -1,0 +1,123 @@
+{
+  "schema_version": "gpu-evidence-public-training-short-ipc-validation-v1",
+  "status": "passed_cpu_only",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "current_source_sha256": {
+    "competition/run_gpu_evidence_training.sh": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+    "competition/GPU_EVIDENCE_TRAINING.md": "297194645f326eec8738296d272f9ed232937eeba83e1331838d30659044cc52",
+    "competition/gpu_grounding_gptoss_candidate_a.yaml": "8d0a5e4b82b54f07dc9090808f07c036977c86457c585b9c9ec799c2b4e128a6",
+    "competition/gpu_grounding_data.py": "6876b1754b456b2303a56e51154475ba13a1e31608f2f29284afc2965e5acb2e",
+    "competition/gpu_grounding_eval.py": "b74faafd539c933de9115dcce27c85b103ae892adf4c37d874fa375f9fb3a3ed",
+    "competition/gpu_grounding_native_eval.py": "01d5f93ac18aa9eaaf743767c72842d6eb37ff17b6d58cea7c5876a684908193",
+    "competition/gpu_evidence_reproduce_worker.py": "87531f53f15ee97026721182a6cd03d7c3ef8b971b0b8705a336fe855a11d97c"
+  },
+  "original_cold_failure_log_sha256": "76027b6cc54428dd3f4c9935af86f6535728b6f6a08addccd4bb4c39bc3d9c69",
+  "root_cause_proof": {
+    "receipt": "work/release-preparation/training-ipc-validation/rootcause-720mask-receipt.json",
+    "sha256": "7d323445026a238ec45fb18b20cad44a7d08c7b7ddafe2ee25ec8599f21609e6",
+    "remote_output": "/mnt/halo/portable-training-ipc-validation/1796656225833777481",
+    "source_shell_sha256": "5d0df8b3519cdc92bb21ba19c029d4f4e223ad51ed48738080af53a1c5386287",
+    "old_resolved_temp_path_bytes": 296,
+    "new_persistent_output_bytes": 303,
+    "local_temp_bytes": 21,
+    "actual_manager_address_bytes": 53,
+    "actual_public_rows_audited": 720,
+    "old_fresh_manager_and_map2_failures_reproduced": true,
+    "new_map2_two_distinct_workers_cache_reuse_disabled": true,
+    "no_model_weight_files_downloaded": true,
+    "make_lint": "passed",
+    "cli_exit_code": 0
+  },
+  "final_guard_proof": {
+    "receipt": "work/release-preparation/training-ipc-validation/final-guards-receipt.json",
+    "sha256": "cf31de60e887f2a8fbfbe80bb5242b1eccc611d62c81d9201d8c2ef3c670abd7",
+    "remote_output": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725",
+    "source_shell_sha256": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+    "forced_mktemp_failure": {
+      "exit_code": 73,
+      "legitimate_path_resolver_python_calls": 1,
+      "post_mktemp_python_calls": 0,
+      "output_entries": 0,
+      "archive_created": false,
+      "ipc_or_model_work_started": false
+    },
+    "archive_cases": [
+      {
+        "label": "reject-empty",
+        "status": "passed",
+        "original_exit_code": 0,
+        "actual_exit_code": 1,
+        "invalid_path_traversed": false
+      },
+      {
+        "label": "reject-checkout",
+        "status": "passed",
+        "original_exit_code": 0,
+        "actual_exit_code": 1,
+        "invalid_path_traversed": false
+      },
+      {
+        "label": "reject-persistent",
+        "status": "passed",
+        "original_exit_code": 0,
+        "actual_exit_code": 1,
+        "invalid_path_traversed": false
+      },
+      {
+        "label": "reject-symlink",
+        "status": "passed",
+        "original_exit_code": 0,
+        "actual_exit_code": 1,
+        "invalid_path_traversed": false
+      },
+      {
+        "label": "archive-success",
+        "status": "passed",
+        "original_exit_code": 0,
+        "actual_exit_code": 0,
+        "invalid_path_traversed": null
+      },
+      {
+        "label": "archive-original-failure",
+        "status": "passed",
+        "original_exit_code": 7,
+        "actual_exit_code": 7,
+        "invalid_path_traversed": null
+      },
+      {
+        "label": "archive-visible-failure",
+        "status": "passed",
+        "original_exit_code": 0,
+        "actual_exit_code": 1,
+        "invalid_path_traversed": null
+      },
+      {
+        "label": "archive-both-failures",
+        "status": "passed",
+        "original_exit_code": 7,
+        "actual_exit_code": 7,
+        "invalid_path_traversed": null
+      }
+    ],
+    "make_lint": "passed",
+    "cli_exit_code": 0
+  },
+  "validation_sources_sha256": {
+    "modal_validate.py": "c4f186f1aef721813aca06f442651cbcb463fd71779381059d3cc1b9e30751f7",
+    "modal_guards.py": "6a873bb26a886565fe2954721a804c9d7a21ac9e1566b0401fa7ca4b5518e5d2"
+  },
+  "public_diff_sha256": "b4f388817939a441eeee23ada27487d75d68617849458fcda430fdffe72483b0",
+  "startup_transport_failure_preserved": {
+    "wrapper_sha256": "8eabcd98b934481d7493fc37794d1faee7a739cb518de911f228d872cfe5a505",
+    "log_sha256": "68ff7f816559d35cb4ad23ee1fe5f582fd95164a6223077622162839c28a6270",
+    "scope": "Remote module source-path hydration failed before executing the CPU validator; original transport trace retained."
+  },
+  "gpu_jobs_launched": 0,
+  "model_weight_loads": 0,
+  "model_generations": 0,
+  "optimizer_updates": 0,
+  "full_corrected_gpu_training_validation": "pending root review and one authorized fresh run",
+  "scientific_recipe_data_scorer_native_sources_changed": false,
+  "explicit_path_deletions": false,
+  "commit_performed": false
+}

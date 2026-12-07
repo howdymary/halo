@@ -1,0 +1,22 @@
+{
+  "role": "base",
+  "seed": 43,
+  "model": "openai/gpt-oss-20b",
+  "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "base_snapshot": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee",
+  "base_weight_sha256": {
+    "model-00000-of-00002.safetensors": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+    "model-00001-of-00002.safetensors": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+    "model-00002-of-00002.safetensors": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303"
+  },
+  "adapter": null,
+  "adapter_weight_sha256": null,
+  "adapter_config_sha256": null,
+  "config_sha256": "b4d47f7ca5b9f4c2384b0d9922d022812b855c81ad1d6ba992e885656a95d617",
+  "request_sha256": "c39c14b7c2ac4e3c78ef88282690a2114192c3a184bc2d51d2db2f7fae5024f3",
+  "preflight_sha256": "53d1ed20b7cf88eb00cac71597bb226adfd727295ad215430ebefb671df48584",
+  "gpu": "NVIDIA H200",
+  "cuda_device_count": 1,
+  "native_representation": "Frozen Halo native BF16 decode/load with live frozen sinks; raw pinned Hub weight hashes above.",
+  "anonymous_public_downloads": true
+}

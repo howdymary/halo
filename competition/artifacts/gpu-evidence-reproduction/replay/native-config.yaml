@@ -1,0 +1,6 @@
+model_name_or_path: openai/gpt-oss-20b
+model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee
+chat_template: /opt/halo-project/jinja-templates/gpt-oss/gpt-oss-multiturn.jinja
+reset_sinks: false
+train_sinks: false
+attn_implementation: eager

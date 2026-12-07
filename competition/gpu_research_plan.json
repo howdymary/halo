@@ -2,7 +2,7 @@
   "schema_version": 2,
   "study_id": "halo-social-forecast-v1",
   "revision_date_pacific": "2026-12-07",
-  "status": "primary_completed_positive_transfer_inconclusive_release_validation_running",
+  "status": "primary_replay_and_engineering_complete_corrected_training_validation_prepared",
   "human_plan": "GPU_PROJECT_PLAN.md",
   "actual_manifest": {
     "track": "ft-gpt-oss",
@@ -26,7 +26,7 @@
       "priority": "primary entry selected before final-test use",
       "one_gpu_sft_shipped": true,
       "runtime_gate_hardware": "H200",
-      "runtime_status": "Native gate, development and three registered full Halo SFT/base comparisons completed; exact public evaluation reproduction running."
+      "runtime_status": "Original native gates, development, three registered Halo SFT comparisons and a separate fresh six-pass clean evaluation completed."
     },
     {
       "id": "thinkingmachines/Inkling-2-Mini",
@@ -34,7 +34,7 @@
       "priority": "bounded engineering comparison only",
       "one_gpu_sft_shipped": true,
       "runtime_gate_hardware": "H200",
-      "runtime_status": "Two-step native artifact gate passed; initial 512-token structured-output check failed. Two training-case 2048-token engineering reload is queued; no quality ranking or full replication.",
+      "runtime_status": "Native two-step artifact gate and two-training-cue2048-token reload completed. Both outputs passed protocol/JSON/value/citation/proof checks; no held-out quality ranking.",
       "large_replication_authorized_by_runtime_gate": false
     },
     {
@@ -337,7 +337,8 @@
     "development_overlap_reason": "One separately reserved auxiliary GPU may overlap the sequential primary jobs; scientific protocols and source hashes remain fixed.",
     "max_concurrent_auxiliary_gpu_jobs": 1,
     "max_concurrent_total_gpu_jobs": 2,
-    "primary_seed_pairs_remain_sequential": true
+    "primary_seed_pairs_remain_sequential": true,
+    "mini_reasoning_hint_observation": "The native none hint did not imply zero reasoning in these two samples:1224/1115 reasoning tokens of1321/1212 total. A future comparison needs a validated matched reasoning/time/token contract."
   },
   "operating_gates": {
     "proposed_min_valid_development_fraction": 0.95,
@@ -579,7 +580,46 @@
         "gVisor missing /proc/self/clear_refs"
       ]
     },
-    "scientific_source_since_freeze": "unchanged"
+    "scientific_source_since_freeze": "unchanged",
+    "dataset_release_local": {
+      "status": "passed",
+      "configs": 5,
+      "jsonl_files": 9,
+      "manifest_files_excluded": 2,
+      "all11_corpus_hashes_unchanged": true,
+      "hosted_viewer_verified": false
+    },
+    "clean_reproduction": {
+      "status": "completed",
+      "source": "1c83f09cdf23343e8d1013a8607f42b6fd5b64b2",
+      "comparison_sha256": "ffb742c413111ffc2a0eccd46664f07a8a46e214a2129b27cf342fe4aa27d8bd",
+      "model_passes": 6,
+      "presentations_per_pass": 480,
+      "aggregate_and_per_seed_points_exactly_equal_original": true,
+      "all40_family_effect_records_identical": true,
+      "bootstrap_interval_exactly_equal_original": true,
+      "evaluation_subprocess_seconds": 7635.815019083,
+      "host_cli_seconds": 7658.619,
+      "warm_shared_base_cache": true,
+      "local_adapters": true,
+      "stored_headline_predictions_reused": false,
+      "new_training_steps": 0,
+      "independent_primary_replicates_added": 0,
+      "anonymous_public_adapter_byte_checks": "pending publication",
+      "all_per_seed_statistical_records_identical": true,
+      "comparison_method": "Deep semantic equality by keys/values. Serialized object-key order differs between the original and replay JSON exports; original exports are retained unchanged."
+    },
+    "training_portability": {
+      "initial_failure": "AF_UNIX path too long at dataset multiprocessing0/720; no optimizer updates",
+      "original_failed_output_gib": 12.856583,
+      "failed_cache_and_artifacts_retained": true,
+      "corrected_shell_sha256": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+      "combined_official_CPU_proof_sha256": "2cda636079fe62a16efa81793f2e06400e783172eadac3259d3ee10d9f77fe03",
+      "root_cause_check": "Old296-byte TMPDIR fails;720 masks and map2 pass at303-byte persistent output with53-byte actual local Manager socket.",
+      "final_guards": "Checked mktemp failure exits before IPC/archive; no-follow archive rejects unsafe paths and preserves original failure status.",
+      "scientific_recipe_num_proc_data_native_scorer_changes": false,
+      "corrected_full_GPU_validation": "pending"
+    }
   },
   "budget_execution": {
     "primary_and_auxiliary_reserved_usd": 83.95,
@@ -711,10 +751,30 @@
     "public_publishing_completed": false,
     "public_artifact_destinations_proposed_only": true,
     "final_review": false,
-    "three_adapter_clean_evaluation": "running",
-    "cold_cache_training_command": "queued_after_serial_auxiliary_checks",
+    "three_adapter_clean_evaluation": "completed_exact_aggregate_per_seed_points_and_interval",
+    "cold_cache_training_command": "initial_attempt_failed_before_updates_IPC_fix_reviewed_CPU_passed_corrected_fresh_attempt_pending",
     "natural_source_release_rights": "not_established",
-    "timestamp_companion": "one live RFC3161 request rejected by service; no signed token or production integration"
+    "timestamp_companion": "one live RFC3161 request rejected by service; no signed token or production integration",
+    "mini_engineering_check": {
+      "status": "completed",
+      "training_fact_graphs": 1,
+      "presentations": 2,
+      "new_training_steps": 0,
+      "held_out_presentations": 0,
+      "base_pair": false,
+      "all_sample_value_citation_proof_checks_passed": true,
+      "generated_tokens": [
+        1321,
+        1212
+      ],
+      "reasoning_tokens": [
+        1224,
+        1115
+      ],
+      "native_seconds": 489.447,
+      "host_cli_seconds": 552.84,
+      "quality_ranking_established": false
+    }
   },
   "actual_milestones": [
     {
@@ -744,11 +804,11 @@
   "current_budget": {
     "currency": "USD",
     "modal_cap": 200,
-    "modeled_holds_total": 190.9275928,
-    "nominal_unallocated": 9.0724072,
+    "modeled_holds_total": 191.9275928,
+    "nominal_unallocated": 8.0724072,
     "invoice_cost_usd": null,
-    "source_receipt_sha256": "b99b0c578ac3be6ca5079c1f74de2a1289c3bf792b09b7cfda55120ec93ad219",
-    "development_and_compute_and_miscellaneous": 67.35,
+    "source_receipt_sha256": "4ce4628fbeca49fb4387a040fe50f14aeb1a99f90960486cd96043be933b4676",
+    "development_and_compute_and_miscellaneous": 68.35,
     "mini_engineering": 3,
     "prospective_history_monitor_clock": 16,
     "known_retention": 60.3775928,
@@ -758,6 +818,25 @@
     "retention_rate_usd_per_gib_month": 0.15,
     "cold_cache_planning_gib": 32,
     "postrun_gate": "Preserve all artifacts, measure actual cache and revise envelope before further discretionary commitments if above32GiB.",
-    "limitations": "Modeled completed-run upper windows and selected storage inventory, not billing amounts, fresh balances, or a full workspace storage audit. No new purchases or deletion."
+    "limitations": "Modeled completed-run upper windows and selected storage inventory, not billing amounts, fresh balances, or a full workspace storage audit. No new purchases or deletion.",
+    "cold_attempt_holds": {
+      "failed_before_updates": 1,
+      "corrected_fresh_attempt": 3,
+      "replaces_prior_cold_hold": 3,
+      "combined_cold_storage_gib": 32,
+      "first_failed_storage_gib": 12.856583,
+      "extra_retention_hold_added": false
+    }
+  },
+  "current_firecrawl_ledger": {
+    "as_of": "2026-12-07T13:44:32Z",
+    "confirmed_gross_credits": 28,
+    "initial_conservative_intake_debit": 175,
+    "total_study_committed_credits": 203,
+    "remaining_prospective_credits": 5797,
+    "remaining_daily_credits": 12,
+    "open_reservations": 0,
+    "lifetime_cap": 6000,
+    "docs_accounting": "Two already-incurred documentation calls reconciled with actual operation IDs; no retrospective pre-call reservation claim and no new calls executed under that record."
   }
 }

@@ -1,0 +1,61 @@
+{
+  "config_sha256": "b4d47f7ca5b9f4c2384b0d9922d022812b855c81ad1d6ba992e885656a95d617",
+  "created_at": "2026-12-07T12:37:55.136345+00:00",
+  "dataset_kind": "main",
+  "dataset_scope": "Owned controlled scenario generalization with shared question/source grammars, not natural news or forecasting skill.",
+  "dataset_sha256": "9301b3e9504077443e67add153ef98255cecfd2358e338105b85fb5c1951efc9",
+  "mode": "three_adapter_primary_mean_reproduction",
+  "model": "openai/gpt-oss-20b",
+  "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "no_installation": true,
+  "no_uploads": true,
+  "pairs": [
+    {
+      "adapter": {
+        "kind": "local",
+        "path": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/adapter/checkpoint-90"
+      },
+      "seed": 17
+    },
+    {
+      "adapter": {
+        "kind": "local",
+        "path": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed29/adapter/checkpoint-90"
+      },
+      "seed": 29
+    },
+    {
+      "adapter": {
+        "kind": "local",
+        "path": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/adapter/checkpoint-90"
+      },
+      "seed": 43
+    }
+  ],
+  "policy": {
+    "all_failures_retained": true,
+    "artifact_preparation_wall_seconds": 1200,
+    "do_sample": false,
+    "gptoss_sinks": "live_frozen",
+    "max_generated_tokens": 2048,
+    "max_prompt_tokens": 4096,
+    "native_final_prefill": true,
+    "stage_wall_seconds": 3150
+  },
+  "public_downloads_anonymous": true,
+  "release_protocol_sha256": "6b8fdc464f265f6abe27ced06db19fa7c7d773786ad66ed2c4d43ecfb286b04d",
+  "schema_version": "gpu-evidence-public-reproduction-run-v1",
+  "seed_label_basis": "Canonical adapter arguments checked against per-seed weight and configuration hashes.",
+  "source_sha256": {
+    "competition/gpu_evidence_reproduce.py": "e3e9d995e905d5244ed2c17f44b79193f0a866e2f33c2cc37adbbedae6c88b62",
+    "competition/gpu_evidence_reproduce_worker.py": "87531f53f15ee97026721182a6cd03d7c3ef8b971b0b8705a336fe855a11d97c",
+    "competition/gpu_grounding_comparison.py": "2875ccae52b2dd9566c93e729f423ed2f2132738a86dec48d4635d49874c1a9a",
+    "competition/gpu_grounding_data.py": "6876b1754b456b2303a56e51154475ba13a1e31608f2f29284afc2965e5acb2e",
+    "competition/gpu_grounding_eval.py": "b74faafd539c933de9115dcce27c85b103ae892adf4c37d874fa375f9fb3a3ed",
+    "competition/gpu_grounding_native_eval.py": "01d5f93ac18aa9eaaf743767c72842d6eb37ff17b6d58cea7c5876a684908193",
+    "competition/gpu_grounding_native_model.py": "55cad463eb69e430c04dd7e8886c5848fb8894e1e45f750dfe226ca250dd805d",
+    "competition/gpu_grounding_native_protocol.py": "7e361cfaa952103222ade6a99abf5e9dde6802c0fa8db431cb164ba85b70a8d6",
+    "competition/gpu_grounding_registered_run.py": "f7ed9cc644865db73843ed10bd8a95b7006976277765600eb87b5b7c1740fc0c",
+    "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc"
+  }
+}

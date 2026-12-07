@@ -1,0 +1,25 @@
+{
+  "adapter": {
+    "kind": "local",
+    "path": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed43/adapter/checkpoint-90"
+  },
+  "adapter_config_expected_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+  "adapter_expected_sha256": "aff079c913a8e6b04074746c5e7a2c6955af867cab501de744fbb82bc4da821a",
+  "cache": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/hf",
+  "common_identity": {
+    "dataset_sha256": "9301b3e9504077443e67add153ef98255cecfd2358e338105b85fb5c1951efc9",
+    "evaluation_policy_sha256": "adbd46f592b962b3e1c47d1c34cc282b18564fc11371d66daa3a915d1d15dd76",
+    "protocol_sha256": "e1dfec9d85cc74424eead6e7723c14a265778dc7287bb512948bd13f4222874d"
+  },
+  "config": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/clean-reproduction/native-config.yaml",
+  "dataset": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/clean-reproduction/dataset",
+  "expected_prompts_sha256": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+  "expected_rows": 480,
+  "expected_split": "test",
+  "expected_template_sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+  "output": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/clean-reproduction/sft-seed43",
+  "prompt_filename": "test.prompts.jsonl",
+  "role": "sft",
+  "seed": 43,
+  "stage_wall_seconds": 3150
+}

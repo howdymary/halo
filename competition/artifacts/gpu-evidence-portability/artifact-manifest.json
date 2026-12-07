@@ -1,0 +1,181 @@
+{
+  "schema_version": "gpu-evidence-portability-artifact-manifest-v1",
+  "scope": "Initial before-update cold failure plus split CPU-only short-local-IPC correction proofs; full corrected GPU result pending.",
+  "files": [
+    {
+      "target": "initial-cold/raw-training.log.gz",
+      "category": "actual-preupdate-runtime-failure",
+      "source_reference": "work/auxiliary-execution/cold-training-remote.log",
+      "original_bytes": 53377,
+      "original_sha256": "76027b6cc54428dd3f4c9935af86f6535728b6f6a08addccd4bb4c39bc3d9c69",
+      "packaged_bytes": 6333,
+      "packaged_sha256": "9f6aa46764c44593a91a12849a39cc1d4a1fb402a185f5a327146d1386c17332",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "initial-cold/returned-receipt.json",
+      "category": "original-returned-runtime-receipt",
+      "source_reference": "work/auxiliary-execution/training-command-generate-receipt-1796655527041927000.json",
+      "original_bytes": 1478,
+      "original_sha256": "1953092104df8953d756bd0af9a7373d73267a10fa91458433ddb43bf751e6f7",
+      "packaged_bytes": 1478,
+      "packaged_sha256": "1953092104df8953d756bd0af9a7373d73267a10fa91458433ddb43bf751e6f7",
+      "compression": "none"
+    },
+    {
+      "target": "initial-cold/remote-receipt.json",
+      "category": "remote-runtime-receipt",
+      "source_reference": "work/auxiliary-execution/cold-training-remote-receipt.json",
+      "original_bytes": 1436,
+      "original_sha256": "945df8db3d32dbd4c238533513cdf71e0375c7d0c94bad2ecb81e1b0b439f711",
+      "packaged_bytes": 1436,
+      "packaged_sha256": "945df8db3d32dbd4c238533513cdf71e0375c7d0c94bad2ecb81e1b0b439f711",
+      "compression": "none"
+    },
+    {
+      "target": "initial-cold/whole-output-retention-metadata.json",
+      "category": "metadata-only-no-cache-or-weights",
+      "source_reference": "work/auxiliary-execution/cold-output-retention-1796655582838627000.json",
+      "original_bytes": 9663,
+      "original_sha256": "37bfdbb86889345e142845dab0e05c59a0b1d81584f6d1caf0d3be6e9484ef11",
+      "packaged_bytes": 9663,
+      "packaged_sha256": "37bfdbb86889345e142845dab0e05c59a0b1d81584f6d1caf0d3be6e9484ef11",
+      "compression": "none"
+    },
+    {
+      "target": "cpu/rootcause-720mask-receipt.json",
+      "category": "actual-official-image-rootcause-CPU-proof",
+      "source_reference": "work/release-preparation/training-ipc-validation/rootcause-720mask-receipt.json",
+      "original_bytes": 9865,
+      "original_sha256": "7d323445026a238ec45fb18b20cad44a7d08c7b7ddafe2ee25ec8599f21609e6",
+      "packaged_bytes": 9865,
+      "packaged_sha256": "7d323445026a238ec45fb18b20cad44a7d08c7b7ddafe2ee25ec8599f21609e6",
+      "compression": "none"
+    },
+    {
+      "target": "cpu/final-guards-receipt.json",
+      "category": "actual-official-image-final-guard-CPU-proof",
+      "source_reference": "work/release-preparation/training-ipc-validation/final-guards-receipt.json",
+      "original_bytes": 4150,
+      "original_sha256": "cf31de60e887f2a8fbfbe80bb5242b1eccc611d62c81d9201d8c2ef3c670abd7",
+      "packaged_bytes": 4150,
+      "packaged_sha256": "cf31de60e887f2a8fbfbe80bb5242b1eccc611d62c81d9201d8c2ef3c670abd7",
+      "compression": "none"
+    },
+    {
+      "target": "cpu/combined-validation.json",
+      "category": "split-phase-CPU-proof-accounting",
+      "source_reference": "work/release-preparation/training-ipc-validation/combined-validation.json",
+      "original_bytes": 5194,
+      "original_sha256": "2cda636079fe62a16efa81793f2e06400e783172eadac3259d3ee10d9f77fe03",
+      "packaged_bytes": 5194,
+      "packaged_sha256": "2cda636079fe62a16efa81793f2e06400e783172eadac3259d3ee10d9f77fe03",
+      "compression": "none"
+    },
+    {
+      "target": "cpu/source/modal_validate.py.gz",
+      "category": "exact-tested-rootcause-wrapper-source",
+      "source_reference": "work/release-preparation/training-ipc-validation/modal_validate.py",
+      "original_bytes": 11093,
+      "original_sha256": "c4f186f1aef721813aca06f442651cbcb463fd71779381059d3cc1b9e30751f7",
+      "packaged_bytes": 3859,
+      "packaged_sha256": "f2cce351d7f9bce71c84094bfe97b292d920f3f88912db3aebd01dcf9f79322c",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "cpu/source/modal_guards.py.gz",
+      "category": "exact-tested-final-guards-wrapper-source",
+      "source_reference": "work/release-preparation/training-ipc-validation/modal_guards.py",
+      "original_bytes": 7839,
+      "original_sha256": "6a873bb26a886565fe2954721a804c9d7a21ac9e1566b0401fa7ca4b5518e5d2",
+      "packaged_bytes": 2800,
+      "packaged_sha256": "23b9b896bbe4bced8595a78b5e6872883a0af2b510c435f368ae1b46b70e5def",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "transport/startup-failed-wrapper.py.gz",
+      "category": "pre-runtime-hydration-transport-history",
+      "source_reference": "work/release-preparation/training-ipc-validation/startup-failed-modal_validate.py",
+      "original_bytes": 11044,
+      "original_sha256": "8eabcd98b934481d7493fc37794d1faee7a739cb518de911f228d872cfe5a505",
+      "packaged_bytes": 3843,
+      "packaged_sha256": "cf3c7a0642bf1981f7fe6770d59346396983481cf669fc2f0440c9dd7787c017",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "transport/startup-failed-controller.log.gz",
+      "category": "pre-runtime-hydration-transport-history",
+      "source_reference": "work/release-preparation/training-ipc-validation/startup-failed-run.log",
+      "original_bytes": 17759,
+      "original_sha256": "68ff7f816559d35cb4ad23ee1fe5f582fd95164a6223077622162839c28a6270",
+      "packaged_bytes": 1145,
+      "packaged_sha256": "66e6b057b3ff506cbf5f59b6e8da9117fa4579969b918dd25f9899b319297d28",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "transport/mixed-controller-history.log.gz",
+      "category": "mixed-controller-text-never-used-for-runtime-status",
+      "source_reference": "work/release-preparation/training-ipc-validation/run.log",
+      "original_bytes": 24220,
+      "original_sha256": "bccef0cbc644b7f112bd4b55a3c533de78852f42f8255861ba03bffe4fb743da",
+      "packaged_bytes": 4409,
+      "packaged_sha256": "b5a9f709c65797151b7530fb24b06041d92ba9ebadc6a82ae1547fe3917ca53c",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "transport/final-guards-controller.log.gz",
+      "category": "clean-CPU-controller-history",
+      "source_reference": "work/release-preparation/training-ipc-validation/guard-run.log",
+      "original_bytes": 4918,
+      "original_sha256": "0ef80f34443ba9133c4e15ed77821862cda15e3bcf7a2657275e83026b4ceae9",
+      "packaged_bytes": 1530,
+      "packaged_sha256": "404f08d5d7b16a757d573d5693326158d563cfb0d68d77c975ac78d5ce114339",
+      "compression": "deterministic-gzip"
+    },
+    {
+      "target": "cpu/public-shell-doc.diff",
+      "category": "reviewed-operational-source-diff-only",
+      "source_reference": "work/release-preparation/training-ipc-validation/public-shell-doc.diff",
+      "original_bytes": 11733,
+      "original_sha256": "b4f388817939a441eeee23ada27487d75d68617849458fcda430fdffe72483b0",
+      "packaged_bytes": 11733,
+      "packaged_sha256": "b4f388817939a441eeee23ada27487d75d68617849458fcda430fdffe72483b0",
+      "compression": "none"
+    },
+    {
+      "target": "references.json",
+      "category": "provenance-and-status-boundaries",
+      "source_reference": "derived from exact retained receipts",
+      "original_bytes": 7362,
+      "original_sha256": "7881ca97fefb493a3c7f23d33b7b3004b886fe6b000fb391a785f0e434a68cbe",
+      "packaged_bytes": 7362,
+      "packaged_sha256": "7881ca97fefb493a3c7f23d33b7b3004b886fe6b000fb391a785f0e434a68cbe",
+      "compression": "none"
+    },
+    {
+      "target": "README.md",
+      "category": "bundle-scope",
+      "source_reference": "authored factual scope explanation",
+      "original_bytes": 2938,
+      "original_sha256": "0825f6c4546546efd053793225deb874157955c3a8626b3375cef332d66a3cac",
+      "packaged_bytes": 2938,
+      "packaged_sha256": "0825f6c4546546efd053793225deb874157955c3a8626b3375cef332d66a3cac",
+      "compression": "none"
+    }
+  ],
+  "compression": {
+    "format": "gzip",
+    "level": 9,
+    "mtime": 0,
+    "OS_byte": 255,
+    "roundtrip_original_bytes_verified": true
+  },
+  "no_model_weights_cache_or_dataset_inputs": true,
+  "no_private_author_review_approval_files": true,
+  "original_final_and_replay_bundles_unchanged": true,
+  "new_remote_calls": 0,
+  "new_runtime_or_test_executions": 0,
+  "new_model_generations": 0,
+  "corrected_full_GPU_validation": "pending",
+  "publication_performed": false
+}

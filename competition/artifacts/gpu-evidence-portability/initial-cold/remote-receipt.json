@@ -1,0 +1,35 @@
+{
+  "status": "failed",
+  "returncode": 1,
+  "started_at": "2026-12-07T14:56:23.409408+00:00",
+  "output": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1",
+  "command": [
+    "bash",
+    "competition/run_gpu_evidence_training.sh",
+    "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1",
+    "17"
+  ],
+  "source_commit": "bdd4dd133afc3821f286c9f8be389ac3f2337da1",
+  "protocol_sha256": "824d439f1ff8aa0fe416bbdfec26663612ebd6794baf93ef63fbd47fccc562c3",
+  "root_review_sha256": "99666cc80347907849ecbd4e392e193955874331a7743c946bb29d62bfc0452a",
+  "cold_cache_preexisting": false,
+  "shared_cache_reused": false,
+  "cache_and_all_artifacts_retained": true,
+  "new_held_out_responses": 0,
+  "canonical_artifact_replaced": false,
+  "new_independent_scientific_replicate": false,
+  "public_publication_authorized": false,
+  "function_timeout_seconds": 1350,
+  "startup_timeout_seconds": 120,
+  "idle_cap_seconds": 2,
+  "invoice_cost_usd": null,
+  "subprocess_wall_seconds": 141.326504837,
+  "log": "/mnt/halo/portable-training-command/bdd4dd13-seed17-cold-one-attempt-v1.log",
+  "log_sha256": "76027b6cc54428dd3f4c9935af86f6535728b6f6a08addccd4bb4c39bc3d9c69",
+  "cache_retention_footprint": {
+    "regular_files": 55,
+    "regular_file_bytes_excluding_symlinks": 13794984838
+  },
+  "finished_at": "2026-12-07T14:58:46.164425+00:00",
+  "function_wall_seconds_before_commit": 142.755055414
+}

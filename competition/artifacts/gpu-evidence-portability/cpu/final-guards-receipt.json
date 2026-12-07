@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "output": "/mnt/halo/portable-training-ipc-validation/final-guards-1796656435417477725",
+  "gpu_requested": false,
+  "model_weight_downloads": 0,
+  "model_generations": 0,
+  "mask_audit_reruns": 0,
+  "source_sha256": {
+    "competition/run_gpu_evidence_training.sh": "1418c1e8951f79d16c67cb2701cd72cc66eced4dd10ecb2429a6c64e8dd25b0b",
+    "competition/GPU_EVIDENCE_TRAINING.md": "297194645f326eec8738296d272f9ed232937eeba83e1331838d30659044cc52"
+  },
+  "checks": [
+    {
+      "label": "make-lint",
+      "returncode": 0,
+      "log_sha256": "642b1cc4c7c578e6b0a9e98d1be540bd8662bbce7da3484889dc911851ac6474"
+    },
+    {
+      "label": "shell-syntax",
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "forced-mktemp-failure",
+      "returncode": 73,
+      "log_sha256": "c6781042d1ceaaec6212dec40eb02aca231b23a18725b2771f79157ba985d5b0"
+    },
+    {
+      "label": "reject-empty",
+      "returncode": 1,
+      "log_sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2"
+    },
+    {
+      "label": "reject-checkout",
+      "returncode": 1,
+      "log_sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2"
+    },
+    {
+      "label": "reject-persistent",
+      "returncode": 1,
+      "log_sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2"
+    },
+    {
+      "label": "reject-symlink",
+      "returncode": 1,
+      "log_sha256": "5813ac2b23c11f3d5c23c0f06c8d881e67ab85a1433fd919f51996822b952db2"
+    },
+    {
+      "label": "archive-success",
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "archive-original-failure",
+      "returncode": 7,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "archive-visible-failure",
+      "returncode": 1,
+      "log_sha256": "3271fca74fe85cad8123720cec39cd4d2f6da537eceff83d2657d5ee80135fb6"
+    },
+    {
+      "label": "archive-both-failures",
+      "returncode": 7,
+      "log_sha256": "565626d1f4b45fb692201a22ea24742f6831e1bfafe1931d627c35b6c506ee46"
+    }
+  ],
+  "forced_mktemp_failure": {
+    "exit_code": 73,
+    "legitimate_path_resolver_python_calls": 1,
+    "post_mktemp_python_calls": 0,
+    "output_entries": 0,
+    "archive_created": false,
+    "ipc_or_model_work_started": false
+  },
+  "archive_cases": [
+    {
+      "label": "reject-empty",
+      "status": "passed",
+      "original_exit_code": 0,
+      "actual_exit_code": 1,
+      "invalid_path_traversed": false
+    },
+    {
+      "label": "reject-checkout",
+      "status": "passed",
+      "original_exit_code": 0,
+      "actual_exit_code": 1,
+      "invalid_path_traversed": false
+    },
+    {
+      "label": "reject-persistent",
+      "status": "passed",
+      "original_exit_code": 0,
+      "actual_exit_code": 1,
+      "invalid_path_traversed": false
+    },
+    {
+      "label": "reject-symlink",
+      "status": "passed",
+      "original_exit_code": 0,
+      "actual_exit_code": 1,
+      "invalid_path_traversed": false
+    },
+    {
+      "label": "archive-success",
+      "status": "passed",
+      "original_exit_code": 0,
+      "actual_exit_code": 0,
+      "invalid_path_traversed": null
+    },
+    {
+      "label": "archive-original-failure",
+      "status": "passed",
+      "original_exit_code": 7,
+      "actual_exit_code": 7,
+      "invalid_path_traversed": null
+    },
+    {
+      "label": "archive-visible-failure",
+      "status": "passed",
+      "original_exit_code": 0,
+      "actual_exit_code": 1,
+      "invalid_path_traversed": null
+    },
+    {
+      "label": "archive-both-failures",
+      "status": "passed",
+      "original_exit_code": 7,
+      "actual_exit_code": 7,
+      "invalid_path_traversed": null
+    }
+  ],
+  "explicit_path_deletions": false,
+  "independent_archive_path_validation": true,
+  "no_public_preparation_or_model_work_on_mktemp_failure": true
+}

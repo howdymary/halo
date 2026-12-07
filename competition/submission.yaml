@@ -58,7 +58,7 @@ run:
   config: "competition/gpu_grounding_gptoss_candidate_a.yaml" # selected development recipe; final public rerun pending
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # native GPT-OSS train/save/reload gate hardware
-  minutes: null     # how long the command takes on that hardware
+  minutes: 128      # conservative ceiling of measured 127.64-minute host replay; warm base cache/local adapters
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -146,7 +146,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/gpu_grounding_gptoss_candidate_a.yaml"
-  command: "bash competition/run_gpu_evidence_training.sh /tmp/gpu-evidence-training-seed17 17"
+  command: "bash competition/run_gpu_evidence_training.sh \"${HALO_DATA_ROOT:?Set a verified persistent scratch directory}/gpu-evidence-training-seed17-$(date +%s)-$\" 17"
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/gpu_grounding_data.py"
   generated_with: ["OpenAI Codex: GPT-6 (generator and owned prose authoring; no API teacher completions)"]    # models that generated the data, each as "<service>: <model>"
@@ -208,7 +208,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. The exact three-adapter public evaluation reproduction is running; public artifact publication is pending participant instruction. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini has only bounded engineering evidence, with a two-training-case full-token reload queued."
+notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. A separate fresh six-pass replay matched the original three-checkpoint result; public anonymous-byte checks and publication are pending participant instruction. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini completed a two-training-cue full-token reload, without held-out ranking. The initial cold training command failed before optimizer updates on a long IPC path; the corrected wrapper passed targeted official-image CPU checks and awaits one fresh full validation."
 limitations: "Owned fictional fixtures share question and source grammars across splits. Rules score 1.0 on the controlled test; the fixed two-shot base control is not an exhaustive prompt search. Secondary format/fact transfer interval spans zero and has 13 trained non-JSON-object responses. SFT inference uses more tokens and wall time; literal-citation precision regresses for two seeds. No natural X/news reliability, social-signal forecasting gain, popularity-susceptibility improvement or causal market impact is established. Seven-day prospective outcomes mature after the deadline; historical vintages, weights and reuse rights limit retrospective claims."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -233,7 +233,7 @@ extra:
   grounding_model_plan: "competition/gpu_grounding_model_plan.json"
   development_quality: "Development only: grounded success0.6916666666666667 base vs0.9958333333333333 SFT; 20families/240presentations; generic20/24 vs21/24. RecipeA selected before final testing; candidateB notrun."
   grounding_execution_summary: "competition/artifacts/gpu-grounding-execution/development-summary.json"
-  grounding_stage: "All three primary seed pairs completed. Controlled train/dev/test:720/240/480 presentations; test40 families. Full six-pass clean evaluation reproduction is running, not pooled with the original estimate."
+  grounding_stage: "All three primary seed pairs completed. Controlled train/dev/test:720/240/480 presentations; test40 families. Full six-pass clean evaluation reproduction matched the original estimate; it is not pooled as new primary replicates."
   partner_credit_status: "White Circle USD 500 promo activated; Baseten dashboard confirmed USD 100 Model APIs and USD 100 Sandboxes. Neither is claimed as substantive project use. Tinker access funded by Iterate, not Halo."
   forecast_project_plan: "competition/GPU_SOCIAL_FORECAST_PLAN.md"
   forecast_source_intake: "competition/gpu_forecast_intake_plan.json"
@@ -253,3 +253,5 @@ extra:
   secondary_transfer: "Canonical seed17 only: base0.7166666666666667; SFT0.8083333333333333; delta0.09166666666666666; 20-family interval[-0.0125,0.19166666666666668], inconclusive; 13 SFT outputs were not JSON objects"
   controlled_test_controls: "Rules1.0; always-abstain0.5; first-record-answer0.175; fixed two-training-example base0.6520833333333333. Separate controls, not the registered zero-shot pair or proof of prompt optimality"
   final_source_freeze: "858f830a frozen primary source; no changes to original gpu_grounding source/config after freeze"
+  clean_reproduction: "competition/artifacts/gpu-evidence-reproduction; fresh6x480 outputs; exact aggregate/perseed scores and interval; eval7635.815019083s; host7658.619s. Warm shared public-base cache, local adapters; not anonymous public-adapter transport proof."
+  training_portability: "competition/artifacts/gpu-evidence-portability; initial AF_UNIX long-temp failure before updates preserved; shell1418c1e8 corrected short-local-IPC and no-follow retention; combined CPU proof2cda6360. Recipe/data/native/scorer/num_proc unchanged; corrected full GPU validation pending."

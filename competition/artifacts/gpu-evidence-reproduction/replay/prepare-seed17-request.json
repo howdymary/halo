@@ -1,0 +1,14 @@
+{
+  "adapter": {
+    "kind": "local",
+    "path": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/registrations/1796637142894312484/attempts/final-a-480-seed17/adapter/checkpoint-90"
+  },
+  "adapter_config_expected_sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+  "adapter_expected_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+  "cache": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/hf",
+  "config": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/clean-reproduction/native-config.yaml",
+  "output": "/__modal/volumes/vo-6tEaBGsBwMlPM9R1K8QeQz/gpu-grounding-runtime/auxiliary/canonical17-uuidfixed-1c83f09c-20261207T112704188Z/clean-reproduction/prepared-seed17",
+  "prepare_only": true,
+  "role": "sft",
+  "seed": 17
+}
