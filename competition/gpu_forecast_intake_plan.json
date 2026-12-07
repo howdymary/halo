@@ -1,0 +1,5508 @@
+{
+  "schema_version": 1,
+  "study_id": "halo-social-forecast-v1",
+  "status": "draft_intake_and_experiment_design_not_a_frozen_protocol",
+  "created_at_utc": "2026-12-07 03:24:18 UTC",
+  "created_on_pacific_date": "2026-12-06",
+  "project_plan": "competition/GPU_SOCIAL_FORECAST_PLAN.md",
+  "intake_role_policy": "Source-type routing hints require semantic review; a price_candidate is not an extracted or approved numeric label.",
+  "probe_storage": {
+    "volume": "halo-competition-howdymary",
+    "prefix": "/grounding/halo-social-forecast-v1/intake-probes-20261207/raw",
+    "status": "uploaded_private_raw_candidates"
+  },
+  "hypothesis": "Point-in-time X/news information improves GPU rental-price forecasts; Halo post-training improves use of a fixed evidence packet",
+  "scope": {
+    "price_unit": "USD/GPU-hour",
+    "horizons_days": [
+      1,
+      3,
+      7
+    ],
+    "primary_horizon_days": 7,
+    "initial_contract_count_target": [
+      8,
+      12
+    ],
+    "minimum_provider_target": 3,
+    "cohort_selection": "Coverage and exact identity before forecast scores; no performance-based selection",
+    "legacy_collector_median_vs_live_contract": "separate cohorts and targets",
+    "existing_sources_inventoried": 94,
+    "existing_registered_pages_captured": 90,
+    "existing_restrictive_feeds_skipped": 4,
+    "existing_candidate_x_ids": 1747,
+    "existing_candidate_web_pages": 145,
+    "supervised_examples_created": 0
+  },
+  "time_contract": {
+    "proposed_quote_window_utc": [
+      "17:00",
+      "19:00"
+    ],
+    "feature_cutoff_utc": "19:00",
+    "issuance_deadline_utc": "20:00",
+    "truth": "First compatible retained target-date quote within the window, settled after that UTC day ends; first vintage preserved",
+    "published_is_not_available_at": true,
+    "effective_is_not_published_at": true,
+    "first_observed_never_backdated": true,
+    "current_engagement_never_backdated": true,
+    "latest_edited_body_not_assumed_original": true,
+    "historical_exception": "Separate qualified archive reconstruction with immutable content version and verified historical observation; never silently overwrite actual first-observed time",
+    "registered_start_date": null,
+    "registered_final_analysis_date": null,
+    "practical_minimum_improvement": null,
+    "pending_before_freeze": [
+      "Data-vintage audit",
+      "Cohort and origin calendar",
+      "Rights and credential-free public reproduction path",
+      "Output representation/support",
+      "Development-based precision/power and evaluation length",
+      "Practical effect and failure/calibration criteria"
+    ]
+  },
+  "schema_tables": {
+    "sources": [
+      "source_id",
+      "owner_id",
+      "official_identity",
+      "endpoint",
+      "collector",
+      "access_requirement",
+      "earliest_qualified_date",
+      "latest_qualified_date",
+      "known_gaps",
+      "cadence",
+      "request_cap",
+      "license_or_terms_version",
+      "access_decision",
+      "retention_decision",
+      "training_decision",
+      "public_release_decision"
+    ],
+    "captures": [
+      "capture_id",
+      "request_without_credentials",
+      "source_url",
+      "canonical_url",
+      "retrieved_at",
+      "first_observed_at",
+      "reported_published_at",
+      "edit_or_revision_id",
+      "reported_updated_at",
+      "event_at",
+      "effective_at",
+      "raw_sha256",
+      "content_span_pointer",
+      "transformations",
+      "http_status",
+      "cursor",
+      "interval_completeness"
+    ],
+    "price_observations": [
+      "observation_id",
+      "contract_id",
+      "source_id",
+      "provider",
+      "gpu_model",
+      "variant",
+      "vram_gb",
+      "gpu_count",
+      "region",
+      "instrument_class",
+      "commitment",
+      "pricing_tier",
+      "native_unit",
+      "native_currency",
+      "native_price",
+      "usd_per_gpu_hour",
+      "included_resources",
+      "tax_basis",
+      "quote_at",
+      "observed_at",
+      "vintage_id",
+      "availability_flag",
+      "quality_flags"
+    ],
+    "events": [
+      "event_id",
+      "source_document_ids",
+      "event_family_id",
+      "quoted_span_offsets",
+      "affected_entities",
+      "target_relevance",
+      "event_type",
+      "announced_vs_operational",
+      "effective_at",
+      "available_at",
+      "availability_basis",
+      "semantic_review",
+      "rights_decision"
+    ],
+    "origin_packets": [
+      "origin_id",
+      "cutoff",
+      "contract_id",
+      "price_vintage_ids",
+      "eligible_event_ids",
+      "source_masks",
+      "retriever_revision",
+      "extractor_revision",
+      "feature_revision",
+      "missingness",
+      "packet_sha256"
+    ],
+    "predictions": [
+      "origin_id",
+      "model_revision",
+      "adapter_sha256",
+      "arm",
+      "seed",
+      "issued_at",
+      "distribution",
+      "raw_output_sha256",
+      "failure_flag",
+      "fallback",
+      "cost",
+      "latency"
+    ],
+    "truth": [
+      "origin_id",
+      "horizon_days",
+      "target_date",
+      "contract_id",
+      "first_vintage_price",
+      "first_vintage_id",
+      "settled_at",
+      "missing_reason",
+      "later_revisions"
+    ]
+  },
+  "source_groups": [
+    {
+      "priority": "P0",
+      "group": "price_labels",
+      "sources": [
+        "Retained audited Pacific/provider histories through the permitted cutoff",
+        "Provider quote/catalog APIs or tables",
+        "AWS Price List Bulk API version history",
+        "AWS Spot history"
+      ],
+      "status": "historical price data exists; exact joint-panel and historical availability audit pending",
+      "next_action": "Audit retained first-vintage captures before backfill; extract units and exact contracts; never pool instruments"
+    },
+    {
+      "priority": "P0",
+      "group": "identity",
+      "sources": [
+        "Provider contract/specification pages",
+        "NVIDIA",
+        "AMD"
+      ],
+      "status": "candidate references captured",
+      "next_action": "Version SKU/VRAM/bus/node/region/commitment/resource-bundle identity"
+    },
+    {
+      "priority": "P1",
+      "group": "x",
+      "sources": [
+        "Firecrawl AnyAPI twitter/search",
+        "Firecrawl ScrapeCreators x/user-posts",
+        "Official X archive API if later required"
+      ],
+      "status": "Firecrawl route working; completeness/edit history/identity unqualified",
+      "next_action": "Date-bound queries to actual price overlap; continue cursors until completion or explicit cap; freeze current-time versions"
+    },
+    {
+      "priority": "P1",
+      "group": "official_news",
+      "sources": [
+        "Provider/manufacturer newsrooms, blogs and changelogs",
+        "Permitted source-specific RSS"
+      ],
+      "status": "official pages captured; event labels pending; four restrictive feeds excluded",
+      "next_action": "Extract actual article spans and announcement/effective dates; link duplicate release coverage"
+    },
+    {
+      "priority": "P2",
+      "group": "independent_news",
+      "sources": [
+        "GDELT discovery and derived metadata",
+        "DCD source probe",
+        "Proposed additional publishers: Reuters, The Register, The Next Platform, ServeTheHome"
+      ],
+      "status": "one new DCD article captured as an unqualified probe; wider independent coverage pending",
+      "next_action": "Verify each publisher's access/use, retrieve original article version, cluster syndicated reports; archive date is not a text license"
+    },
+    {
+      "priority": "P2",
+      "group": "availability",
+      "sources": [
+        "Provider catalogs, marketplace offer counts and status pages"
+      ],
+      "status": "no qualified historical availability panel established",
+      "next_action": "Retain availability separately from quoted price and collection failure"
+    },
+    {
+      "priority": "P3",
+      "group": "other_social_and_controls",
+      "sources": [
+        "Reddit/Hacker News",
+        "Vintage-qualified macro/energy releases"
+      ],
+      "status": "deferred extension",
+      "next_action": "Register separately after the core X/news study"
+    }
+  ],
+  "operating_limits": {
+    "status": "proposed_not_deployed",
+    "firecrawl": {
+      "daily_credits": 175,
+      "initial_x_query_families": 6,
+      "x_sweeps_daily": 4,
+      "initial_pages_per_query_per_sweep": 1,
+      "native_page_size_observed": 20,
+      "x_call_credits_observed": 5,
+      "initial_x_daily_credits": 120,
+      "max_pricing_page_fetches_daily": 19,
+      "max_new_article_fetches_daily": 20,
+      "single_credit_page_scenario_total": 159,
+      "headroom_in_single_credit_scenario": 16,
+      "ceiling_behavior": "Stop/request no further calls at budget; retain capped intervals as incomplete; source cost can exceed one credit",
+      "review_after_days": 3
+    },
+    "native_paid_routes": {
+      "enabled_by_this_plan": false,
+      "dollar_caps": null,
+      "require_cost_limit_before_activation": true
+    },
+    "gpu_training": {
+      "started": false,
+      "policy": "Measured bounded smoke and adapter reload first, then complete Qwen factorial before broadening models; reserve credits for repeat evaluation"
+    }
+  },
+  "experiments": {
+    "primary_social_pair": [
+      "T1",
+      "T0"
+    ],
+    "primary_posttraining_pair": [
+      "T1",
+      "U1"
+    ],
+    "core_arms": [
+      "U0_base_price_only",
+      "U1_base_fixed_evidence",
+      "T0_sft_price_only",
+      "T1_sft_fixed_evidence"
+    ],
+    "references": [
+      "persistence",
+      "empirical_persistence_intervals",
+      "numerical_price_only"
+    ],
+    "additional": [
+      "numerical_extracted_events",
+      "X_only",
+      "news_only",
+      "X_plus_news",
+      "base_vs_trained_extractor_with_fixed_downstream_recipe",
+      "timestamp_valid_irrelevant_or_stale_context"
+    ],
+    "seeds": [
+      17,
+      42,
+      91
+    ],
+    "fixed_u1_t1_packets": true,
+    "equal_t0_t1_realized_price_supervision_and_optimizer_budget": true,
+    "auxiliary_grounding_in_forecaster_factorial": false,
+    "grounding_training": "separate component study",
+    "confidence_level": 0.95,
+    "primary_metric": "paired seven-day mean q10/q50/q90 dollar pinball on identical cases",
+    "failures": "Frozen origin-history-only persistence distribution fallback remains in primary scoring",
+    "uncertainty": "Origin blocks jointly across contracts, respecting maximum horizon and shared shocks; seeds are not independent market observations",
+    "training_test_split": "Chronological with matured-label eligibility, at least seven-day purge and event/source-family quarantine; existing hash split not used as forecast test"
+  },
+  "public_reproduction": {
+    "status": "pending_source_rights",
+    "full_text_permission_not_inferred_from_public_url_or_api": true,
+    "required_before_training_restricted_text": true,
+    "public_posting_authorized": false,
+    "final_review": false
+  },
+  "protected_boundaries": {
+    "unchanged": [
+      "November7-13 protected outcomes",
+      "signals-v6 registration",
+      "evidence-future-v15 registration",
+      "v19/v20/v21 Dec20-Apr12 panel"
+    ],
+    "source_repo_read_only": true
+  },
+  "new_source_probes": [
+    {
+      "source_id": "aws-ec2-version-index-probe",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/index.json",
+      "collector": "Firecrawl Alexandria pricing-us-east-1-amazonaws-com/cloud-pricing/versions_list",
+      "result": "five version inventory records retained; no GPU numeric price observations extracted",
+      "credits": 5,
+      "forecast_eligible": false,
+      "raw_file": "aws-price-versions.json"
+    },
+    {
+      "source_id": "dcd-gpu-price-cut-probe",
+      "source_url": "https://www.datacenterdynamics.com/en/news/aws-cuts-costs-for-h100-h200-and-a100-instances-by-up-to-45/",
+      "collector": "Firecrawl scrape",
+      "reported_publication_date": "2025-06-09",
+      "observed_at_utc": "2026-12-07 03:24:18 UTC",
+      "result": "current body retained; historical availability, exact price labels and rights unqualified",
+      "forecast_eligible": false,
+      "raw_file": "independent-news-dcd.json"
+    }
+  ],
+  "raw_probe_hashes": [
+    {
+      "file": "work/forecast-plan-intake/raw/aws-price-versions.json",
+      "sha256": "fceeb38aee10fa6b3551bd3fa765b544ff4131443c5adf0989ebc0b3e83d6b07"
+    },
+    {
+      "file": "work/forecast-plan-intake/raw/independent-news-dcd.json",
+      "sha256": "5747e2ef78f458bcedbd55256bcb50926cea3f956a80092462089c730282af73"
+    }
+  ],
+  "captured_page_inventory": {
+    "registered_pages": 90,
+    "additional_linked_pages": 55,
+    "total_old_web_pages": 145,
+    "total_unique_old_web_urls": 145,
+    "all_old_pages_are_candidates": true
+  },
+  "existing_x_index": {
+    "volume": "halo-competition-howdymary",
+    "raw_snapshot_prefix": "/grounding/capture-1796613136152915119/raw",
+    "normalized_index": "/grounding/capture-1796613136152915119/normalized/documents.jsonl",
+    "x_id_file": "/grounding/capture-1796613136152915119/normalized/x-ids.txt",
+    "unique_x_ids": 1747,
+    "first_batch_raw_x_records": 1960,
+    "semantic_review": "pending",
+    "input_manifest_sha256": "b39818358b928d2a0afaf8b784407bd5886331c70d889823984992a3b4ddbdba"
+  },
+  "probe_durability_check": {
+    "status": "passed",
+    "downloaded_copies_match_local_sha256": true,
+    "volume": "halo-competition-howdymary"
+  },
+  "additional_captured_pages": [
+    {
+      "source_id": "article-1",
+      "source_url": "https://aivres.com/newsroom/aivres-ai-platforms-integrate-nvidia-blackwell-ultra/",
+      "source_owner_hint": "aivres.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-001.json",
+        "http_status": 200,
+        "body_characters": 5522
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-2",
+      "source_url": "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/",
+      "source_owner_hint": "azure.microsoft.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-002.json",
+        "http_status": 200,
+        "body_characters": 18986
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-3",
+      "source_url": "https://blog.equinix.com/blog/2025/03/18/future-proofing-your-enterprise-ai-strategy-with-ai-ready-infrastructure/",
+      "source_owner_hint": "blog.equinix.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-003.json",
+        "http_status": 200,
+        "body_characters": 18052
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-4",
+      "source_url": "https://blogs.nvidia.com/blog/ai-cloud-providers-reference-architecture/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-004.json",
+        "http_status": 200,
+        "body_characters": 12469
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-5",
+      "source_url": "https://blogs.nvidia.com/blog/ai-scaling-laws/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-005.json",
+        "http_status": 200,
+        "body_characters": 18736
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-6",
+      "source_url": "https://blogs.nvidia.com/blog/ai-tokens-explained/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-006.json",
+        "http_status": 200,
+        "body_characters": 16503
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-7",
+      "source_url": "https://blogs.nvidia.com/blog/lilly-ai-factory-nvidia-blackwell-dgx-superpod/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-007.json",
+        "http_status": 200,
+        "body_characters": 22203
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-8",
+      "source_url": "https://blogs.nvidia.com/blog/mission-control-software/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-008.json",
+        "http_status": 200,
+        "body_characters": 14652
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-9",
+      "source_url": "https://blogs.nvidia.com/blog/mixture-of-experts-frontier-models/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-009.json",
+        "http_status": 200,
+        "body_characters": 21366
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-10",
+      "source_url": "https://blogs.nvidia.com/blog/oracle-cloud-infrastructure-blackwell-gpus-agentic-ai-reasoning-models/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-010.json",
+        "http_status": 200,
+        "body_characters": 9397
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-11",
+      "source_url": "https://blogs.nvidia.com/blog/wistron-manufacturing-texas/",
+      "source_owner_hint": "blogs.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-011.json",
+        "http_status": 200,
+        "body_characters": 11057
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-12",
+      "source_url": "https://cloud.google.com/blog/products/networking/introducing-virgo-megascale-data-center-fabric",
+      "source_owner_hint": "cloud.google.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-012.json",
+        "http_status": 200,
+        "body_characters": 12891
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-13",
+      "source_url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-013.json",
+        "http_status": 200,
+        "body_characters": 35046
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-14",
+      "source_url": "https://developer.nvidia.com/blog/nvfp4-trains-with-precision-of-16-bit-and-speed-and-efficiency-of-4-bit/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-014.json",
+        "http_status": 200,
+        "body_characters": 25980
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-15",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-blackwell-tops-mlperf-training-6-0-with-industry-leading-scale-and-performance/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-015.json",
+        "http_status": 200,
+        "body_characters": 29276
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-16",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-exemplar-cloud-lessons-for-unlocking-full-performance-on-ai-infrastructure/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-016.json",
+        "http_status": 200,
+        "body_characters": 29762
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-17",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-017.json",
+        "http_status": 200,
+        "body_characters": 26546
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-18",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-turing-architecture-in-depth/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-018.json",
+        "http_status": 200,
+        "body_characters": 74093
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-19",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-achieves-up-to-2x-blackwell-ultra-performance-in-mlperf-training-v6-1/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-019.json",
+        "http_status": 200,
+        "body_characters": 29141
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-20",
+      "source_url": "https://developer.nvidia.com/blog/structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines/",
+      "source_owner_hint": "developer.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-020.json",
+        "http_status": 200,
+        "body_characters": 29608
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-21",
+      "source_url": "https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/gpu-accelerated/nd-family.md",
+      "source_owner_hint": "github.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-021.json",
+        "http_status": 200,
+        "body_characters": 8841
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-22",
+      "source_url": "https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series.md",
+      "source_owner_hint": "github.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-022.json",
+        "http_status": 200,
+        "body_characters": 15135
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-23",
+      "source_url": "https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/gpu-accelerated/nd-h200-v5-series.md",
+      "source_owner_hint": "github.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-023.json",
+        "http_status": 200,
+        "body_characters": 14777
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-24",
+      "source_url": "https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/gpu-accelerated/ndmi300xv5-series.md",
+      "source_owner_hint": "github.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-024.json",
+        "http_status": 200,
+        "body_characters": 14904
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-25",
+      "source_url": "https://nebius.com/blog/posts/nebius-achieves-nvidia-exemplar-cloud-on-nvidia-gb300-for-training",
+      "source_owner_hint": "nebius.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-025.json",
+        "http_status": 200,
+        "body_characters": 7724
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-26",
+      "source_url": "https://nebius.com/blog/posts/nebius-launches-gpu-cluster-in-paris-france",
+      "source_owner_hint": "nebius.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-026.json",
+        "http_status": 200,
+        "body_characters": 5778
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-27",
+      "source_url": "https://news.lenovo.com/pressroom/press-releases/lenovo-advances-hybrid-ai-to-meet-demands-of-most-compute-intensive-workloads/",
+      "source_owner_hint": "news.lenovo.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-027.json",
+        "http_status": 200,
+        "body_characters": 16453
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-28",
+      "source_url": "https://nvidianews.nvidia.com/news/generative-ai-microservices-for-developers",
+      "source_owner_hint": "nvidianews.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-028.json",
+        "http_status": 200,
+        "body_characters": 20235
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-29",
+      "source_url": "https://nvidianews.nvidia.com/news/japan-government-industrial-leaders-and-nvidia-launch-the-worlds-first-national-ai-infrastructure",
+      "source_owner_hint": "nvidianews.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-029.json",
+        "http_status": 200,
+        "body_characters": 12075
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-30",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-contributes-blackwell-platform-design-to-open-hardware-ecosystem-accelerating-ai-infrastructure-innovation",
+      "source_owner_hint": "nvidianews.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-030.json",
+        "http_status": 200,
+        "body_characters": 13676
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-31",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-launches-family-of-open-reasoning-ai-models-for-developers-and-enterprises-to-build-agentic-ai-platforms",
+      "source_owner_hint": "nvidianews.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-031.json",
+        "http_status": 200,
+        "body_characters": 15368
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-32",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+      "source_owner_hint": "nvidianews.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-032.json",
+        "http_status": 200,
+        "body_characters": 11306
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-33",
+      "source_url": "https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory",
+      "source_owner_hint": "nvidianews.nvidia.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-033.json",
+        "http_status": 200,
+        "body_characters": 14692
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-34",
+      "source_url": "https://www.crusoe.ai/resources/blog/crusoe-and-atnorth-powering-real-world-impact-with-advanced-sustainable-infrastructure",
+      "source_owner_hint": "www.crusoe.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-034.json",
+        "http_status": 200,
+        "body_characters": 6413
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-35",
+      "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-data-center-expansion-with-atnorth-in-iceland",
+      "source_owner_hint": "www.crusoe.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-035.json",
+        "http_status": 200,
+        "body_characters": 7705
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-36",
+      "source_url": "https://www.hpe.com/us/en/newsroom/press-release/2025/03/hewlett-packard-enterprise-introduces-new-enterprise-ai-solutions-with-nvidia-to-accelerate-time-to-value-for-generative-agentic-and-physical-ai-models.html",
+      "source_owner_hint": "www.hpe.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-036.json",
+        "http_status": 200,
+        "body_characters": 16918
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-37",
+      "source_url": "https://www.oracle.com/news/announcement/oracle-and-nvidia-help-enterprises-and-developers-accelerate-ai-innovation-2025-06-12/",
+      "source_owner_hint": "www.oracle.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-037.json",
+        "http_status": 200,
+        "body_characters": 10754
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-38",
+      "source_url": "https://www.oracle.com/news/announcement/seekr-selects-oracle-cloud-infrastructure-to-deliver-trusted-ai-to-enterprise-and-government-customers-globally-2025-06-12/",
+      "source_owner_hint": "www.oracle.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-038.json",
+        "http_status": 200,
+        "body_characters": 5051
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-39",
+      "source_url": "https://www.redhat.com/en/blog/red-hat-enterprise-linux-scalable-pricing-cloud-partners-announcement",
+      "source_owner_hint": "www.redhat.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-039.json",
+        "http_status": 200,
+        "body_characters": 29036
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-40",
+      "source_url": "https://www.together.ai/blog/20-exaflops-gpu-clusters",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-040.json",
+        "http_status": 200,
+        "body_characters": 20809
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-41",
+      "source_url": "https://www.together.ai/blog/a-practitioners-guide-to-testing-and-running-large-gpu-clusters-for-training-generative-ai-models",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-041.json",
+        "http_status": 200,
+        "body_characters": 37443
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-42",
+      "source_url": "https://www.together.ai/blog/auto-repair-for-together-gpu-clusters",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-042.json",
+        "http_status": 200,
+        "body_characters": 30119
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-43",
+      "source_url": "https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-043.json",
+        "http_status": 200,
+        "body_characters": 20672
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-44",
+      "source_url": "https://www.together.ai/blog/multi-node-gpu-training",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-044.json",
+        "http_status": 200,
+        "body_characters": 21275
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-45",
+      "source_url": "https://www.together.ai/blog/multi-tenant-gpu-cluster-design-for-ai-native-teams",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-045.json",
+        "http_status": 200,
+        "body_characters": 25107
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-46",
+      "source_url": "https://www.together.ai/blog/new-in-together-gpu-clusters-autoscaling-observability-self-healing",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-046.json",
+        "http_status": 200,
+        "body_characters": 22560
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-47",
+      "source_url": "https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-047.json",
+        "http_status": 200,
+        "body_characters": 29702
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-48",
+      "source_url": "https://www.together.ai/blog/nvidia-h100-price",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-048.json",
+        "http_status": 200,
+        "body_characters": 26161
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-49",
+      "source_url": "https://www.together.ai/blog/nvidia-h200-and-h100-gpu-cluster-performance-together-kernel-collection",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-049.json",
+        "http_status": 200,
+        "body_characters": 29451
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-50",
+      "source_url": "https://www.together.ai/blog/nvidia-hgx-b200-with-together-kernel-collection",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-050.json",
+        "http_status": 200,
+        "body_characters": 20309
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-51",
+      "source_url": "https://www.together.ai/blog/optimizing-training-workloads-for-gpu-clusters",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-051.json",
+        "http_status": 200,
+        "body_characters": 20846
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-52",
+      "source_url": "https://www.together.ai/blog/thunderkittens-nvidia-blackwell-gpus",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-052.json",
+        "http_status": 200,
+        "body_characters": 44015
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-53",
+      "source_url": "https://www.together.ai/blog/together-ai-powers-pioneers-at-nvidia-gtc-2025",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-053.json",
+        "http_status": 200,
+        "body_characters": 29337
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-54",
+      "source_url": "https://www.together.ai/blog/together-yc-gpu-cluster",
+      "source_owner_hint": "www.together.ai",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-054.json",
+        "http_status": 200,
+        "body_characters": 18010
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    },
+    {
+      "source_id": "article-55",
+      "source_url": "https://www.wiwynn.com/news/wiwynn-showcases-ai-servers-featuring-nvidia-gb300-nvl72-platform-and-liquid-cooling-innovations-at-gtc-2025?hs_preview=MztViNhy-187480803419",
+      "source_owner_hint": "www.wiwynn.com",
+      "owner_hint_verified": false,
+      "source_type": "linked_article",
+      "current_capture": {
+        "raw_file": "web-article-055.json",
+        "http_status": 200,
+        "body_characters": 10093
+      },
+      "historical_body_availability": "not_qualified",
+      "semantic_review": "pending",
+      "rights": "source_specific_review_pending",
+      "forecast_eligibility": "not_established"
+    }
+  ],
+  "existing_sources": [
+    {
+      "source_id": "gpu-source-001",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/a100/",
+      "source_type": "hardware_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "A100"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-001.json",
+        "http_status": 200,
+        "body_characters": 16541
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-002",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/h100/",
+      "source_type": "hardware_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "H100"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-002.json",
+        "http_status": 200,
+        "body_characters": 17714
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-003",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/h200/",
+      "source_type": "hardware_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-003.json",
+        "http_status": 200,
+        "body_characters": 13378
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-004",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/",
+      "source_type": "system_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "B200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-004.json",
+        "http_status": 200,
+        "body_characters": 15341
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-005",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/dgx-b300/",
+      "source_type": "system_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-005.json",
+        "http_status": 200,
+        "body_characters": 26828
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-006",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "source_type": "system_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-006.json",
+        "http_status": 200,
+        "body_characters": 16913
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-007",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+      "source_type": "system_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-007.json",
+        "http_status": 200,
+        "body_characters": 22211
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-008",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/hgx/",
+      "source_type": "platform_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-008.json",
+        "http_status": 200,
+        "body_characters": 13824
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-009",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+      "source_type": "architecture_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "B200",
+        "B300",
+        "GB200",
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-009.json",
+        "http_status": 200,
+        "body_characters": 18753
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-010",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-ultra-ai-factory-platform-paves-way-for-age-of-ai-reasoning",
+      "source_type": "manufacturer_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "B300",
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-010.json",
+        "http_status": 200,
+        "body_characters": 14728
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-011",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://nvidianews.nvidia.com/news/blackwell-ultra-dgx-superpod-supercomputer-ai-factories",
+      "source_type": "manufacturer_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [
+        "B300"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-011.json",
+        "http_status": 200,
+        "body_characters": 14146
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-012",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.nvidia.com/en-us/about-nvidia/rss/",
+      "source_type": "rss_discovery_index",
+      "intake_role": "feed_candidate",
+      "inventory_priority": 3,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "discovery_only"
+      ],
+      "current_capture": {
+        "status": "skipped_restrictive_feed",
+        "reason": "Four RSS/feed URLs were excluded from the current capture batch"
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "restrictive_notice_observed_review_required",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "notice_url": "https://www.nvidia.com/en-us/about-nvidia/rss/",
+          "note": "RSS terms restrict use to noncommercial informational purposes. Keep this source metadata-only until permitted use is established.",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Resolve source-specific feed restrictions before any collection"
+    },
+    {
+      "source_id": "gpu-source-013",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://nvidianews.nvidia.com/rss",
+      "source_type": "rss_discovery_index",
+      "intake_role": "feed_candidate",
+      "inventory_priority": 3,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "discovery_only"
+      ],
+      "current_capture": {
+        "status": "skipped_restrictive_feed",
+        "reason": "Four RSS/feed URLs were excluded from the current capture batch"
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "restrictive_notice_observed_review_required",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "notice_url": "https://www.nvidia.com/en-us/about-nvidia/rss/",
+          "note": "RSS terms restrict use to noncommercial informational purposes. Keep this source metadata-only until permitted use is established.",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Resolve source-specific feed restrictions before any collection"
+    },
+    {
+      "source_id": "gpu-source-014",
+      "owner_id": "nvidia",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://nvidianews.nvidia.com/cats/cloud.xml",
+      "source_type": "rss_feed",
+      "intake_role": "feed_candidate",
+      "inventory_priority": 3,
+      "provider_tags": [
+        "nvidia"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "discovery_only"
+      ],
+      "current_capture": {
+        "status": "skipped_restrictive_feed",
+        "reason": "Four RSS/feed URLs were excluded from the current capture batch"
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "restrictive_notice_observed_review_required",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "notice_url": "https://www.nvidia.com/en-us/about-nvidia/rss/",
+          "note": "RSS terms restrict use to noncommercial informational purposes. Keep this source metadata-only until permitted use is established.",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Resolve source-specific feed restrictions before any collection"
+    },
+    {
+      "source_id": "gpu-source-015",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html",
+      "source_type": "hardware_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI325X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-015.json",
+        "http_status": 200,
+        "body_characters": 11600
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-016",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+      "source_type": "hardware_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI355X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-016.json",
+        "http_status": 200,
+        "body_characters": 8315
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-017",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+      "source_type": "hardware_family_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI350",
+        "MI350X",
+        "MI355X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-017.json",
+        "http_status": 200,
+        "body_characters": 23843
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-018",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://instinct.docs.amd.com/projects/system-acceptance/en/latest/gpus/mi300x.html",
+      "source_type": "hardware_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-018.json",
+        "http_status": 200,
+        "body_characters": 14218
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-019",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf",
+      "source_type": "manufacturer_datasheet",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI325X"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-019.json",
+        "http_status": 200,
+        "body_characters": 8586
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-020",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi350x-gpu-brochure.pdf",
+      "source_type": "manufacturer_datasheet",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI350X"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-020.json",
+        "http_status": 200,
+        "body_characters": 8676
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-021",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://www.amd.com/en/newsroom/press-releases/2024-10-10-amd-delivers-leadership-ai-performance-with-amd-in.html",
+      "source_type": "manufacturer_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI325X"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-021.json",
+        "http_status": 200,
+        "body_characters": 21116
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-022",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1201/amd-accelerates-pace-of-data-center-ai-innovation-and-leadership-with-expanded-amd-instinct-gpu-roadmap",
+      "source_type": "manufacturer_roadmap",
+      "intake_role": "context_candidate",
+      "inventory_priority": 3,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [
+        "MI325X",
+        "MI350"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-022.json",
+        "http_status": 200,
+        "body_characters": 18070
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-023",
+      "owner_id": "amd",
+      "owner_role": "hardware_manufacturer",
+      "url": "https://ir.amd.com/sitemap",
+      "source_type": "rss_discovery_index",
+      "intake_role": "feed_candidate",
+      "inventory_priority": 3,
+      "provider_tags": [
+        "amd"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "discovery_only"
+      ],
+      "current_capture": {
+        "status": "skipped_restrictive_feed",
+        "reason": "Four RSS/feed URLs were excluded from the current capture batch"
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Resolve source-specific feed restrictions before any collection"
+    },
+    {
+      "source_id": "gpu-source-024",
+      "owner_id": "lambda",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://lambda.com/pricing",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "lambda"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-024.json",
+        "http_status": 200,
+        "body_characters": 3934
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-025",
+      "owner_id": "lambda",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://lambda.com/instances",
+      "source_type": "offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "lambda"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-025.json",
+        "http_status": 200,
+        "body_characters": 4776
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-026",
+      "owner_id": "runpod",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.runpod.io/pricing",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "runpod"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-026.json",
+        "http_status": 200,
+        "body_characters": 17407
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-027",
+      "owner_id": "runpod",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.runpod.io/gpu-models/h200",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "runpod"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-027.json",
+        "http_status": 200,
+        "body_characters": 11617
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-028",
+      "owner_id": "runpod",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.runpod.io/gpu-models/b200",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "runpod"
+      ],
+      "gpu_family_search_tags": [
+        "B200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-028.json",
+        "http_status": 200,
+        "body_characters": 11940
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-029",
+      "owner_id": "runpod",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.runpod.io/references/gpu-types",
+      "source_type": "sku_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "runpod"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-029.json",
+        "http_status": 200,
+        "body_characters": 64877
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-030",
+      "owner_id": "vast",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://vast.ai/pricing",
+      "source_type": "marketplace_pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "vast"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-030.json",
+        "http_status": 200,
+        "body_characters": 15640
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-031",
+      "owner_id": "vast",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://vast.ai/article/how-much-does-it-cost-to-rent-a-gpu-in-the-cloud-live-pricing-guide",
+      "source_type": "marketplace_price_guide",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "vast"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-031.json",
+        "http_status": 200,
+        "body_characters": 12182
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-032",
+      "owner_id": "vast",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://vast.ai/",
+      "source_type": "offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "vast"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-032.json",
+        "http_status": 200,
+        "body_characters": 8195
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-033",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://nebius.com/prices",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB200",
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-033.json",
+        "http_status": 200,
+        "body_characters": 16998
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-034",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.nebius.com/compute/resources/pricing",
+      "source_type": "pricing_documentation",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-034.json",
+        "http_status": 200,
+        "body_characters": 101832
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-035",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://nebius.com/compute/h200",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-035.json",
+        "http_status": 200,
+        "body_characters": 8118
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-036",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://nebius.com/self-service",
+      "source_type": "self_service_access",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-036.json",
+        "http_status": 200,
+        "body_characters": 4227
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-037",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://nebius.com/blog/posts/extending-immediate-access-to-nvidia-hopper-gpus",
+      "source_type": "provider_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-037.json",
+        "http_status": 200,
+        "body_characters": 6304
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-038",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.nebius.com/compute/virtual-machines/types",
+      "source_type": "sku_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-038.json",
+        "http_status": 200,
+        "body_characters": 102897
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-039",
+      "owner_id": "nebius",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://nebius.com/blog/posts/nebius-opens-blackwell-gpu-pre-orders",
+      "source_type": "preorder_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "nebius"
+      ],
+      "gpu_family_search_tags": [
+        "B200",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-039.json",
+        "http_status": 200,
+        "body_characters": 7388
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-040",
+      "owner_id": "coreweave",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.coreweave.com/pricing",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "coreweave"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB200",
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-040.json",
+        "http_status": 200,
+        "body_characters": 13289
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "terms_url": "https://docs.coreweave.com/policies/terms-of-service",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-041",
+      "owner_id": "coreweave",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.coreweave.com/pricing/classic",
+      "source_type": "legacy_pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "coreweave"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-041.json",
+        "http_status": 200,
+        "body_characters": 7618
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "terms_url": "https://docs.coreweave.com/policies/terms-of-service",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-042",
+      "owner_id": "coreweave",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.coreweave.com/products/nvidia-blackwell",
+      "source_type": "offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "coreweave"
+      ],
+      "gpu_family_search_tags": [
+        "B200",
+        "B300",
+        "GB200",
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-042.json",
+        "http_status": 200,
+        "body_characters": 9398
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "terms_url": "https://docs.coreweave.com/policies/terms-of-service",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-043",
+      "owner_id": "coreweave",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.coreweave.com/release-notes/gb200-nvl72",
+      "source_type": "operational_availability_release",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "coreweave"
+      ],
+      "gpu_family_search_tags": [
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-043.json",
+        "http_status": 200,
+        "body_characters": 2821
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "terms_url": "https://docs.coreweave.com/policies/terms-of-service",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-044",
+      "owner_id": "coreweave",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.coreweave.com/release-notes/b200-instances",
+      "source_type": "operational_availability_release",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "coreweave"
+      ],
+      "gpu_family_search_tags": [
+        "B200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-044.json",
+        "http_status": 200,
+        "body_characters": 1694
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "terms_url": "https://docs.coreweave.com/policies/terms-of-service",
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-045",
+      "owner_id": "together",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.together.ai/gpu-clusters",
+      "source_type": "cluster_pricing_and_contract",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "together"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-045.json",
+        "http_status": 200,
+        "body_characters": 19427
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-046",
+      "owner_id": "together",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.together.ai/blog/together-instant-clusters-ga",
+      "source_type": "general_availability_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "together"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-046.json",
+        "http_status": 200,
+        "body_characters": 23875
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-047",
+      "owner_id": "together",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.together.ai/gpu/nvidia-h200",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "together"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-047.json",
+        "http_status": 200,
+        "body_characters": 13130
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-048",
+      "owner_id": "together",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.together.ai/gpu/nvidia-h100",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "together"
+      ],
+      "gpu_family_search_tags": [
+        "H100"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-048.json",
+        "http_status": 200,
+        "body_characters": 13620
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-049",
+      "owner_id": "together",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.together.ai/blog/instant-gpu-clusters",
+      "source_type": "provider_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "together"
+      ],
+      "gpu_family_search_tags": [
+        "H100"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-049.json",
+        "http_status": 200,
+        "body_characters": 20268
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-050",
+      "owner_id": "crusoe",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.crusoe.ai/cloud/pricing",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "crusoe"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB200",
+        "GB300",
+        "MI300X",
+        "MI355X"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-050.json",
+        "http_status": 200,
+        "body_characters": 11352
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-051",
+      "owner_id": "crusoe",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.crusoe.ai/cloud/gpus/nvidia-b200",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "crusoe"
+      ],
+      "gpu_family_search_tags": [
+        "B200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-051.json",
+        "http_status": 200,
+        "body_characters": 3849
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-052",
+      "owner_id": "crusoe",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.crusoe.ai/cloud/gpus/nvidia-hgx-b300",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "crusoe"
+      ],
+      "gpu_family_search_tags": [
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-052.json",
+        "http_status": 200,
+        "body_characters": 6522
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-053",
+      "owner_id": "crusoe",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.crusoe.ai/cloud/gpus/nvidia-gb300-nvl72",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "crusoe"
+      ],
+      "gpu_family_search_tags": [
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-053.json",
+        "http_status": 200,
+        "body_characters": 6804
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-054",
+      "owner_id": "crusoe",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.crusoe.ai/cloud/gpus/nvidia-gb200",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "crusoe"
+      ],
+      "gpu_family_search_tags": [
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-054.json",
+        "http_status": 200,
+        "body_characters": 4760
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-055",
+      "owner_id": "crusoe",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.crusoe.ai/resources/newsroom/crusoe-expands-iceland-data-center-capacity",
+      "source_type": "capacity_expansion_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "crusoe"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-055.json",
+        "http_status": 200,
+        "body_characters": 9308
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-056",
+      "owner_id": "fluidstack",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://fluidstack.com/",
+      "source_type": "infrastructure_overview",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "fluidstack"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-056.json",
+        "http_status": 200,
+        "body_characters": 6718
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-057",
+      "owner_id": "fluidstack",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://fluidstack.com/news/fluidstack-awarded-clustermax-gold-by-semianalysis",
+      "source_type": "provider_news",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "fluidstack"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-057.json",
+        "http_status": 200,
+        "body_characters": 7584
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-058",
+      "owner_id": "hyperstack",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.hyperstack.cloud/gpu-pricing",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "hyperstack"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-058.json",
+        "http_status": 200,
+        "body_characters": 24487
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-059",
+      "owner_id": "hyperstack",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.hyperstack.cloud/gpus-on-demand",
+      "source_type": "offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "hyperstack"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-059.json",
+        "http_status": 200,
+        "body_characters": 13955
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-060",
+      "owner_id": "hyperstack",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.hyperstack.cloud/nvidia-h200-sxm-reserve-now",
+      "source_type": "reserved_capacity_offer",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "hyperstack"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-060.json",
+        "http_status": 200,
+        "body_characters": 9751
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-061",
+      "owner_id": "verda",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://verda.com/pricing",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "verda"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-061.json",
+        "http_status": 200,
+        "body_characters": 15806
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-062",
+      "owner_id": "verda",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://verda.com/gpu-instances",
+      "source_type": "offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "verda"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-062.json",
+        "http_status": 200,
+        "body_characters": 17628
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-063",
+      "owner_id": "verda",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://verda.com/newsroom",
+      "source_type": "news_index",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "verda"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "discovery_only"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-063.json",
+        "http_status": 200,
+        "body_characters": 10982
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-064",
+      "owner_id": "verda",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://api.verda.com/v1/docs",
+      "source_type": "api_documentation",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "verda"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-064.json",
+        "http_status": 200,
+        "body_characters": 302630
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-065",
+      "owner_id": "scaleway",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.scaleway.com/en/pricing/gpu/",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "scaleway"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-065.json",
+        "http_status": 200,
+        "body_characters": 7942
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-066",
+      "owner_id": "scaleway",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.scaleway.com/en/gpu-instances/",
+      "source_type": "offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "scaleway"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-066.json",
+        "http_status": 200,
+        "body_characters": 8962
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-067",
+      "owner_id": "scaleway",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.scaleway.com/en/h100/",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "scaleway"
+      ],
+      "gpu_family_search_tags": [
+        "H100"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-067.json",
+        "http_status": 200,
+        "body_characters": 8397
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-068",
+      "owner_id": "scaleway",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.scaleway.com/en/b300-sxm/",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "scaleway"
+      ],
+      "gpu_family_search_tags": [
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-068.json",
+        "http_status": 200,
+        "body_characters": 7471
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-069",
+      "owner_id": "scaleway",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.scaleway.com/en/docs/gpu/how-to/use-nvidia-mig-technology/",
+      "source_type": "partition_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "scaleway"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-069.json",
+        "http_status": 200,
+        "body_characters": 27991
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-070",
+      "owner_id": "ovhcloud",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.ovhcloud.com/en/public-cloud/gpu/",
+      "source_type": "pricing_and_offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "ovhcloud"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-070.json",
+        "http_status": 200,
+        "body_characters": 25396
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-071",
+      "owner_id": "ovhcloud",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.ovhcloud.com/en/public-cloud/gpu/h200/",
+      "source_type": "offering_specification",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "ovhcloud"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-071.json",
+        "http_status": 200,
+        "body_characters": 20365
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-072",
+      "owner_id": "ovhcloud",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.ovhcloud.com/en-in/public-cloud/prices/",
+      "source_type": "regional_price_list",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "ovhcloud"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-072.json",
+        "http_status": 200,
+        "body_characters": 127594
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-073",
+      "owner_id": "ovhcloud",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.ovhcloud.com/en/bare-metal/high-grade/hgr-ai-b300/",
+      "source_type": "bare_metal_offer",
+      "intake_role": "price_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "ovhcloud"
+      ],
+      "gpu_family_search_tags": [
+        "B300"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-073.json",
+        "http_status": 200,
+        "body_characters": 11344
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-074",
+      "owner_id": "aws",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://aws.amazon.com/ec2/instance-types/p6/",
+      "source_type": "instance_family_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "aws"
+      ],
+      "gpu_family_search_tags": [
+        "B200",
+        "B300",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-074.json",
+        "http_status": 200,
+        "body_characters": 16031
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-075",
+      "owner_id": "aws",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/",
+      "source_type": "capacity_block_pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "aws"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-075.json",
+        "http_status": 200,
+        "body_characters": 18129
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-076",
+      "owner_id": "aws",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://aws.amazon.com/ec2/instance-types/p5/",
+      "source_type": "instance_family_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "aws"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-076.json",
+        "http_status": 200,
+        "body_characters": 17435
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-077",
+      "owner_id": "aws",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://aws.amazon.com/ec2/capacityblocks/",
+      "source_type": "capacity_block_contract",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "aws"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300"
+      ],
+      "claim_search_tags": [
+        "offering_identity",
+        "availability_qualification"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-077.json",
+        "http_status": 200,
+        "body_characters": 16355
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-078",
+      "owner_id": "aws",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+      "source_type": "sku_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "aws"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "B300",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-078.json",
+        "http_status": 200,
+        "body_characters": 73408
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-079",
+      "owner_id": "aws",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://aws.amazon.com/blogs/aws/new-amazon-ec2-p6-b200-instances-powered-by-nvidia-blackwell-gpus-to-accelerate-ai-innovations/",
+      "source_type": "general_availability_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "aws"
+      ],
+      "gpu_family_search_tags": [
+        "B200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-079.json",
+        "http_status": 200,
+        "body_characters": 12663
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-080",
+      "owner_id": "gcp",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://cloud.google.com/products/compute/pricing/accelerator-optimized",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "gcp"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-080.json",
+        "http_status": 200,
+        "body_characters": 44354
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-081",
+      "owner_id": "gcp",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.cloud.google.com/compute/docs/gpus",
+      "source_type": "sku_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "gcp"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-081.json",
+        "http_status": 200,
+        "body_characters": 57930
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-082",
+      "owner_id": "gcp",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones",
+      "source_type": "regional_availability_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "gcp"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-082.json",
+        "http_status": 200,
+        "body_characters": 24412
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-083",
+      "owner_id": "gcp",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://cloud.google.com/products/compute/pricing",
+      "source_type": "pricing_contract",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "gcp"
+      ],
+      "gpu_family_search_tags": [],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-083.json",
+        "http_status": 200,
+        "body_characters": 30869
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-084",
+      "owner_id": "gcp",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines",
+      "source_type": "instance_family_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "gcp"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-084.json",
+        "http_status": 200,
+        "body_characters": 153563
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-085",
+      "owner_id": "azure",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/",
+      "source_type": "pricing",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "azure"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "GB200",
+        "GB300",
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-085.json",
+        "http_status": 200,
+        "body_characters": 443234
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-086",
+      "owner_id": "azure",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-family",
+      "source_type": "sku_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "azure"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "GB200",
+        "GB300",
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-086.json",
+        "http_status": 200,
+        "body_characters": 16906
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-087",
+      "owner_id": "azure",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-mi300x-v5-series",
+      "source_type": "instance_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "azure"
+      ],
+      "gpu_family_search_tags": [
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-087.json",
+        "http_status": 200,
+        "body_characters": 14846
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-088",
+      "owner_id": "azure",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series",
+      "source_type": "instance_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "azure"
+      ],
+      "gpu_family_search_tags": [
+        "GB200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-088.json",
+        "http_status": 200,
+        "body_characters": 15563
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-089",
+      "owner_id": "azure",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-h200-v5-series",
+      "source_type": "instance_specification",
+      "intake_role": "identity_reference",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "azure"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-089.json",
+        "http_status": 200,
+        "body_characters": 14738
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review exact hardware/offer identity and versioning"
+    },
+    {
+      "source_id": "gpu-source-090",
+      "owner_id": "azure",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://azure.microsoft.com/en-us/blog/microsoft-launches-latest-azure-virtual-machines-optimized-for-ai-supercomputing-the-nd-h200-v5-series/",
+      "source_type": "general_availability_announcement",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "azure"
+      ],
+      "gpu_family_search_tags": [
+        "H200"
+      ],
+      "claim_search_tags": [
+        "announced_vs_operational",
+        "effective_date"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-090.json",
+        "http_status": 200,
+        "body_characters": 7201
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-091",
+      "owner_id": "oracle",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.oracle.com/cloud/compute/gpu/",
+      "source_type": "pricing_and_offering_catalog",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "oracle"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-091.json",
+        "http_status": 200,
+        "body_characters": 20844
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-092",
+      "owner_id": "oracle",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://www.oracle.com/cloud/price-list/",
+      "source_type": "price_list",
+      "intake_role": "price_candidate",
+      "inventory_priority": 1,
+      "provider_tags": [
+        "oracle"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "price_observation",
+        "contract_identity",
+        "billing_unit"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-092.json",
+        "http_status": 200,
+        "body_characters": 120241
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Audit endpoint/units/contract identity, numeric observations and retained vintage overlap"
+    },
+    {
+      "source_id": "gpu-source-093",
+      "owner_id": "oracle",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.oracle.com/iaas/Content/Compute/References/computeshapes.htm",
+      "source_type": "sku_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "oracle"
+      ],
+      "gpu_family_search_tags": [
+        "A100",
+        "H100",
+        "H200",
+        "B200",
+        "GB200",
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-093.json",
+        "http_status": 200,
+        "body_characters": 56912
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    },
+    {
+      "source_id": "gpu-source-094",
+      "owner_id": "oracle",
+      "owner_role": "cloud_compute_provider",
+      "url": "https://docs.oracle.com/en-us/iaas/Content/Compute/gpu-quick-start/overview.htm",
+      "source_type": "deployment_reference",
+      "intake_role": "context_candidate",
+      "inventory_priority": 2,
+      "provider_tags": [
+        "oracle"
+      ],
+      "gpu_family_search_tags": [
+        "H100",
+        "H200",
+        "B200",
+        "MI300X"
+      ],
+      "claim_search_tags": [
+        "sku_identity",
+        "gpu_count",
+        "hardware_variant"
+      ],
+      "current_capture": {
+        "status": "retained_current_body_candidate",
+        "raw_file": "web-gpu-source-094.json",
+        "http_status": 200,
+        "body_characters": 2363
+      },
+      "historical_body_availability": "not_qualified",
+      "numeric_price_extraction": "not_done",
+      "semantic_review": "pending",
+      "rights": {
+        "access_review": "source_specific_review_pending",
+        "retention": "pending",
+        "model_training": "pending",
+        "public_redistribution": "not_approved",
+        "original_registry": {
+          "status": "unreviewed",
+          "license": null,
+          "full_text_redistribution_authorized": false,
+          "public_training_use_authorized": false,
+          "decision": "metadata_and_our_annotations_only_pending_source_specific_review"
+        }
+      },
+      "forecast_eligibility": "not_established",
+      "next_action": "Review article/event spans, dates, source families and permitted use"
+    }
+  ]
+}

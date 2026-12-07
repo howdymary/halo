@@ -21,8 +21,10 @@ plus GPU pricing and announcement pages. The index stores raw-file pointers,
 content hashes, publication metadata, and current observation times. Exact and
 near copies, sources, events, families, and post references are grouped before
 provisional split assignment. These are unqualified candidates: source review,
-event labeling, rights review, and supervision remain pending. Model comparison
-is planned in `gpu_grounding_model_plan.json` and has not run.
+event labeling, rights review, and supervision remain pending. The
+[forecast plan](GPU_SOCIAL_FORECAST_PLAN.md) separates social-data value from
+post-training value on matched future cases. The joined price/evidence panel
+and candidate comparisons in `gpu_grounding_model_plan.json` remain pending.
 
 The earlier retained-data Halo smoke adapter is saved. Its single development
 comparison did not improve seven-day pinball. No grounding or abstention gain

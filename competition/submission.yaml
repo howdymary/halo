@@ -186,3 +186,6 @@ extra:
   grounding_model_plan: "competition/gpu_grounding_model_plan.json"
   grounding_stage: "Private source collection and metadata indexing; zero supervised examples; no new grounding model trained"
   partner_credit_status: "White Circle USD 500 promo activated; Baseten USD 200 competition-credit application submitted and pending; neither is claimed as substantive project use yet"
+  forecast_project_plan: "competition/GPU_SOCIAL_FORECAST_PLAN.md"
+  forecast_source_intake: "competition/gpu_forecast_intake_plan.json"
+  forecast_design_status: "Draft independent social-data and post-training factorial; no joined-panel quality improvement measured, protocol dates and data rights pending"
