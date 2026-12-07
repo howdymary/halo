@@ -33,7 +33,8 @@ power assessment before registration.
 
 The earlier H100 smoke adapter is saved. Its single development comparison did
 not improve seven-day pinball. No new social-signal or post-training gain is
-reported. See `GPU_SOCIAL_FORECAST_PLAN.md` and `gpu_social_study_config.json`.
+reported. See `GPU_PROJECT_PLAN.md` for the current research sequence and
+`GPU_SOCIAL_FORECAST_PLAN.md` for the implemented forecast contract.
 
 ## Reproduction and reused work
 

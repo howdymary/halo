@@ -4,6 +4,10 @@ Checked December 6, 2026 Pacific. Qwen3.5-4B remains the recorded competition
 model. The recommendation below changes our next candidate priority; no new
 model training, track change or outreach message has occurred.
 
+The [integrated project plan](GPU_PROJECT_PLAN.md) owns current selection gates
+and budgets. It validates the documented Mini H200 path early, then selects one
+primary family on Halo runtime and development evidence before final-test use.
+
 ## Why Qwen was selected
 
 Qwen supplied a small, working engineering control: our Halo H100 run already
@@ -22,7 +26,7 @@ development screen and explains how its results select the next training run.
 | Candidate | Role | Actual readiness |
 |---|---|---|
 | Qwen/Qwen3.5-4B | Existing control | Five-step Halo SFT engineering check completed. The current text-only recipe needs a serving/weight-sync bridge for online or environmental RL. |
-| openai/gpt-oss-20b | Next OpenAI candidate | Open weights and Halo recipes exist. First prove bounded load, SFT, save/reload and generation; then assess the RL server path. The shipped Code Contests LoRA recipe uses four trainer plus four server GPUs. |
+| openai/gpt-oss-20b | Next OpenAI candidate | Shipped SFT is multi-node. A short-context single-H200 LoRA adaptation must prove load, SFT, save/reload and generation. The shipped Code Contests LoRA example is environmental GRPO with four trainer plus four server GPUs. |
 | thinkingmachines/Inkling-2-Mini | Thinking Machines replication | Open weights; a one-H200 Halo SFT recipe exists. Mini adapter synchronization is explicitly refused in our pinned Halo version, so begin with SFT/offline work. |
 
 The [OpenAI model documentation](https://developers.openai.com/api/docs/models/gpt-oss-20b)
@@ -47,7 +51,8 @@ serialization/objective details and is not a controlled backend comparison.
 
 The current [Tinker catalog](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/)
 also offers a rate-limited free Mini training/sampling option. Prepaid accounts
-need a positive balance; this account's access has not been checked. Tinker-only
+need a positive balance. This account's positive balance and authenticated API
+metadata access to Mini and GPT-OSS have been checked; generation is pending. Tinker-only
 training does not replace the competition's Halo training requirement.
 
 Tinker [retires its hosted GPT-OSS-20B option on December 14, 2026](https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/).

@@ -1,5 +1,9 @@
 # GPU price forecasting with X and news
 
+The [integrated project plan](GPU_PROJECT_PLAN.md) owns the current research
+sequence, model selection, grounding benchmark and proposed budget. This page
+owns the forecasting and collection contract.
+
 Status: initial coverage audit completed and collection pipeline deployed, December 6, 2026 Pacific. Study namespace: halo-social-forecast-v1. The audit found no verified historical price/evidence training joins. Model training and forecast-quality claims remain pending. See `GPU_SOCIAL_COVERAGE_REPORT.md`, `gpu_social_study_config.json`, and `artifacts/gpu-social-study`.
 
 ## Research question
