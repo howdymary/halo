@@ -14,4 +14,3 @@
   "input_file_sha256": "c49ea804d67c569dd16a7bae4678bac4eb2a94e9ba5e12f87f62657cdeef4d4e",
   "candidates_sha256": "9a65e7b1c6b043ad92d896fbefe922dcb09e86ac75f7ef01aed93d0b03d6d8d7"
 }
-, "quarantine_reasons": ["independent_source_and_extraction_review_required", "missing_exact_provider_sku_region_contract"], "retrieved_at": "2026-12-05T18:40:40.361620+00:00", "selection_ready": false, "source_text_sha256": "d9cda54df411ce540265c423a7da7c9a7e03308e4a957663764dad42952b9e0a", "source_url": "https://x.com/nebiusai/status/1830607570488226215", "status_id_timestamp": "2024-09-02T14:03:50.505000+00:00", "target_identity": null}
