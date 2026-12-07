@@ -35,9 +35,9 @@ def require_completion_label_span(
     labels: list[int],
     answer_ids: list[int],
     closing_ids: set[int],
-    opening_ids: set[int] | None = None,
-) -> None:
-    """The whole target must train; every other active label must be a native closing token."""
+    opening_ids: list[int] | None = None,
+) -> tuple[int, int]:
+    """Verify exact assistant-header/payload ownership and return the gold payload span."""
     starts = [
         index
         for index in range(len(input_ids) - len(answer_ids) + 1)
@@ -46,9 +46,10 @@ def require_completion_label_span(
     if not answer_ids or len(starts) != 1 or len(input_ids) != len(labels):
         raise ValueError("Cannot locate one unique complete answer span in the native row")
     start, end = starts[0], starts[0] + len(answer_ids)
-    allowed_start = start
-    while allowed_start > 0 and input_ids[allowed_start - 1] in (opening_ids or set()):
-        allowed_start -= 1
+    opening_ids = opening_ids or []
+    allowed_start = start - len(opening_ids)
+    if allowed_start < 0 or input_ids[allowed_start:start] != opening_ids:
+        raise ValueError("The exact declared assistant header does not precede the gold payload")
     if not input_ids[end:] or any(token not in closing_ids for token in input_ids[end:]):
         raise ValueError("Unexpected text after the complete assistant target")
     for index, (token, label) in enumerate(zip(input_ids, labels, strict=True)):
@@ -57,10 +58,11 @@ def require_completion_label_span(
                 raise ValueError("The completion mask dropped or changed a gold answer token")
         elif index < allowed_start and label != -100:
             raise ValueError("The completion mask supervises a source/system/user token")
-        elif allowed_start <= index < start and label not in (-100, token):
-            raise ValueError("The completion mask changed a native content-opening token")
+        elif allowed_start <= index < start and label != token:
+            raise ValueError("The completion mask dropped or changed the declared assistant header")
         elif index >= end and label not in (-100, token):
             raise ValueError("The completion mask changed a native closing token")
+    return start, end
 
 
 def extract_final(family: str, raw_text: str) -> dict:

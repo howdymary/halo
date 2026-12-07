@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: "ft-hf"
+track: "ft-gpt-oss"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -34,7 +34,7 @@ partner_tracks: ["modal", "firecrawl"]
 title: "Evidence-grounded GPU rental forecasting and social posts"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Adapt GPU rental forecasting to Halo with an audited price/evidence intake and an independent prospective study. Historical source vintages, exact contract identity, source quotes, first observation, label maturity, and data rights are checked before dataset eligibility. Grounding post-training and a matched social-signal comparison remain pending."
+description: "Train GPT-OSS with Halo to extract supported GPU rental facts, reject unsupported claims and resist engagement cues. The primary controlled study uses held-out fact families and matched base/SFT comparisons; an independent prospective price/social study tests later seven-day forecasting. Native runtime gates passed; full SFT quality and final repeated comparisons remain pending."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,9 +55,9 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: ""       # ONE command that reproduces your result
-  config: "competition/gpu-forecast-smoke.yaml" # engineering check; final public rerun pending
+  config: "competition/gpu_grounding_gptoss_candidate_a.yaml" # development candidate; final selection and public rerun pending
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "H100"  # GPU type measured for the engineering check
+  hardware: "H200"  # native GPT-OSS train/save/reload gate hardware
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -104,12 +104,12 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "competition/gpu-forecast-smoke.yaml"
-  command: "python scripts/training/sft.py /mnt/halo/runs/gpu-forecast-1796495602479771818/smoke.yaml"
+  recipe: "competition/gpu_grounding_gptoss_candidate_a.yaml"
+  command: "" # populated from the completed selected Halo training attempt
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "competition/gpu_forecast_data.py"
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python -m competition.evaluate_gpu_forecast --manifest /mnt/halo/runs/gpu-forecast-1796495602479771818/data/manifest.json --predictions /tmp/forecast-predictions.jsonl --metrics /tmp/forecast-metrics.json"
+  dataset_code: "competition/gpu_grounding_data.py"
+  generated_with: ["OpenAI Codex: GPT-6 (generator and owned prose authoring; no API teacher completions)"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "" # final token-free one-command model evaluation pending
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -152,6 +152,8 @@ trajectories: []
 builds_on:
   - "https://github.com/whitecircle/halo/tree/competition"
   - "https://huggingface.co/Qwen/Qwen3.5-4B"
+  - "https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee"
+  - "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
   - "https://github.com/howdymary/mochi-demo/tree/cd03a8e71a2a693ab898f67b70b46ecd0c27b89d"
   - "https://github.com/thinking-machines-lab/tinker-cookbook/tree/v0.6.1"
   - "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
@@ -165,14 +167,16 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Work in progress. The prior retained-data H100 smoke comparison did not improve seven-day pinball. New work implements price/evidence coverage, protected-date guards, verified archive reconstruction, actual X interval checks, immutable prospective protocols/packets, end-of-day label maturity, reference forecasts, and bounded data collection. No new trained social model or quality gain is reported. Final public rerun and repeated model comparisons remain pending."
-limitations: "No new grounding, abstention, forecast-quality, social-signal, engagement, or optimization improvement measured. Backfilled object dates and current publication metadata do not certify historical availability. Missing contract fields, vintage proof, and source rights remain dataset gaps. The operational pilot cannot support a confirmatory social-signal claim. The longer factorial study needs qualified data, actual frozen models, and development power review before registration. Public final artifacts pending; prior Modal conventions failure log retained."
+notes: "Work in progress on the GPT-OSS primary entry. Earlier Qwen H100 smoke did not improve seven-day pinball and remains retained as prior engineering evidence. Two-step GPT-OSS and Mini Halo gates passed. The first full GPT-OSS development attempt stopped before optimization on an audit false positive; corrected real-tokenizer tests passed. No full SFT or forecast quality gain is reported. Final repeated comparisons and public artifacts pending."
+limitations: "Controlled owned fixtures do not establish natural-source reliability, learned necessity beyond rules, real social-signal value or forecasting improvement. The deterministic message-only parser solved the controlled development set. Current direct provider captures are separately quarantined pending qualification; historical vintage and reuse-rights gaps remain. Prospective seven-day outcomes mature after the competition deadline. Final publication and repeated quality comparisons remain pending."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
-  model: "Qwen/Qwen3.5-4B"
-  observed_model_revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  model: "openai/gpt-oss-20b"
+  observed_model_revision: "6cee5e81ee83917806bbde320786a8fb61efebee"
+  prior_qwen_model: "Qwen/Qwen3.5-4B"
+  prior_qwen_revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
   smoke_command: "modal run competition/modal_gpu_forecast.py"
   smoke_config: "competition/gpu-forecast-smoke.yaml"
   source_commit: "cd03a8e71a2a693ab898f67b70b46ecd0c27b89d"
@@ -186,8 +190,8 @@ extra:
   grounding_corpus: "competition/artifacts/gpu-grounding-preparation.json"
   grounding_source_catalog: "competition/gpu_grounding_sources.json"
   grounding_model_plan: "competition/gpu_grounding_model_plan.json"
-  grounding_stage: "Private source collection and metadata indexing; zero supervised examples; no new grounding model trained"
-  partner_credit_status: "White Circle USD 500 promo activated; Baseten USD 200 competition-credit application submitted and pending; neither is claimed as substantive project use yet"
+  grounding_stage: "Owned controlled-v2 dataset:720 training presentations;240 development and480 held-out test presentations. Both native two-step gates passed; full selected SFT comparison pending. Rules solved240 development cases; unseen-format secondary validation is separate."
+  partner_credit_status: "White Circle USD 500 promo activated; Baseten dashboard confirmed USD 100 Model APIs and USD 100 Sandboxes. Neither is claimed as substantive project use. Tinker access funded by Iterate, not Halo."
   forecast_project_plan: "competition/GPU_SOCIAL_FORECAST_PLAN.md"
   forecast_source_intake: "competition/gpu_forecast_intake_plan.json"
   forecast_design_status: "Implemented audit and prospective reference pipeline; operational pilot and longer readiness-gated factorial are separate; no social-signal or post-training improvement measured"
@@ -200,4 +204,4 @@ extra:
   social_pilot: "8 AWS/Azure on-demand contracts; 55 daily origins Dec 8 through Jan 31; initial live source stale, zero eligible price observations, no forecasts issued yet"
   social_live_pipeline: "halo-gpu-social-study deployed on Modal; one UTC schedule dispatches capture 17:30, issuance 19:10 and settlement 00:10; X intake daily heartbeat collect-gpu-forecasting-evidence"
   social_x_feed: "1886 distinct posts from 2140 source records; 175 exploratory high-engagement posts, 142 also match rental pricing or capacity text; engagement measured at capture only"
-  social_validation: "196 tests passed in the required Halo image; competition/artifacts/gpu-social-study/final-validation.log"
+  social_validation: "279 project tests passed in the pinned Halo image after native-mask correction. Unmodified upstream conventions retain a Modal kernel limitation; logs retained."

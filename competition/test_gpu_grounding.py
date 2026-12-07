@@ -138,6 +138,8 @@ class ControlledDataTests(unittest.TestCase):
             self.assertFalse((destination / "test.jsonl").exists())
             self.assertFalse((destination / "development.jsonl").exists())
             self.assertFalse(manifest["inference_files_contain_gold"])
+            self.assertEqual(manifest["scoring_policy"]["evaluation_policy_version"], "gpu-grounding-evaluation-v3")
+            self.assertEqual(len(manifest["scoring_policy"]["scorer_sha256"]), 64)
             self.assertIn("pending", manifest["gold_review_status"])
             for filename, expected_sha in manifest["files"].items():
                 self.assertEqual(hashlib.sha256((destination / filename).read_bytes()).hexdigest(), expected_sha)

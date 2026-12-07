@@ -69,14 +69,18 @@ capture time. Natural-source training and final evaluation labels and reuse
 decisions remain incomplete. No historical engagement benefit is established.
 
 Implemented assets include immutable intake and audit records, a deployed
-collection/reference-forecast pipeline, bounded X ingestion, and 196 passing
-software tests in the required Halo image. The earlier five-step Qwen H100
+collection/reference-forecast pipeline, bounded X ingestion, and 279 passing
+project tests in the pinned Halo image after the native-mask correction. The earlier five-step Qwen H100
 smoke comparison did not improve its one development forecast comparison.
-The new GPT-OSS and Inkling models have not been trained for this study.
+Both candidate runtime gates completed two SFT steps and fresh-process reloads.
+The main quality comparison remains pending; these previews establish artifact use.
 
-Authenticated Tinker metadata checks establish sampling/training availability
-for GPT-OSS-20B and the free 64K Inkling Mini tier. Full Halo model loading,
-training, export and generation remain runtime gates.
+Authenticated Tinker sampling completed the 96-completion development screen
+without optimizer updates. Native Halo load/train/save/reload gates passed for
+both candidates. The first full development attempt stopped before optimization
+when an audit mistook native assistant-header labels for source labels. A cached
+tokenizer diagnostic verified all 720 rows; the corrected audit preserves prompt
+masking and permits only the declared assistant header adjacent to the answer.
 
 ## Data architecture and collection priorities
 
@@ -217,6 +221,14 @@ always-abstain and answer-all diagnostics, strong prompt-only base, and Halo SFT
 Select prompts and at most two small training configurations on development
 data.
 
+The message-only rules control scored 1.00 on the 240 development presentations;
+always abstaining scored 0.50 and the first-record answer control scored 0.10.
+These are a ceiling and diagnostics for the controlled grammar. A positive SFT
+result would show the model learned this behavior, not that it exceeds rules or
+that an LLM is required. Real X/news extraction needs the separate transfer
+evaluation. The two-training-example prompt-only control scored 0.5917 on the
+240 development presentations. It is separate from the primary zero-shot arms.
+
 Freeze the final recipe, case eligibility, renderer, decoding, metric and
 seed set before opening the test. Use three training seeds, proposed as 17, 29
 and 43, and report every run. Main base evaluation uses the same Halo loader,
@@ -345,8 +357,10 @@ ready and GPT-OSS's is not. Stop an unproductive adaptation within the smoke
 budget. Choose one primary entry before the final test: `ft-gpt-oss` for GPT-OSS,
 `ft-inkling` for Mini, or `ft-hf` for the Qwen contingency. A secondary model is
 replication evidence, not automatically another competition submission.
-The existing `ft-hf` manifest remains the existing Qwen engineering record
-until a real new entry warrants changing it or creating a separate branch.
+The manifest now names the `ft-gpt-oss` primary entry, following its successful
+native gate and substantive base-development errors. The prior Qwen engineering
+record remains attributed separately. Headline quality fields stay empty until
+the registered three-seed comparison is complete.
 
 Competition training runs through Halo on Modal. Tinker can provide development
 screens and separately identified research comparisons. Its hosted baseline
@@ -430,6 +444,8 @@ The initial proposed envelope is $200 Modal plus $5 Tinker. It is a set of
 ceilings, not a claim that both model families will fit or an instruction to
 launch every stage. Use measured training and generation throughput to reserve
 the complete run, evaluation, CPU/RAM/storage and contingency cost first.
+Each GPU job uses one H200. Two independently capped development jobs may overlap
+after their costs are reserved; the final seed pairs run sequentially.
 
 | Allocation | Proposed cap | Purpose |
 |---|---:|---|

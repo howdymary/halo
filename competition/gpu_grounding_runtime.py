@@ -33,7 +33,7 @@ from competition.gpu_grounding_native_protocol import (
 from halo.data.collators.packing import DataCollatorForCompletionOnlyLMWithPacking
 from halo.data.collators.padded import DataCollatorForCompletionOnlyLM
 from halo.data.pipeline.text_rows import tokenize_training_row
-from halo.data.turn_markers import resolve_eos_token_ids
+from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
 from halo.model_loading.model_preparation import (
     find_generation_config,
 )
@@ -93,20 +93,22 @@ def _audit(config: dict, rows: list[dict], run_dir: Path) -> dict:
         supervised = int(active.sum())
         if not 0 < supervised < full_length:
             raise ValueError(f"Missing completion-only supervision: {row['presentation_id']}")
-        supervised_text = tokenizer.decode(labels[active].tolist(), skip_special_tokens=True)
         answer = row["messages"][-1]["content"]
         closing = set(eos)
-        opening = set()
+        # Halo's completion collators intentionally supervise the declared
+        # assistant marker (include_marker=True), which is owned by the answer.
+        opening = tokenize_response_template(config["assistant_message_template"], tokenizer)
         if config.get("reasoning_effort_field") == MINI_REASONING_FIELD:
             closing.add(tokenizer.convert_tokens_to_ids("<|end_message|>"))
-            opening.add(tokenizer.convert_tokens_to_ids("<|content_text|>"))
-        require_completion_label_span(
+            opening.extend(tokenizer("<|content_text|>", add_special_tokens=False)["input_ids"])
+        payload_start, payload_end = require_completion_label_span(
             tokens["input_ids"],
             labels.tolist(),
             tokenizer(answer, add_special_tokens=False)["input_ids"],
             closing,
             opening,
         )
+        supervised_text = tokenizer.decode(labels[payload_start:payload_end].tolist(), skip_special_tokens=False)
         if json.loads(supervised_text) != json.loads(answer):
             raise ValueError(f"Loss mask does not carry the complete gold JSON: {row['presentation_id']}")
         records.append(
@@ -115,6 +117,8 @@ def _audit(config: dict, rows: list[dict], run_dir: Path) -> dict:
                 "full_row_tokens": full_length,
                 "supervised_tokens": supervised,
                 "first_label_index": int(active.nonzero()[0].item()),
+                "supervised_assistant_header_tokens": len(opening),
+                "supervised_payload_tokens": payload_end - payload_start,
             }
         )
     result = {
@@ -124,6 +128,7 @@ def _audit(config: dict, rows: list[dict], run_dir: Path) -> dict:
         "full_rows_fit_without_truncation": True,
         "completion_mask_carries_complete_json": True,
         "all_prompt_tokens_excluded_from_supervision": True,
+        "supervision_ownership": "Exact native assistant header, complete gold JSON and native closers; source/system/user/analysis excluded.",
         "collator_class": type(collator).__name__,
         "reasoning_effort": "none/0.0" if config.get("reasoning_effort_field") else "SFT final prefill",
         "native_compact_template_source": INKLING_SOURCE if config.get("reasoning_effort_field") else None,

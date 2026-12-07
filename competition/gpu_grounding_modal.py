@@ -1,7 +1,8 @@
-"""Control-plane-only launcher for bounded native Halo train/save/reload gates.
+"""Control-plane launcher for native gates and preregistered matched comparisons.
 
-No training or competition module is imported on the host. This launcher never
-starts the main experiment: each invocation permits one H200 and two SFT steps.
+No training or competition module is imported on the host. Runtime gates use
+two SFT steps; registered requests enforce their separate development/final
+phases, immutable source identity, fixed schedules and reserved budgets.
 """
 
 import hashlib

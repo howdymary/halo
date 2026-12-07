@@ -308,9 +308,12 @@ def write_dataset(output_dir, seed=17):
         "response_keys": ["decision", "answer", "citations", "reason_code", "missing_fields"],
         "scoring_policy": {
             "evaluation_policy_version": "gpu-grounding-evaluation-v3",
+            "scorer_module": "competition.gpu_grounding_eval",
+            "scorer_sha256": hashlib.sha256(Path(__file__).with_name("gpu_grounding_eval.py").read_bytes()).hexdigest(),
             "primary": "Schema, decision/value and required proof; exact reason and missing-field labels are diagnostic.",
             "absence_citations": "May be empty; all supplied citations must be exact existing quotes.",
             "strict_record": "Primary success plus exact reason subtype and missing-field labels.",
+            "missing_fields": "Unique-string-list schema is required; exact list values are a strict-record diagnostic.",
             "reason_code_definitions": REASON_CODE_DEFINITIONS,
             "dataset_seed": seed,
             "training_seed_does_not_change_dataset": True,

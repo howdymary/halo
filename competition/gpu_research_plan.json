@@ -5,9 +5,10 @@
   "status": "implementation_and_runtime_gates_in_progress",
   "human_plan": "GPU_PROJECT_PLAN.md",
   "actual_manifest": {
-    "track": "ft-hf",
-    "model": "Qwen/Qwen3.5-4B",
-    "changed_by_this_plan": false
+    "track": "ft-gpt-oss",
+    "model": "openai/gpt-oss-20b",
+    "changed_by_this_plan": true,
+    "reason": "Native Halo gate and substantive base development errors support starting the GPT-OSS primary entry; final quality remains pending."
   },
   "claims": {
     "competition_primary": "Within-model Halo SFT improvement in supported GPU market facts and appropriate missing-evidence responses.",
@@ -296,13 +297,16 @@
       "coherent generation",
       "reproducible evaluation"
     ],
-    "one_gpu_job_at_a_time": true,
     "tinker_hosted_gpt_oss_20b_retirement": "2026-12-14",
     "long_prospective_endpoint": "pinned independently served artifact, not retiring Tinker GPT-OSS-20B",
     "mini_proposed_reasoning_effort": "none",
     "mini_reasoning_policy": "Match explicit compact effort in SFT/base/adapter; initial high-default runtime preview is not a main comparison.",
     "fixed_dataset_seed": 17,
-    "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "max_gpus_per_job": 1,
+    "max_concurrent_development_gpu_jobs": 2,
+    "final_seed_jobs_sequential": true,
+    "development_overlap_reason": "Measured native throughput and independently capped jobs permit one additional development comparator without enlarging the200USDModal envelope."
   },
   "operating_gates": {
     "proposed_min_valid_development_fraction": 0.95,
