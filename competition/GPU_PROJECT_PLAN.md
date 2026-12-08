@@ -4,8 +4,8 @@ Updated December 7, 2026. The registered GPT-OSS grounding study is complete.
 Its separate six-pass clean reproduction matched the original scores and interval.
 The corrected fresh-cache training command also completed all 90 steps and
 reproduced the original seed-17 adapter bytes. The three adapters, owned dataset,
-static study and X announcement are public. Competition App access to the public
-fork still awaits GitHub's account security check; final review remains unset.
+static study and X announcement are public. Competition App access is verified
+on only the private copy and public fork. final_review is true.
 The [machine-readable plan](gpu_research_plan.json) records the current state.
 
 The project has two distinct questions. First, does Halo post-training improve
@@ -341,15 +341,15 @@ is separately identified; Baseten/White Circle credit activation alone is not
 claimed as substantive use. The [public study](https://huggingface.co/spaces/mliuuu/gpu-evidence-study)
 links the models, dataset and [source branch](https://github.com/howdymary/halo/tree/work).
 The [announcement](https://x.com/howdymary/status/2130191717928419729) is published.
-The participant authorized the release and final review. The public fork's App
-access still awaits GitHub's security check, so final_review remains false.
+The participant authorized the release and final review. The Competition App
+is verified on only halo-private and halo; final_review is true.
 The [public verification record](artifacts/gpu-evidence-public-release/README.md)
 contains the file hashes and verification scope. The confirmed cutoff is
 December 13, 2026 at 23:59 Pacific.
 
 ## What follows from the results
 
-Complete the App security check and final submission metadata.
+The competition release is published with final_review true.
 The next research priority is qualified real data and a genuinely new natural
 or format-held-out evaluation. Current transfer items have been inspected and
 must not become a fresh selection test. More varied training prose, structured

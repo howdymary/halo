@@ -35,8 +35,8 @@ the initial pre-update IPC failure remains retained.
 All three original adapters and the owned dataset are public at immutable
 revisions. [Anonymous verification](artifacts/gpu-evidence-public-release/README.md)
 matched all 51 declared model/dataset/Space files. The report and figures render;
-hosted dataset processing is partial. Public-fork App authorization still awaits
-GitHub's security check, and final_review remains false.
+hosted dataset processing is partial. The Competition App is verified on only
+the private copy and public fork. final_review is true.
 
 Platforms used: Modal ran Halo training, evaluation, validation, retained
 artifacts and bounded source monitoring. Firecrawl retrieved X API records,
@@ -53,7 +53,7 @@ records the complete method and remaining research.
 ## Acknowledgment
 
 @howdymary confirmed acceptance, the Terms/README and solo participation on
-2026-12-05. The App currently has only the private repository; public-fork access
-awaits GitHub's security check. It copies pushed branches about every 30 minutes
+2026-12-05. The App is installed under Only select repositories on exactly
+halo-private and halo. It copies pushed branches about every 30 minutes
 without a reply. Final artifacts must be public before the extended December 13,
 2026, 11:59 PM Pacific cutoff. Publication and final review are authorized.

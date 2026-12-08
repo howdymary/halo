@@ -2,7 +2,7 @@
   "schema_version": 2,
   "study_id": "halo-social-forecast-v1",
   "revision_date_pacific": "2026-12-07",
-  "status": "primary_study_and_public_artifacts_complete_competition_App_security_check_pending",
+  "status": "competition_release_final_review_true_prospective_study_continues",
   "human_plan": "GPU_PROJECT_PLAN.md",
   "actual_manifest": {
     "track": "ft-gpt-oss",
@@ -472,7 +472,7 @@
     "existing_operational_protocol_unchanged": true,
     "old_protected_panels_unchanged": true,
     "deployment_or_schedules_changed_by_plan": false,
-    "final_review": false,
+    "final_review": true,
     "public_publication_performed": true,
     "deployment_or_schedules_changed_by_execution": true,
     "existing_index_clock_actions_and_config_preserved": true
@@ -831,10 +831,10 @@
     "inference_caveat": "SFT outputs use approximately twice the generated tokens and about three times the native inference wall time; unmerged adapter serving."
   },
   "release": {
-    "status": "public_artifacts_published_pending_competition_App_security_check",
+    "status": "published_final_review_true",
     "public_publishing_completed": true,
     "public_artifact_destinations_proposed_only": false,
-    "final_review": false,
+    "final_review": true,
     "three_adapter_clean_evaluation": "completed_exact_aggregate_per_seed_points_and_interval",
     "cold_cache_training_command": "corrected_fresh720row90step_training_CLI0_original_seed17_weight_and_config_byte_identical",
     "natural_source_release_rights": "not_established",
@@ -891,7 +891,7 @@
     },
     "x_post": "https://x.com/howdymary/status/2130191717928419729",
     "public_source": "https://github.com/howdymary/halo/tree/work",
-    "competition_App": "pending_actual_GitHub_security_verification",
+    "competition_App": "verified_actual_UI_only_selected_private_copy_and_public_fork",
     "release_verification": "artifacts/gpu-evidence-public-release/README.md",
     "rerun_budget_scope": "Full six-pass model evaluation:127.644minutes measured with warm public-base cache/local adapters. Official template exempts retraining/evaluating a model from generic30minute budget. No anonymous cold-inference timing or generic base-source rerun compliance claimed."
   },
@@ -911,7 +911,8 @@
         "combined cold retention audit and final private source/artifact checks",
         "current model/data cards, report, release protocol and owned bundles staged privately",
         "three model repositories, owned dataset and static Space published with immutable revisions and51anonymous exact file checks",
-        "reviewed X announcement published"
+        "reviewed X announcement published",
+        "actual Competition App scope verified only private copy and public fork; final_review true"
       ],
       "in_progress": [],
       "queued": [],
@@ -920,10 +921,7 @@
         "first possible seven-day outcome after Dec16 UTC",
         "larger readiness-gated forecasting study"
       ],
-      "remaining_release": [
-        "GitHub security check and actual Competition App access to public fork",
-        "final_review metadata validation and matching final private/public work push"
-      ]
+      "remaining_release": []
     }
   ],
   "current_budget": {
@@ -966,7 +964,7 @@
     "lifetime_cap": 6000,
     "docs_accounting": "Two already-incurred documentation calls reconciled with actual operation IDs; no retrospective pre-call reservation claim and no new calls executed under that record."
   },
-  "updated_at": "2026-12-08T06:51:14.325Z",
+  "updated_at": "2026-12-08T07:02:41.352Z",
   "reader_signal_bridge": {
     "status": "implemented_independently_reviewed_official_CPU_validated",
     "module": "competition/gpu_reader_signal_bridge.py",
