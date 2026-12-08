@@ -2,7 +2,7 @@
   "schema_version": 2,
   "study_id": "halo-social-forecast-v1",
   "revision_date_pacific": "2026-12-07",
-  "status": "primary_replay_and_engineering_complete_corrected_training_validation_prepared",
+  "status": "primary_study_and_public_artifacts_complete_competition_App_security_check_pending",
   "human_plan": "GPU_PROJECT_PLAN.md",
   "actual_manifest": {
     "track": "ft-gpt-oss",
@@ -473,13 +473,13 @@
     "old_protected_panels_unchanged": true,
     "deployment_or_schedules_changed_by_plan": false,
     "final_review": false,
-    "public_publication_performed": false,
+    "public_publication_performed": true,
     "deployment_or_schedules_changed_by_execution": true,
     "existing_index_clock_actions_and_config_preserved": true
   },
   "provenance": {
     "repo_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
-    "checked_competition_tip": "4a6c0a60420262c1da8de11b32277a0d1bc1581b",
+    "checked_competition_tip": "d18283633f241412d888c2d9a3c3858698be38bd",
     "authoritative_model_docs": [
       "https://developers.openai.com/api/docs/models/gpt-oss-20b",
       "https://thinkingmachines.ai/model-card/inkling-2-mini/",
@@ -605,7 +605,7 @@
       "stored_headline_predictions_reused": false,
       "new_training_steps": 0,
       "independent_primary_replicates_added": 0,
-      "anonymous_public_adapter_byte_checks": "pending publication",
+      "anonymous_public_adapter_byte_checks": "passed_all33_files_at_three_immutable_public_revisions",
       "all_per_seed_statistical_records_identical": true,
       "comparison_method": "Deep semantic equality by keys/values. Serialized object-key order differs between the original and replay JSON exports; original exports are retained unchanged."
     },
@@ -640,6 +640,16 @@
       "combined_storage_within32GiB": true,
       "function_receipt_sha256": "fc5d74259d4b5bdaf9f5b92a836b5f3b8a5a3fdd1f8b2f534b398d4147f02bbb",
       "combined_inventory_sha256": "6bb10606065923b8cf87299b0a7072ae5148a460979e22eaf2c3b0954daabf6f"
+    },
+    "public_artifacts": {
+      "status": "passed",
+      "repositories": 5,
+      "files": 51,
+      "bytes": 143099241,
+      "receipt_sha256": "212e6d2a51b5c5df288d3eaabae82fc16e2d4cee1fcabe963c65d9d7939e0cfc",
+      "public_cold_inference_performed": false,
+      "hosted_dataset_viewer": "sft/train ready; four configurations processing, zero failed at dated observation",
+      "public_space_render_and_both_figures": "passed"
     }
   },
   "budget_execution": {
@@ -821,9 +831,9 @@
     "inference_caveat": "SFT outputs use approximately twice the generated tokens and about three times the native inference wall time; unmerged adapter serving."
   },
   "release": {
-    "status": "private_execution_complete_pending_participant_public_release",
-    "public_publishing_completed": false,
-    "public_artifact_destinations_proposed_only": true,
+    "status": "public_artifacts_published_pending_competition_App_security_check",
+    "public_publishing_completed": true,
+    "public_artifact_destinations_proposed_only": false,
     "final_review": false,
     "three_adapter_clean_evaluation": "completed_exact_aggregate_per_seed_points_and_interval",
     "cold_cache_training_command": "corrected_fresh720row90step_training_CLI0_original_seed17_weight_and_config_byte_identical",
@@ -848,7 +858,42 @@
       "native_seconds": 489.447,
       "host_cli_seconds": 552.84,
       "quality_ranking_established": false
-    }
+    },
+    "public_models": [
+      {
+        "seed": 17,
+        "repo": "mliuuu/gpt-oss-20b-gpu-evidence-seed17",
+        "revision": "43afa19d5f832552af71e858d406b5fbeb2685d5"
+      },
+      {
+        "seed": 29,
+        "repo": "mliuuu/gpt-oss-20b-gpu-evidence-seed29",
+        "revision": "2073ab2f25c6106392f82586fe294dee1afba6d3"
+      },
+      {
+        "seed": 43,
+        "repo": "mliuuu/gpt-oss-20b-gpu-evidence-seed43",
+        "revision": "dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777"
+      }
+    ],
+    "public_dataset": {
+      "repo": "mliuuu/gpu-evidence-grounding-v2",
+      "revision": "f791bc9274452a97abf5f68cc6dfc980e561ff95",
+      "status": "all12files_anonymously_hash_verified",
+      "hosted_viewer": "sft/train720ready;4otherconfigsprocessing0failed at06:33:25UTC"
+    },
+    "public_space": {
+      "repo": "mliuuu/gpu-evidence-study",
+      "revision": "75c644893e425ce1b8a114751f04fa4b169e9558",
+      "status": "sixfiles_anonymously_hash_verified_and_live_CUA_rendered",
+      "url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study",
+      "host": "https://mliuuu-gpu-evidence-study.static.hf.space"
+    },
+    "x_post": "https://x.com/howdymary/status/2130191717928419729",
+    "public_source": "https://github.com/howdymary/halo/tree/work",
+    "competition_App": "pending_actual_GitHub_security_verification",
+    "release_verification": "artifacts/gpu-evidence-public-release/README.md",
+    "rerun_budget_scope": "Full six-pass model evaluation:127.644minutes measured with warm public-base cache/local adapters. Official template exempts retraining/evaluating a model from generic30minute budget. No anonymous cold-inference timing or generic base-source rerun compliance claimed."
   },
   "actual_milestones": [
     {
@@ -864,7 +909,9 @@
         "corrected fresh-cache90-step public training command with original seed17 byte equality",
         "independent offline review-pending reader-to-signal bridge;19 targeted official-image CPU tests and Ruff",
         "combined cold retention audit and final private source/artifact checks",
-        "current model/data cards, report, release protocol and owned bundles staged privately"
+        "current model/data cards, report, release protocol and owned bundles staged privately",
+        "three model repositories, owned dataset and static Space published with immutable revisions and51anonymous exact file checks",
+        "reviewed X announcement published"
       ],
       "in_progress": [],
       "queued": [],
@@ -874,9 +921,8 @@
         "larger readiness-gated forecasting study"
       ],
       "remaining_release": [
-        "Hugging Face authentication/write capability",
-        "participant publication/license/X/final_review instruction",
-        "actual public artifact transport, URLs and immutable revisions"
+        "GitHub security check and actual Competition App access to public fork",
+        "final_review metadata validation and matching final private/public work push"
       ]
     }
   ],
@@ -920,7 +966,7 @@
     "lifetime_cap": 6000,
     "docs_accounting": "Two already-incurred documentation calls reconciled with actual operation IDs; no retrospective pre-call reservation claim and no new calls executed under that record."
   },
-  "updated_at": "2026-12-07T15:58:01.214Z",
+  "updated_at": "2026-12-08T06:51:14.325Z",
   "reader_signal_bridge": {
     "status": "implemented_independently_reviewed_official_CPU_validated",
     "module": "competition/gpu_reader_signal_bridge.py",

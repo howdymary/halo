@@ -60,7 +60,57 @@
   "actual_all_three_rehash_receipt_sha256": "94fd4d5a9049ae9170ea210c56a0dad7e1ec47a0817dffc98bbddf6d79afb337",
   "original_main_dataset_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
   "public_transport": {
-    "status": "not_yet_published",
-    "adapter_references": "Supply actual public owner/repository@immutable40hexrevision for all three seeds; proposed IDs are not revisions."
+    "status": "all_declared_HF_payload_files_verified",
+    "adapter_anonymous_file_checks_passed": true,
+    "adapter_files_checked": 33,
+    "adapter_anonymous_receipt_sha256": "3de2f369045a6d8f1516b1aad6b3e1f9bfc027a226cfdc96606e5edb0dd64df6",
+    "dataset_anonymous_check_status": "passed",
+    "full_anonymous_cold_inference_replay_performed": false,
+    "scope": "Immutable public file transport only; no inference, new primary replicate or source-science change.",
+    "dataset_anonymous_file_checks_passed": true,
+    "dataset_files_checked": 12,
+    "dataset_anonymous_receipt_sha256": "79f8f9ce674a7359e964eedf3703d6e163cb2443fcc93607e71de365bc644cdd",
+    "hosted_dataset_viewer_status": "partial_latest_metadata_processing; not immutable visual verification",
+    "all_public_artifacts_receipt_sha256": "212e6d2a51b5c5df288d3eaabae82fc16e2d4cee1fcabe963c65d9d7939e0cfc",
+    "total_files_checked": 51,
+    "total_payload_bytes_checked": 143099241,
+    "space_anonymous_file_checks_passed": true,
+    "space_files_checked": 6,
+    "space_anonymous_receipt_sha256": "22d457e2e0f497553090166a498abffd56fdb445d29cb9a877a840840cd82563",
+    "space_main_and_two_PNG_HTTP200": true,
+    "space_host_observation_revision_bound": false,
+    "space_visual_review_completed": true,
+    "public_fork_App_status": "pending_GitHub_sudo_authentication"
+  },
+  "public_artifacts": {
+    "models": {
+      "17": {
+        "repo_id": "mliuuu/gpt-oss-20b-gpu-evidence-seed17",
+        "revision": "43afa19d5f832552af71e858d406b5fbeb2685d5"
+      },
+      "29": {
+        "repo_id": "mliuuu/gpt-oss-20b-gpu-evidence-seed29",
+        "revision": "2073ab2f25c6106392f82586fe294dee1afba6d3"
+      },
+      "43": {
+        "repo_id": "mliuuu/gpt-oss-20b-gpu-evidence-seed43",
+        "revision": "dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777"
+      }
+    },
+    "dataset": {
+      "repo_id": "mliuuu/gpu-evidence-grounding-v2",
+      "revision": "f791bc9274452a97abf5f68cc6dfc980e561ff95",
+      "full_dataset_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/tree/f791bc9274452a97abf5f68cc6dfc980e561ff95",
+      "test_prompts_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/test.prompts.jsonl"
+    },
+    "space": {
+      "repo_id": "mliuuu/gpu-evidence-study",
+      "revision": "75c644893e425ce1b8a114751f04fa4b169e9558",
+      "public_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study"
+    },
+    "x_post": {
+      "url": "https://x.com/howdymary/status/2130191717928419729",
+      "own_account_ui_permalink_verified": true
+    }
   }
 }

@@ -1,0 +1,797 @@
+{
+  "schema_version": "gpu-evidence-public-release-integrity-v1",
+  "recorded_at_utc": "2026-12-08T06:51:48.515Z",
+  "status": "passed",
+  "method": "Anonymous HTTPS immutable file downloads and byte/SHA-256 comparisons with frozen release payloads, plus public repository API checks. Assembled offline from completed checks.",
+  "verification_period_utc": {
+    "started_at": "2026-12-08T06:19:31.587Z",
+    "finished_at": "2026-12-08T06:40:00.699Z"
+  },
+  "total_repositories": 5,
+  "total_payload_files": 51,
+  "total_payload_bytes": 143099241,
+  "automatic_gitattributes_files_excluded_from_payload_totals": 5,
+  "all_expected_payload_bytes_and_hashes_match": true,
+  "source_combined_evidence_sha256": "212e6d2a51b5c5df288d3eaabae82fc16e2d4cee1fcabe963c65d9d7939e0cfc",
+  "new_GPU_calls_for_checks": 0,
+  "new_model_calls_for_checks": 0,
+  "paid_source_calls_for_checks": 0,
+  "repositories": [
+    {
+      "kind": "model",
+      "repo": "mliuuu/gpt-oss-20b-gpu-evidence-seed17",
+      "immutable_revision": "43afa19d5f832552af71e858d406b5fbeb2685d5",
+      "public_repository_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17",
+      "immutable_tree_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/tree/43afa19d5f832552af71e858d406b5fbeb2685d5",
+      "public": true,
+      "API": {
+        "source_url": "https://huggingface.co/api/models/mliuuu/gpt-oss-20b-gpu-evidence-seed17/revision/43afa19d5f832552af71e858d406b5fbeb2685d5",
+        "http_status": 200,
+        "repo_id": "mliuuu/gpt-oss-20b-gpu-evidence-seed17",
+        "actual_revision": "43afa19d5f832552af71e858d406b5fbeb2685d5",
+        "response_sha256": "f6650c56d78a18b16625caaaa548c4bfd8a46a011ab79b35f7b21f3e4125e978",
+        "checked_at_utc": "2026-12-08T06:19:31.586Z"
+      },
+      "exact_payload_allowlist_plus_auto_gitattributes": true,
+      "repository_files": [
+        ".gitattributes",
+        "APACHE-2.0.txt",
+        "GPT_OSS_LICENSE",
+        "HALO_LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "USAGE_POLICY",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "chat_template.jinja",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "automatic_gitattributes_content_downloaded": false,
+      "payload_file_count": 11,
+      "payload_bytes": 43861115,
+      "files": [
+        {
+          "path": "adapter_config.json",
+          "bytes": 1186,
+          "sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/adapter_config.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:31.588Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:31.771Z"
+        },
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 15951000,
+          "sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/adapter_model.safetensors?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:31.771Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:33.351Z"
+        },
+        {
+          "path": "APACHE-2.0.txt",
+          "bytes": 11344,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/APACHE-2.0.txt?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:34.034Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:34.240Z"
+        },
+        {
+          "path": "chat_template.jinja",
+          "bytes": 1082,
+          "sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/chat_template.jinja?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:33.565Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:33.733Z"
+        },
+        {
+          "path": "GPT_OSS_LICENSE",
+          "bytes": 11357,
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/GPT_OSS_LICENSE?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:34.076Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:34.242Z"
+        },
+        {
+          "path": "HALO_LICENSE",
+          "bytes": 5338,
+          "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/HALO_LICENSE?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:33.896Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:34.076Z"
+        },
+        {
+          "path": "README.md",
+          "bytes": 9310,
+          "sha256": "7c6766fbe09fe5af50a6215397c2bea17c391bd65858c3966368a6caf21ac23f",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/README.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:31.587Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:31.776Z"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 1743,
+          "sha256": "c07b677615fc88c92cc8191ab72dd8a1847540aa6abfd42412f65e300c40c9bb",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/THIRD_PARTY_NOTICES.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:33.735Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:33.895Z"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 381,
+          "sha256": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/tokenizer_config.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:33.363Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:33.565Z"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 27868174,
+          "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/tokenizer.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:31.776Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:34.016Z"
+        },
+        {
+          "path": "USAGE_POLICY",
+          "bytes": 200,
+          "sha256": "d6387ef7985019c45db8d9801e6ac5fd9f98f02b9f1c56f8c5af80c3e8f385d0",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/resolve/43afa19d5f832552af71e858d406b5fbeb2685d5/USAGE_POLICY?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:19:34.241Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:19:34.401Z"
+        }
+      ],
+      "source_anonymous_byte_receipt_sha256": "8b6ebca95b398a510d4fbb0399441bfed76afa10e3a01da27a6601aeb6bfa705",
+      "model": {
+        "base_model": "openai/gpt-oss-20b",
+        "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "license": "other",
+        "license_name": "apache-2.0-weights-with-halo-template",
+        "license_link": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/blob/main/THIRD_PARTY_NOTICES.md",
+        "original_adapter_weight_sha256": "64792298d6b39ddd06d40ed4103170c2a7868db1903395665df524aadcbab812",
+        "original_weight_config_tokenizer_template_bytes_preserved": true,
+        "component_notices_preserved": true
+      }
+    },
+    {
+      "kind": "model",
+      "repo": "mliuuu/gpt-oss-20b-gpu-evidence-seed29",
+      "immutable_revision": "2073ab2f25c6106392f82586fe294dee1afba6d3",
+      "public_repository_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29",
+      "immutable_tree_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/tree/2073ab2f25c6106392f82586fe294dee1afba6d3",
+      "public": true,
+      "API": {
+        "source_url": "https://huggingface.co/api/models/mliuuu/gpt-oss-20b-gpu-evidence-seed29/revision/2073ab2f25c6106392f82586fe294dee1afba6d3",
+        "http_status": 200,
+        "repo_id": "mliuuu/gpt-oss-20b-gpu-evidence-seed29",
+        "actual_revision": "2073ab2f25c6106392f82586fe294dee1afba6d3",
+        "response_sha256": "4cfd44b93f21fe11f85ea3bef2862f4e8542a129200620aa1794b4e8096b58dc",
+        "checked_at_utc": "2026-12-08T06:20:48.644Z"
+      },
+      "exact_payload_allowlist_plus_auto_gitattributes": true,
+      "repository_files": [
+        ".gitattributes",
+        "APACHE-2.0.txt",
+        "GPT_OSS_LICENSE",
+        "HALO_LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "USAGE_POLICY",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "chat_template.jinja",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "automatic_gitattributes_content_downloaded": false,
+      "payload_file_count": 11,
+      "payload_bytes": 43861130,
+      "files": [
+        {
+          "path": "adapter_config.json",
+          "bytes": 1186,
+          "sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/adapter_config.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:48.645Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:48.826Z"
+        },
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 15951000,
+          "sha256": "2314056c8ca4f722b63b07f5f943fac7f4893f4aa30ebce36684aeee2191e7ee",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/adapter_model.safetensors?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:48.826Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:50.165Z"
+        },
+        {
+          "path": "APACHE-2.0.txt",
+          "bytes": 11344,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/APACHE-2.0.txt?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:50.873Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:51.044Z"
+        },
+        {
+          "path": "chat_template.jinja",
+          "bytes": 1082,
+          "sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/chat_template.jinja?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:50.339Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:50.499Z"
+        },
+        {
+          "path": "GPT_OSS_LICENSE",
+          "bytes": 11357,
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/GPT_OSS_LICENSE?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:51.045Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:51.259Z"
+        },
+        {
+          "path": "HALO_LICENSE",
+          "bytes": 5338,
+          "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/HALO_LICENSE?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:50.710Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:50.872Z"
+        },
+        {
+          "path": "README.md",
+          "bytes": 9325,
+          "sha256": "9dde55814d615fa2392385986a13929227d32ae674f9cab730d6c406ed1b4c4b",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/README.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:48.645Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:48.835Z"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 1743,
+          "sha256": "c07b677615fc88c92cc8191ab72dd8a1847540aa6abfd42412f65e300c40c9bb",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/THIRD_PARTY_NOTICES.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:50.499Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:50.709Z"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 381,
+          "sha256": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/tokenizer_config.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:50.172Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:50.339Z"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 27868174,
+          "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/tokenizer.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:48.835Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:51.152Z"
+        },
+        {
+          "path": "USAGE_POLICY",
+          "bytes": 200,
+          "sha256": "d6387ef7985019c45db8d9801e6ac5fd9f98f02b9f1c56f8c5af80c3e8f385d0",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/resolve/2073ab2f25c6106392f82586fe294dee1afba6d3/USAGE_POLICY?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:20:51.165Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:20:51.322Z"
+        }
+      ],
+      "source_anonymous_byte_receipt_sha256": "a00ed5e4e8d45f6c53c06c240c9b1dfdd2b63358b7e212d45380aac97aacbeaf",
+      "model": {
+        "base_model": "openai/gpt-oss-20b",
+        "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "license": "other",
+        "license_name": "apache-2.0-weights-with-halo-template",
+        "license_link": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed29/blob/main/THIRD_PARTY_NOTICES.md",
+        "original_adapter_weight_sha256": "2314056c8ca4f722b63b07f5f943fac7f4893f4aa30ebce36684aeee2191e7ee",
+        "original_weight_config_tokenizer_template_bytes_preserved": true,
+        "component_notices_preserved": true
+      }
+    },
+    {
+      "kind": "model",
+      "repo": "mliuuu/gpt-oss-20b-gpu-evidence-seed43",
+      "immutable_revision": "dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777",
+      "public_repository_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43",
+      "immutable_tree_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/tree/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777",
+      "public": true,
+      "API": {
+        "source_url": "https://huggingface.co/api/models/mliuuu/gpt-oss-20b-gpu-evidence-seed43/revision/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777",
+        "http_status": 200,
+        "repo_id": "mliuuu/gpt-oss-20b-gpu-evidence-seed43",
+        "actual_revision": "dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777",
+        "response_sha256": "015756ab4efae7a111b33de17b778b0e3ff75d90231c6a70bd11bd760b5ff84f",
+        "checked_at_utc": "2026-12-08T06:21:43.051Z"
+      },
+      "exact_payload_allowlist_plus_auto_gitattributes": true,
+      "repository_files": [
+        ".gitattributes",
+        "APACHE-2.0.txt",
+        "GPT_OSS_LICENSE",
+        "HALO_LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "USAGE_POLICY",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "chat_template.jinja",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "automatic_gitattributes_content_downloaded": false,
+      "payload_file_count": 11,
+      "payload_bytes": 43861119,
+      "files": [
+        {
+          "path": "adapter_config.json",
+          "bytes": 1186,
+          "sha256": "6be8e6952c33d5f755f4a3c1a42b96208ad00cef03aece03d924d95e524adc38",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/adapter_config.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:43.052Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:43.237Z"
+        },
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 15951000,
+          "sha256": "aff079c913a8e6b04074746c5e7a2c6955af867cab501de744fbb82bc4da821a",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/adapter_model.safetensors?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:43.235Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:47.497Z"
+        },
+        {
+          "path": "APACHE-2.0.txt",
+          "bytes": 11344,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/APACHE-2.0.txt?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:45.674Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:45.868Z"
+        },
+        {
+          "path": "chat_template.jinja",
+          "bytes": 1082,
+          "sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/chat_template.jinja?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:45.154Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:45.316Z"
+        },
+        {
+          "path": "GPT_OSS_LICENSE",
+          "bytes": 11357,
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/GPT_OSS_LICENSE?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:45.868Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:46.029Z"
+        },
+        {
+          "path": "HALO_LICENSE",
+          "bytes": 5338,
+          "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/HALO_LICENSE?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:45.481Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:45.674Z"
+        },
+        {
+          "path": "README.md",
+          "bytes": 9314,
+          "sha256": "0194446cb43a6ed9d4bc5b03511bc5ea47abaa965842ade8750524a11255ee31",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/README.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:43.052Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:43.234Z"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 1743,
+          "sha256": "c07b677615fc88c92cc8191ab72dd8a1847540aa6abfd42412f65e300c40c9bb",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/THIRD_PARTY_NOTICES.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:45.317Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:45.481Z"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 381,
+          "sha256": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/tokenizer_config.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:44.956Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:45.153Z"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 27868174,
+          "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/tokenizer.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:43.237Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:44.942Z"
+        },
+        {
+          "path": "USAGE_POLICY",
+          "bytes": 200,
+          "sha256": "d6387ef7985019c45db8d9801e6ac5fd9f98f02b9f1c56f8c5af80c3e8f385d0",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/resolve/dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777/USAGE_POLICY?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:21:46.029Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:21:46.282Z"
+        }
+      ],
+      "source_anonymous_byte_receipt_sha256": "a89893be9e95e022ba7fefa3db4339f09fe9c4dcff60cdc47ad3a220bfebb5a9",
+      "model": {
+        "base_model": "openai/gpt-oss-20b",
+        "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "license": "other",
+        "license_name": "apache-2.0-weights-with-halo-template",
+        "license_link": "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed43/blob/main/THIRD_PARTY_NOTICES.md",
+        "original_adapter_weight_sha256": "aff079c913a8e6b04074746c5e7a2c6955af867cab501de744fbb82bc4da821a",
+        "original_weight_config_tokenizer_template_bytes_preserved": true,
+        "component_notices_preserved": true
+      }
+    },
+    {
+      "kind": "dataset",
+      "repo": "mliuuu/gpu-evidence-grounding-v2",
+      "immutable_revision": "f791bc9274452a97abf5f68cc6dfc980e561ff95",
+      "public_repository_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2",
+      "immutable_tree_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/tree/f791bc9274452a97abf5f68cc6dfc980e561ff95",
+      "public": true,
+      "API": {
+        "source_url": "https://huggingface.co/api/datasets/mliuuu/gpu-evidence-grounding-v2/revision/f791bc9274452a97abf5f68cc6dfc980e561ff95",
+        "http_status": 200,
+        "repo_id": "mliuuu/gpu-evidence-grounding-v2",
+        "actual_revision": "f791bc9274452a97abf5f68cc6dfc980e561ff95",
+        "response_sha256": "04678a836ec1d9f37558335539031aa0ef8f9045ec8e0d7e7521aebcd0276cd3",
+        "checked_at_utc": "2026-12-08T06:28:44.467Z"
+      },
+      "exact_payload_allowlist_plus_auto_gitattributes": true,
+      "repository_files": [
+        ".gitattributes",
+        "README.md",
+        "data/development.gold.jsonl",
+        "data/development.prompts.jsonl",
+        "data/manifest.json",
+        "data/test.gold.jsonl",
+        "data/test.prompts.jsonl",
+        "data/train.gold.jsonl",
+        "data/train.jsonl",
+        "data/train.prompts.jsonl",
+        "transfer/manifest.json",
+        "transfer/transfer.gold.jsonl",
+        "transfer/transfer.prompts.jsonl"
+      ],
+      "automatic_gitattributes_content_downloaded": false,
+      "payload_file_count": 12,
+      "payload_bytes": 10709154,
+      "files": [
+        {
+          "path": "data/development.gold.jsonl",
+          "bytes": 248371,
+          "sha256": "2622682b006f2a6605a01ba81fb2725c34d7390167ec469eca78053018c7e249",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/development.gold.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:44.468Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:44.707Z",
+          "JSONL_rows": 80
+        },
+        {
+          "path": "data/development.prompts.jsonl",
+          "bytes": 844384,
+          "sha256": "501a1205d773c06cba8a6ea89b2e55b437a20fd36ff326551d41cb349a739853",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/development.prompts.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:44.695Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:44.925Z",
+          "JSONL_rows": 240
+        },
+        {
+          "path": "data/manifest.json",
+          "bytes": 2978,
+          "sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/manifest.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:44.709Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:44.870Z"
+        },
+        {
+          "path": "data/test.gold.jsonl",
+          "bytes": 495230,
+          "sha256": "d22b2f82528d7821d5787656a4f723ad49e7e72667dd292eead0f311f9902227",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/test.gold.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:44.871Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.126Z",
+          "JSONL_rows": 160
+        },
+        {
+          "path": "data/test.prompts.jsonl",
+          "bytes": 1685342,
+          "sha256": "5febc1e6a2fa76136f069d9d27ca58f849f30a7e79ff318037b24651172b9434",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/test.prompts.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:44.928Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.222Z",
+          "JSONL_rows": 480
+        },
+        {
+          "path": "data/train.gold.jsonl",
+          "bytes": 752826,
+          "sha256": "1d4f9dfef8e66a8ab959e7f8aaf4636e3dab9576daeee0c39cfae45f3e80cb4e",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/train.gold.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:45.128Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.360Z",
+          "JSONL_rows": 240
+        },
+        {
+          "path": "data/train.jsonl",
+          "bytes": 2811564,
+          "sha256": "1467f4b01e183d8a9abcdf0a89d0c42f69223de115a0a2706b65f6b9ef555876",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/train.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:45.227Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.452Z",
+          "JSONL_rows": 720
+        },
+        {
+          "path": "data/train.prompts.jsonl",
+          "bytes": 2543067,
+          "sha256": "5a418555e5e0a68f840ac870812ecf3ce7b9216a445c2aae3842afcff8f4306e",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/train.prompts.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:45.364Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.710Z",
+          "JSONL_rows": 720
+        },
+        {
+          "path": "README.md",
+          "bytes": 7779,
+          "sha256": "1d08f89e01ecf8cef0a00e098e5bdf3e48fbe6edf70b181cd5b4ae77e5ce6d88",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/README.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:44.468Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:44.695Z"
+        },
+        {
+          "path": "transfer/manifest.json",
+          "bytes": 12349,
+          "sha256": "463c88ef71ae2c8287107eab26852beab45ca339434482b25c6bc5da6ee1ab5d",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/transfer/manifest.json?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:45.716Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.887Z"
+        },
+        {
+          "path": "transfer/transfer.gold.jsonl",
+          "bytes": 315797,
+          "sha256": "0d936845345da34ecc60192b0d95a1f50f7cb5ce67ad19454dd84a8ea072a2b5",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/transfer/transfer.gold.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:45.655Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.828Z",
+          "JSONL_rows": 80
+        },
+        {
+          "path": "transfer/transfer.prompts.jsonl",
+          "bytes": 989467,
+          "sha256": "c076522a150aa4d038bebab876bfd649996aed5f25d0a999152d52ffa579eb45",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/transfer/transfer.prompts.jsonl?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:28:45.459Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:28:45.652Z",
+          "JSONL_rows": 240
+        }
+      ],
+      "source_anonymous_byte_receipt_sha256": "79f8f9ce674a7359e964eedf3703d6e163cb2443fcc93607e71de365bc644cdd",
+      "dataset": {
+        "license": "cc-by-4.0",
+        "configs": {
+          "sft": {
+            "train": "data/train.jsonl"
+          },
+          "main_prompts": {
+            "train": "data/train.prompts.jsonl",
+            "validation": "data/development.prompts.jsonl",
+            "test": "data/test.prompts.jsonl"
+          },
+          "main_gold": {
+            "train": "data/train.gold.jsonl",
+            "validation": "data/development.gold.jsonl",
+            "test": "data/test.gold.jsonl"
+          },
+          "transfer_prompts": {
+            "test": "transfer/transfer.prompts.jsonl"
+          },
+          "transfer_gold": {
+            "test": "transfer/transfer.gold.jsonl"
+          }
+        },
+        "five_configuration_paths_match": true,
+        "nine_downloaded_JSONL_counts_match": true,
+        "main_manifest_sha256": "01b8d10189cdb9a37db0eb44af9f8564397bb6a7866063077d7a5d0b577a9093",
+        "portable_transfer_manifest_sha256": "463c88ef71ae2c8287107eab26852beab45ca339434482b25c6bc5da6ee1ab5d",
+        "owned_controlled_fictional_corpus": true
+      }
+    },
+    {
+      "kind": "space",
+      "repo": "mliuuu/gpu-evidence-study",
+      "immutable_revision": "75c644893e425ce1b8a114751f04fa4b169e9558",
+      "public_repository_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study",
+      "immutable_tree_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/tree/75c644893e425ce1b8a114751f04fa4b169e9558",
+      "public": true,
+      "API": {
+        "source_url": "https://huggingface.co/api/spaces/mliuuu/gpu-evidence-study/revision/75c644893e425ce1b8a114751f04fa4b169e9558",
+        "http_status": 200,
+        "repo_id": "mliuuu/gpu-evidence-study",
+        "actual_revision": "75c644893e425ce1b8a114751f04fa4b169e9558",
+        "response_sha256": "556426b1c963946f54f8bb57afbbd19d5f76b1df2301370f939cad2069941131",
+        "checked_at_utc": "2026-12-08T06:39:59.893Z"
+      },
+      "exact_payload_allowlist_plus_auto_gitattributes": true,
+      "repository_files": [
+        ".gitattributes",
+        "README.md",
+        "figures/all-family-effects.png",
+        "figures/all-family-effects.svg",
+        "figures/paired-seed-and-aggregate.png",
+        "figures/paired-seed-and-aggregate.svg",
+        "index.html"
+      ],
+      "automatic_gitattributes_content_downloaded": false,
+      "payload_file_count": 6,
+      "payload_bytes": 806723,
+      "files": [
+        {
+          "path": "figures/all-family-effects.png",
+          "bytes": 408042,
+          "sha256": "42b4de61fba6ab680b6eb29adaf0c7ef7b5c1e01c8f4cab83877febb87c9bd45",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/resolve/75c644893e425ce1b8a114751f04fa4b169e9558/figures/all-family-effects.png?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:40:00.266Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:40:00.699Z"
+        },
+        {
+          "path": "figures/all-family-effects.svg",
+          "bytes": 38782,
+          "sha256": "6cca7e2ebe2859ec38d8b1e0efc968a9a55a3fcda52d8de928038ea3764b414e",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/resolve/75c644893e425ce1b8a114751f04fa4b169e9558/figures/all-family-effects.svg?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:40:00.481Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:40:00.672Z"
+        },
+        {
+          "path": "figures/paired-seed-and-aggregate.png",
+          "bytes": 308970,
+          "sha256": "2606ac6b6e943b7e1211a68aab951e6e3f5461bec8a01752fd3a08788a08fbbf",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/resolve/75c644893e425ce1b8a114751f04fa4b169e9558/figures/paired-seed-and-aggregate.png?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:40:00.086Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:40:00.480Z"
+        },
+        {
+          "path": "figures/paired-seed-and-aggregate.svg",
+          "bytes": 19997,
+          "sha256": "846f76bcce2f01fb5f991c9cd4048cd0af57e88afb9bc7178f58ad3f94acaf18",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/resolve/75c644893e425ce1b8a114751f04fa4b169e9558/figures/paired-seed-and-aggregate.svg?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:40:00.089Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:40:00.265Z"
+        },
+        {
+          "path": "index.html",
+          "bytes": 26316,
+          "sha256": "ce1865f0d56f347d6e21a00be5d7b9cf40bd1ec3ff0c1610770ffab89a5364aa",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/resolve/75c644893e425ce1b8a114751f04fa4b169e9558/index.html?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:39:59.894Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:40:00.086Z"
+        },
+        {
+          "path": "README.md",
+          "bytes": 4616,
+          "sha256": "894a9f99b50462423e029fc4a7c244ff28e37667258678e346e58e14d6bf48c3",
+          "exact_expected_byte_match": true,
+          "public_immutable_source_url": "https://huggingface.co/spaces/mliuuu/gpu-evidence-study/resolve/75c644893e425ce1b8a114751f04fa4b169e9558/README.md?download=true",
+          "http_status": 200,
+          "retrieval_started_at_utc": "2026-12-08T06:39:59.894Z",
+          "retrieval_finished_at_utc": "2026-12-08T06:40:00.088Z"
+        }
+      ],
+      "source_anonymous_byte_receipt_sha256": "22d457e2e0f497553090166a498abffd56fdb445d29cb9a877a840840cd82563",
+      "space": {
+        "sdk": "static",
+        "card_sdk": "static",
+        "app_file": "index.html",
+        "API_reported_runtime_stage": "RUNNING",
+        "static_source_script_tags": 0,
+        "static_source_iframe_tags": 0,
+        "static_source_image_assets": [
+          "figures/paired-seed-and-aggregate.png",
+          "figures/all-family-effects.png"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Public file transport and metadata checks do not execute a model. Full anonymous cold-inference replay and public tokenizer instantiation were not performed.",
+    "Latest-public Space transport and partial dataset-processing metadata are separately scoped in hosting-observations.json; neither is an immutable runtime proof.",
+    "No GitHub App verification, final submission completion, extra independent scientific replicate or GPU forecasting improvement is asserted."
+  ]
+}

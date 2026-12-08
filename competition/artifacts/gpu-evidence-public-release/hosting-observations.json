@@ -1,0 +1,105 @@
+{
+  "schema_version": "gpu-evidence-public-hosting-observations-v1",
+  "recorded_at_utc": "2026-12-08T06:51:48.516Z",
+  "source_receipt_sha256": {
+    "host_transport": "a6f6b3efb942efabc2092eeafb4fba1d2a48c4bfd2e4b44aba2d0f50433af471",
+    "dataset_size_metadata": "70c5f2ddc8245db28ff03df1014fce5b32c1006634df8f2b1772962fd7b927e2"
+  },
+  "Space": {
+    "public_host_url": "https://mliuuu-gpu-evidence-study.static.hf.space/",
+    "observed_at_utc": {
+      "started_at": "2026-12-08T06:39:03.102Z",
+      "finished_at": "2026-12-08T06:39:04.071Z"
+    },
+    "status": "passed",
+    "observed_before_final_deletion_only_commit": true,
+    "contemporaneous_source_revision": "713dcf60967880227967bb038395eaff1699066a",
+    "final_verified_source_revision": "75c644893e425ce1b8a114751f04fa4b169e9558",
+    "immutable_runtime_binding_claimed": false,
+    "browser_visual_verification_claimed": false,
+    "observations": [
+      {
+        "path": "index.html",
+        "public_source_url": "https://mliuuu-gpu-evidence-study.static.hf.space/",
+        "http_status": 200,
+        "bytes": 26795,
+        "sha256": "59a0a0f7cf46a2a7d8b51c6dc843617255385a209951bc893c5ed627f4257a6a",
+        "retrieval_started_at_utc": "2026-12-08T06:39:03.103Z",
+        "retrieval_finished_at_utc": "2026-12-08T06:39:03.371Z",
+        "redirects_followed": 1,
+        "exact_immutable_source_byte_match": false,
+        "headline_present": true,
+        "reported_primary_numbers_present": true,
+        "local_image_assets": [
+          "figures/paired-seed-and-aggregate.png",
+          "figures/all-family-effects.png"
+        ],
+        "local_image_assets_match": true,
+        "host_script_tags": 1,
+        "submitted_source_script_tags": 0
+      },
+      {
+        "path": "figures/paired-seed-and-aggregate.png",
+        "public_source_url": "https://mliuuu-gpu-evidence-study.static.hf.space/figures/paired-seed-and-aggregate.png",
+        "http_status": 200,
+        "bytes": 308970,
+        "sha256": "2606ac6b6e943b7e1211a68aab951e6e3f5461bec8a01752fd3a08788a08fbbf",
+        "retrieval_started_at_utc": "2026-12-08T06:39:03.372Z",
+        "retrieval_finished_at_utc": "2026-12-08T06:39:03.857Z",
+        "redirects_followed": 1,
+        "exact_immutable_source_byte_match": true
+      },
+      {
+        "path": "figures/all-family-effects.png",
+        "public_source_url": "https://mliuuu-gpu-evidence-study.static.hf.space/figures/all-family-effects.png",
+        "http_status": 200,
+        "bytes": 408042,
+        "sha256": "42b4de61fba6ab680b6eb29adaf0c7ef7b5c1e01c8f4cab83877febb87c9bd45",
+        "retrieval_started_at_utc": "2026-12-08T06:39:03.859Z",
+        "retrieval_finished_at_utc": "2026-12-08T06:39:04.070Z",
+        "redirects_followed": 1,
+        "exact_immutable_source_byte_match": true
+      }
+    ],
+    "HTML_scope": "Hosting adds platform content: served HTML is not byte-identical to submitted index.html. The headline, displayed primary values and two local image links were checked. Both PNG bodies match immutable source assets.",
+    "prior_tree_discrepancy": {
+      "source_revision": "713dcf60967880227967bb038395eaff1699066a",
+      "unexpected_unused_file": "style.css",
+      "bytes": 388,
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4",
+      "index_referenced_file": false,
+      "final_revision_removed_file_without_changing_six_payload_files": true
+    },
+    "initial_transport_scope": "An earlier direct-only probe stopped at normal HTTP 302 redirects. A separate bounded redirect-following check returned HTTP 200 for main HTML and both PNGs. Signed redirect targets and headers are omitted."
+  },
+  "dataset_processing": {
+    "source_url": "https://datasets-server.huggingface.co/size?dataset=mliuuu%2Fgpu-evidence-grounding-v2",
+    "http_status": 200,
+    "response_sha256": "12c0e670d036155362627ffcd8743ff6136960cf0dc5f6a7e1626716757aeeff",
+    "observed_at_utc": {
+      "started_at": "2026-12-08T06:33:25.503Z",
+      "finished_at": "2026-12-08T06:33:25.713Z"
+    },
+    "immutable_revision_binding_claimed": false,
+    "browser_visual_verification_claimed": false,
+    "ready_split": {
+      "config": "sft",
+      "split": "train",
+      "rows": 720,
+      "columns": 7
+    },
+    "pending_configs": [
+      "main_gold",
+      "main_prompts",
+      "transfer_gold",
+      "transfer_prompts"
+    ],
+    "failed_configs": [],
+    "all_five_hosted_viewers_verified": false,
+    "scope": "Official latest-public size metadata: four configurations pending and zero failed at this observation. All nine downloaded immutable JSONL row counts were separately verified."
+  },
+  "limitations": [
+    "Hosted availability can change after these timestamps.",
+    "No model inference, additional scientific result, GitHub App verification or final submission completion is asserted."
+  ]
+}

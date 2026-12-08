@@ -3,7 +3,9 @@
 Updated December 7, 2026. The registered GPT-OSS grounding study is complete.
 Its separate six-pass clean reproduction matched the original scores and interval.
 The corrected fresh-cache training command also completed all 90 steps and
-reproduced the original seed-17 adapter bytes. Public release remains pending.
+reproduced the original seed-17 adapter bytes. The three adapters, owned dataset,
+static study and X announcement are public. Competition App access to the public
+fork still awaits GitHub's account security check; final review remains unset.
 The [machine-readable plan](gpu_research_plan.json) records the current state.
 
 The project has two distinct questions. First, does Halo post-training improve
@@ -315,7 +317,13 @@ adapters, all 480 rows/pass and the frozen native path. All per-seed scores,
 the aggregate and its family interval matched the original result. This replay
 used a warm public-base cache and local adapters: 7635.815 seconds for evaluation,
 7658.619 seconds for the host command, about 127.64 minutes. It adds no independent
-primary replicates. Anonymous public adapter-byte checks remain pending.
+primary replicates. All 51 declared model, dataset and Space files passed
+anonymous download and hash checks at their recorded immutable revisions.
+The live report and both figures render. These checks establish file transport;
+full anonymous cold inference remains unperformed, and hosted dataset-viewer
+processing is partial. The complete replay takes longer than 30 minutes;
+the current official manifest exempts model retraining and evaluation from
+that budget. Its generic brief-rerun language is not a measured timing claim.
 See [training instructions](GPU_EVIDENCE_TRAINING.md).
 
 Final integrated validation passed all 347 project tests and Ruff in the pinned
@@ -325,18 +333,23 @@ timing and gVisor's missing clear_refs interface. It is not reported green.
 The figure-only export image adds Matplotlib 3.10.7 to the exact official base;
 training, evaluation and the frozen statistical analysis used the original image.
 
-The private release bundle will include all three adapters, owned training/eval
+The public release includes all three adapters, owned training/eval
 data and generator, controls, source/scorer/renderer hashes, raw predictions,
 negative results, model/data cards, figures, cost/provenance report and a static
 HF Space writeup. Modal and Firecrawl are substantive partner entries. Tinker
 is separately identified; Baseten/White Circle credit activation alone is not
-claimed as substantive use. Public HF/GitHub/X publication and final_review stay
-pending the participant's final release decision. The confirmed cutoff is
+claimed as substantive use. The [public study](https://huggingface.co/spaces/mliuuu/gpu-evidence-study)
+links the models, dataset and [source branch](https://github.com/howdymary/halo/tree/work).
+The [announcement](https://x.com/howdymary/status/2130191717928419729) is published.
+The participant authorized the release and final review. The public fork's App
+access still awaits GitHub's security check, so final_review remains false.
+The [public verification record](artifacts/gpu-evidence-public-release/README.md)
+contains the file hashes and verification scope. The confirmed cutoff is
 December 13, 2026 at 23:59 Pacific.
 
 ## What follows from the results
 
-Complete the exact reproduction and release checks before a final submission.
+Complete the App security check and final submission metadata.
 The next research priority is qualified real data and a genuinely new natural
 or format-held-out evaluation. Current transfer items have been inspected and
 must not become a fresh selection test. More varied training prose, structured

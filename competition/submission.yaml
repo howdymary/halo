@@ -54,8 +54,8 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: "competition/gpu_grounding_gptoss_candidate_a.yaml" # selected development recipe; final public rerun pending
+  command: 'python -m competition.gpu_evidence_reproduce --release-protocol competition/assets/gpu_evidence_release.json --adapter 17=mliuuu/gpt-oss-20b-gpu-evidence-seed17@43afa19d5f832552af71e858d406b5fbeb2685d5 --adapter 29=mliuuu/gpt-oss-20b-gpu-evidence-seed29@2073ab2f25c6106392f82586fe294dee1afba6d3 --adapter 43=mliuuu/gpt-oss-20b-gpu-evidence-seed43@dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777 --cache-dir "${HALO_DATA_ROOT:?Set verified persistent scratch}/gpu-evidence-public-cache" --output-dir "${HALO_DATA_ROOT:?Set verified persistent scratch}/gpu-evidence-three-seed-$(date +%s)-$$"'
+  config: "competition/assets/gpu_evidence_release.json" # actual consumed frozen evaluation protocol
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # native GPT-OSS train/save/reload gate hardware
   minutes: 128      # conservative ceiling of measured 127.64-minute host replay; warm base cache/local adapters
@@ -143,16 +143,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/mliuuu/gpt-oss-20b-gpu-evidence-seed17/tree/43afa19d5f832552af71e858d406b5fbeb2685d5" # canonical seed17
                         # make it public for your final submission.
   recipe: "competition/gpu_grounding_gptoss_candidate_a.yaml"
   command: 'bash competition/run_gpu_evidence_training.sh "${HALO_DATA_ROOT:?Set a verified persistent scratch directory}/gpu-evidence-training-seed17-$(date +%s)-$$" 17'
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/tree/f791bc9274452a97abf5f68cc6dfc980e561ff95" # full owned dataset, immutable revision
   dataset_code: "competition/gpu_grounding_data.py"
   generated_with: ["OpenAI Codex: GPT-6 (generator and owned prose authoring; no API teacher completions)"]    # models that generated the data, each as "<service>: <model>"
-  eval_command: "" # final token-free one-command model evaluation pending
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  eval_command: 'python -m competition.gpu_evidence_reproduce --release-protocol competition/assets/gpu_evidence_release.json --adapter 17=mliuuu/gpt-oss-20b-gpu-evidence-seed17@43afa19d5f832552af71e858d406b5fbeb2685d5 --adapter 29=mliuuu/gpt-oss-20b-gpu-evidence-seed29@2073ab2f25c6106392f82586fe294dee1afba6d3 --adapter 43=mliuuu/gpt-oss-20b-gpu-evidence-seed43@dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777 --cache-dir "${HALO_DATA_ROOT:?Set verified persistent scratch}/gpu-evidence-public-cache" --output-dir "${HALO_DATA_ROOT:?Set verified persistent scratch}/gpu-evidence-three-seed-$(date +%s)-$$"'
+  eval_data: "https://huggingface.co/datasets/mliuuu/gpu-evidence-grounding-v2/resolve/f791bc9274452a97abf5f68cc6dfc980e561ff95/data/test.prompts.jsonl" # exact held-out prompt bytes; gold is in the same dataset revision
+  post: "https://x.com/howdymary/status/2130191717928419729" # actual published own-account post
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -162,7 +162,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: native H200 Halo training/save/reload for GPT-OSS and Mini; full GPT-OSS LoRA development and registered final comparisons; project validation, retained artifacts and independent CPU provider collection/advertised-ask monitoring. Firecrawl: X retrieval via AnyAPI, provider timelines via ScrapeCreators, and archived provider/index/news/X bodies via Wayback. Retrieval does not establish training or public release rights."
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/mliuuu/gpu-evidence-study" # actual public static writeup
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -202,14 +202,14 @@ builds_on:
   - "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k"
   - "https://github.com/alex-hubbard/gpu_price_tracker/tree/ac287bacc95f3b2ceaa97af10a50031ee0abcacf"
   - "https://gpurentalprices.com/data"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/mliuuu/gpu-evidence-study" # public static report, observed live
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. A separate fresh six-pass replay matched the original three-checkpoint result; public anonymous-byte checks and publication are pending participant instruction. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini completed a two-training-cue full-token reload, without held-out ranking. The initial cold training command failed before optimizer updates on a long IPC path; the corrected wrapper passed official-image CPU checks and a fresh720-row90-step training run, reproducing original seed17 weight/config bytes."
+notes: "All three registered primary pairs completed. Original failed development audit and pre-response auxiliary UUID preflight remain retained. A separate fresh six-pass replay matched the original three-checkpoint result; all33 uploaded model files passed anonymous byte checks; source and dataset are public. All12 dataset files and declared five-configuration paths passed anonymous checks; hosted viewer processing is partial. The public static writeup and approved X post are live. Public-fork App completion remains pending GitHub sudo authentication. No public cold-inference replay is claimed. Earlier Qwen forecast smoke did not improve seven-day pinball. Mini completed a two-training-cue full-token reload, without held-out ranking. The initial cold training command failed before optimizer updates on a long IPC path; the corrected wrapper passed official-image CPU checks and a fresh720-row90-step training run, reproducing original seed17 weight/config bytes."
 limitations: "Owned fictional fixtures share question and source grammars across splits. Rules score 1.0 on the controlled test; the fixed two-shot base control is not an exhaustive prompt search. Secondary format/fact transfer interval spans zero and has 13 trained non-JSON-object responses. SFT inference uses more tokens and wall time; literal-citation precision regresses for two seeds. No natural X/news reliability, social-signal forecasting gain, popularity-susceptibility improvement or causal market impact is established. Seven-day prospective outcomes mature after the deadline; historical vintages, weights and reuse rights limit retrospective claims."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -257,3 +257,11 @@ extra:
   clean_reproduction: "competition/artifacts/gpu-evidence-reproduction; fresh6x480 outputs; exact aggregate/perseed scores and interval; eval7635.815019083s; host7658.619s. Warm shared public-base cache, local adapters; not anonymous public-adapter transport proof."
   training_portability: "competition/artifacts/gpu-evidence-portability; initial AF_UNIX long-temp failure before updates preserved; shell1418c1e8 corrected short-local-IPC and no-follow retention; combined CPU proof2cda6360. Recipe/data/native/scorer/num_proc unchanged. Fresh cold720-row/90-step training passed CLI0 in345.850 host seconds and reproduced original seed17 weight/config bytes; no new held-out evaluation."
   reader_signal_bridge: "competition/GPU_READER_SIGNAL_BRIDGE.md; independent offline review-pending price-claim transport,19 targeted official-image CPU tests and Ruff passed. No semantic verification, qualification, live-worker integration, model/source calls or forecasting gain."
+  public_adapter_revisions: "{\"17\":{\"repo_id\":\"mliuuu/gpt-oss-20b-gpu-evidence-seed17\",\"revision\":\"43afa19d5f832552af71e858d406b5fbeb2685d5\"},\"29\":{\"repo_id\":\"mliuuu/gpt-oss-20b-gpu-evidence-seed29\",\"revision\":\"2073ab2f25c6106392f82586fe294dee1afba6d3\"},\"43\":{\"repo_id\":\"mliuuu/gpt-oss-20b-gpu-evidence-seed43\",\"revision\":\"dcd6975b2b53fe8dc0ad50ef65d3a0abc1b71777\"}}"
+  public_dataset_revision: "f791bc9274452a97abf5f68cc6dfc980e561ff95"
+  public_model_anonymous_transport: "All33 model files passed at immutable revisions; receipt SHA256 3de2f369045a6d8f1516b1aad6b3e1f9bfc027a226cfdc96606e5edb0dd64df6. File transport only; no public cold model inference."
+  public_release_status: "Source, three models, dataset, static writeup and approved X post are public. All51 allowlisted HF payload files passed anonymous hashes; App extension awaits GitHub sudo authentication. final_review remains false pending actual public-fork App verification."
+  public_dataset_anonymous_transport: "All12 files and five declared configuration paths passed at immutable revision; receipt SHA256 79f8f9ce674a7359e964eedf3703d6e163cb2443fcc93607e71de365bc644cdd. Hosted viewer latest-metadata processing remains partial, not immutable visual verification."
+  public_space_revision: "75c644893e425ce1b8a114751f04fa4b169e9558"
+  public_artifacts_anonymous_receipt: "SHA256 212e6d2a51b5c5df288d3eaabae82fc16e2d4cee1fcabe963c65d9d7939e0cfc;51 exact payload files,143099241bytes across three models/dataset/Space; file transport only, no public cold-inference run."
+  public_space_live_check: "Space report and two PNGs HTTP200, own UI report headings rendered; latest hosting observation is not immutable-revision bound. Public source has no change to the measured study."
